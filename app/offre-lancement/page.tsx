@@ -133,6 +133,7 @@ export default function LaunchOfferPage() {
         <Logo />
         <p>Agence web, image et acquisition basée en Savoie.</p>
         <Link href="/politique-confidentialite">Confidentialité</Link>
+        <Link href="/conditions-generales-vente">CGV</Link>
       </footer>
     </main>
   );

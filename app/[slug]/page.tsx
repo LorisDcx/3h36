@@ -49,13 +49,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
   const page = getPage(slug);
   if (!page) return {};
-  const isIncompleteLegalPage = ["mentions-legales", "politique-confidentialite", "cookies"].includes(slug);
+  const isLegalPage = ["mentions-legales", "conditions-generales-vente", "politique-confidentialite", "cookies"].includes(slug);
   return {
     title: page.seo.title.replace(" | 3h36 Agency", ""),
     description: page.seo.description,
     alternates: { canonical: `/${page.slug}` },
     openGraph: { title: page.seo.title, description: page.seo.description },
-    robots: isIncompleteLegalPage ? { index: false, follow: true } : undefined,
+    robots: isLegalPage ? { index: false, follow: true } : undefined,
   };
 }
 
@@ -196,7 +196,7 @@ export default async function ContentPage({ params }: PageProps) {
   const page = getPage(slug);
   if (!page) notFound();
 
-  const isLegal = ["mentions-legales", "politique-confidentialite", "cookies"].includes(slug);
+  const isLegal = ["mentions-legales", "conditions-generales-vente", "politique-confidentialite", "cookies"].includes(slug);
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -223,12 +223,24 @@ export default async function ContentPage({ params }: PageProps) {
           {slug === "services" ? <ServicesOverview /> : null}
           <div className="page-layout" style={slug === "services" ? { marginTop: "90px" } : undefined}>
             <aside className="page-aside">
-              <p className="kicker">En pratique</p>
-              <p>Un projet clair commence par un échange sur votre activité, vos priorités, votre budget et votre échéance.</p>
-              <Link className="button" href="/contact">Obtenir une estimation</Link>
+              {isLegal ? (
+                <>
+                  <p className="kicker">Documents utiles</p>
+                  <p>Retrouvez les informations juridiques, contractuelles et les règles de protection des données de 3h36 Agency.</p>
+                  <Link className="text-link" href="/mentions-legales">Mentions légales</Link>
+                  <Link className="text-link" href="/conditions-generales-vente">Conditions générales de vente</Link>
+                  <Link className="text-link" href="/politique-confidentialite">Politique de confidentialité</Link>
+                  <Link className="text-link" href="/cookies">Gestion des cookies</Link>
+                </>
+              ) : (
+                <>
+                  <p className="kicker">En pratique</p>
+                  <p>Un projet clair commence par un échange sur votre activité, vos priorités, votre budget et votre échéance.</p>
+                  <Link className="button" href="/contact">Obtenir une estimation</Link>
+                </>
+              )}
             </aside>
             <div className="page-sections">
-              {isLegal ? <p className="legal-note">Ces contenus constituent une base de travail. Les informations entre crochets doivent être complétées et les textes juridiques validés par un professionnel compétent avant publication commerciale.</p> : null}
               {page.sections.map((section, index) => (
                 <section className="content-section" key={section.heading} aria-labelledby={`${slug}-section-${index}`}>
                   <p className="card-kicker">{String(index + 1).padStart(2, "0")}</p>

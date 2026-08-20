@@ -268,6 +268,7 @@ export function AcquisitionCampaignLanding() {
         <p>Agence web, image et acquisition basée en Savoie.</p>
         <div>
           <Link href="/politique-confidentialite">Confidentialité</Link>
+          <Link href="/conditions-generales-vente">CGV</Link>
           <Link href="/mentions-legales">Mentions légales</Link>
         </div>
       </footer>

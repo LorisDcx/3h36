@@ -9,6 +9,7 @@ const SITE_URL = "https://www.3h36agency.fr";
 const LAST_MODIFIED = "2026-07-22";
 const NON_INDEXABLE_ROUTES = new Set([
   "/mentions-legales",
+  "/conditions-generales-vente",
   "/politique-confidentialite",
   "/cookies",
 ]);

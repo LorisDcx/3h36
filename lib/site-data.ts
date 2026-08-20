@@ -501,6 +501,7 @@ export const footerLinks = [
       { label: "Accompagnement", href: "/accompagnement" },
       { label: "Contact", href: "/contact" },
       { label: "Mentions légales", href: "/mentions-legales" },
+      { label: "CGV", href: "/conditions-generales-vente" },
       { label: "Confidentialité", href: "/politique-confidentialite" },
     ],
   },

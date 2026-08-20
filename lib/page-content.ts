@@ -8,6 +8,7 @@ export type PageRoute =
   | "/methode"
   | "/a-propos"
   | "/mentions-legales"
+  | "/conditions-generales-vente"
   | "/politique-confidentialite"
   | "/cookies";
 
@@ -483,7 +484,7 @@ export const pageContentByRoute: Record<PageRoute, PageContent> = {
     eyebrow: "Informations légales",
     title: "Mentions légales",
     description:
-      "Les informations ci-dessous constituent une trame à compléter avec les données juridiques réelles de l’éditeur avant toute mise en ligne publique.",
+      "Identité de l’éditeur, responsables de publication et prestataires techniques du site 3h36 Agency.",
     seo: {
       title: "Mentions légales | 3h36 Agency",
       description:
@@ -491,28 +492,32 @@ export const pageContentByRoute: Record<PageRoute, PageContent> = {
     },
     sections: [
       {
-        heading: "Édition du site",
+        heading: "Éditeur du site",
         body:
-          "Le présent site est édité sous la marque 3h36 Agency. Les éléments d’identification obligatoires doivent être renseignés et vérifiés avant publication.",
+          "Le présent site est édité par Loris Ducroux EI, entrepreneur individuel en cours de création, exploitant sous le nom commercial 3h36 Agency.",
         bullets: [
-          "Raison sociale ou nom de l’entrepreneur : [À compléter]",
-          "Forme juridique et capital social, si applicable : [À compléter]",
-          "Adresse du siège ou de domiciliation : [À compléter — adresse légale]",
-          "SIRET / numéro d’immatriculation : [À compléter — SIRET]",
-          "Numéro de TVA intracommunautaire, si applicable : [À compléter]",
-          "Directeur ou directrice de la publication : [À compléter]",
-          "Coordonnées de contact : [À compléter]",
+          "Adresse : 21 boulevard du Musée, 73000 Chambéry, France",
+          "SIREN : 920 178 316",
+          "SIRET : en cours d’attribution",
+          "Régime de TVA : franchise en base — TVA non applicable, article 293 B du Code général des impôts",
+          "Téléphone : 06 11 15 75 01",
+          "E-mail : contact@3h36agency.fr",
         ],
       },
       {
-        heading: "Hébergement",
+        heading: "Directeur de la publication",
         body:
-          "Les coordonnées de l’hébergeur effectivement retenu pour la version en production doivent figurer ici.",
+          "Le directeur de la publication est Loris Ducroux. Il peut être contacté à l’adresse contact@3h36agency.fr ou au 06 11 15 75 01.",
+      },
+      {
+        heading: "Hébergement et nom de domaine",
+        body:
+          "Le site est hébergé techniquement par Vercel Inc. Infomaniak Network SA assure l’enregistrement du nom de domaine et les services DNS associés.",
         bullets: [
-          "Nom de l’hébergeur : [À compléter — hébergeur]",
-          "Raison sociale : [À compléter]",
-          "Adresse : [À compléter — adresse de l’hébergeur]",
-          "Téléphone ou moyen de contact : [À compléter]",
+          "Hébergeur : Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis",
+          "Contact Vercel : +1 559 288 7060 — privacy@vercel.com",
+          "Nom de domaine et DNS : Infomaniak Network SA, rue Eugène-Marziano 25, 1227 Les Acacias (Genève), Suisse",
+          "Identifiant Infomaniak : CHE-103.167.648 — contact.infomaniak.com",
         ],
       },
       {
@@ -521,9 +526,128 @@ export const pageContentByRoute: Record<PageRoute, PageContent> = {
           "Sauf mention contraire, les textes, éléments graphiques, interfaces et contenus originaux présents sur ce site sont protégés par le droit de la propriété intellectuelle. Toute reproduction ou réutilisation substantielle nécessite l’autorisation préalable de leur titulaire.",
       },
       {
-        heading: "Responsabilité et validation",
+        heading: "Responsabilité",
         body:
-          "Les informations publiées sont fournies à titre général et peuvent évoluer. Les liens externes restent sous la responsabilité de leurs éditeurs. Cette trame ne remplace pas un conseil juridique et doit être validée par un professionnel compétent avant publication.",
+          "3h36 Agency s’efforce de publier des informations exactes et à jour, sans pouvoir garantir l’absence totale d’erreur ou d’interruption. Les contenus externes accessibles par un lien restent sous la responsabilité de leurs éditeurs. L’utilisateur demeure responsable de l’usage qu’il fait des informations disponibles sur le site.",
+      },
+      {
+        heading: "Données personnelles et cookies",
+        body:
+          "Les traitements de données personnelles, leurs finalités, leurs durées de conservation et les droits des personnes sont décrits dans la Politique de confidentialité. La page Gestion des cookies explique les traceurs utilisés et permet de modifier les choix de consentement.",
+      },
+    ],
+  },
+
+  "/conditions-generales-vente": {
+    slug: "conditions-generales-vente",
+    eyebrow: "Prestations entre professionnels",
+    title: "Conditions générales de vente",
+    description:
+      "Conditions applicables aux prestations de 3h36 Agency commandées par des clients professionnels. Version en vigueur au 20 août 2026.",
+    seo: {
+      title: "Conditions générales de vente | 3h36 Agency",
+      description:
+        "Consultez les conditions de commande, de paiement et d’exécution des prestations professionnelles de 3h36 Agency.",
+    },
+    sections: [
+      {
+        heading: "Identité, champ d’application et priorité contractuelle",
+        body:
+          "Les présentes conditions générales de vente, ci-après les « CGV », sont proposées par Loris Ducroux EI, entrepreneur individuel en cours de création exploitant sous le nom commercial 3h36 Agency, domicilié 21 boulevard du Musée, 73000 Chambéry, SIREN 920 178 316, SIRET en cours d’attribution, joignable à contact@3h36agency.fr et au 06 11 15 75 01. Elles s’appliquent exclusivement aux clients agissant à des fins professionnelles.",
+        bullets: [
+          "Prestations concernées : stratégie, conseil, conception web, développement, identité visuelle, contenus, photographie, vidéo, SEO, GEO, acquisition payante, automatisation, maintenance et accompagnement",
+          "Le devis, la proposition commerciale et les conditions particulières acceptées complètent les présentes CGV",
+          "En cas de contradiction, les conditions particulières expressément acceptées prévalent",
+          "Les contrats conclus avec des consommateurs ne relèvent pas des présentes CGV",
+        ],
+      },
+      {
+        heading: "Devis et formation de la commande",
+        body:
+          "Sauf durée différente indiquée sur le devis, une proposition reste valable trente jours à compter de son émission. La commande devient ferme à la réception du devis ou de la proposition accepté par écrit, y compris par signature électronique, et, lorsqu’il est prévu, après encaissement de l’acompte. La personne qui accepte la proposition déclare être habilitée à engager le client.",
+        bullets: [
+          "Toute demande hors périmètre, fonctionnalité supplémentaire ou reprise non prévue fait l’objet d’un accord écrit et, le cas échéant, d’un devis complémentaire",
+          "Les échanges écrits, validations électroniques et factures constituent des éléments de preuve de la relation contractuelle",
+        ],
+      },
+      {
+        heading: "Prix, frais externes et TVA",
+        body:
+          "Les prix sont exprimés en euros hors taxes. 3h36 Agency relève de la franchise en base : TVA non applicable, article 293 B du Code général des impôts. Le prix et le périmètre figurant au devis sont établis selon les informations connues au moment de la proposition.",
+        bullets: [
+          "Sauf mention expresse, les budgets publicitaires, achats de médias, hébergements, noms de domaine, licences, impressions, banques d’images, déplacements et prestations de tiers ne sont pas inclus",
+          "Aucun escompte n’est accordé en cas de paiement anticipé",
+          "Toute évolution du besoin susceptible d’affecter le coût ou le délai est soumise à l’accord du client avant exécution",
+        ],
+      },
+      {
+        heading: "Facturation et paiement",
+        body:
+          "L’échéancier indiqué au devis prévaut. À défaut de conditions particulières, un acompte de 50 % est exigible à la commande et le solde à la livraison ou à la première mise à disposition du livrable. Les acomptes sont payables à réception ; les autres factures sont payables par virement dans les trente jours calendaires suivant leur date d’émission.",
+        bullets: [
+          "Tout retard entraîne, dès le lendemain de l’échéance et sans rappel, des pénalités au taux de refinancement de la Banque centrale européenne le plus récent majoré de dix points, sans pouvoir être inférieur à trois fois le taux d’intérêt légal",
+          "Une indemnité forfaitaire de 40 € pour frais de recouvrement est due pour chaque facture payée en retard ; une indemnisation complémentaire peut être réclamée sur justificatifs si les frais exposés sont supérieurs",
+          "En cas d’impayé, 3h36 Agency peut suspendre les travaux, livraisons, publications ou accès après en avoir informé le client",
+        ],
+      },
+      {
+        heading: "Exécution et collaboration du client",
+        body:
+          "Les prestations sont exécutées selon une obligation de moyens. Les calendriers annoncés supposent la remise ponctuelle des contenus, accès, informations, validations et paiements nécessaires. Tout retard du client prolonge les délais à due concurrence. Après quinze jours ouvrés sans réponse à une demande indispensable, le projet peut être suspendu ; sa reprise dépend alors des disponibilités du planning.",
+        bullets: [
+          "Le client demeure responsable de l’exactitude et de la licéité des informations qu’il fournit",
+          "Sauf engagement écrit spécifique, aucun volume de trafic, positionnement, vente, prospect, appel, devis ou chiffre d’affaires n’est garanti",
+          "Les validations doivent être formulées par écrit ; elles autorisent la poursuite de l’étape suivante",
+        ],
+      },
+      {
+        heading: "Livraison, vérification et corrections",
+        body:
+          "Le client vérifie les livrables à leur remise ou mise à disposition. Il signale par écrit, dans les sept jours ouvrés, toute non-conformité précise au périmètre accepté. 3h36 Agency corrige les anomalies reproductibles relevant de ce périmètre. Les demandes d’évolution, préférences nouvelles ou modifications postérieures à la validation sont facturables séparément.",
+      },
+      {
+        heading: "Propriété intellectuelle",
+        body:
+          "Chaque partie conserve ses méthodes, outils, savoir-faire, marques et éléments antérieurs. Sous réserve du paiement intégral, les droits sur les livrables originaux spécialement créés sont cédés ou concédés dans l’étendue prévue au devis. Les fichiers sources, composants réutilisables, polices, logiciels, thèmes et ressources de tiers ne sont transmis ou licenciés que si le devis le prévoit et restent soumis à leurs propres conditions.",
+        bullets: [
+          "Le client garantit disposer des droits nécessaires sur les textes, images, marques, bases de données et autres éléments qu’il remet",
+          "Sauf confidentialité convenue ou refus écrit avant publication, 3h36 Agency peut citer le nom du client et présenter les livrables publics dans ses références, sans divulguer d’information confidentielle",
+        ],
+      },
+      {
+        heading: "Services tiers, publicité et hébergement",
+        body:
+          "Les services de tiers, notamment hébergeurs, registrars, réseaux publicitaires, moteurs de recherche, plateformes sociales, outils d’analyse et logiciels, sont régis par leurs propres conditions. Le client règle directement leurs frais sauf accord contraire et conserve la responsabilité de ses comptes. 3h36 Agency ne répond pas de leurs interruptions, changements de règles, refus, déclassements ou décisions de modération indépendants de son intervention.",
+      },
+      {
+        heading: "Report, annulation et résiliation",
+        body:
+          "Aucun droit de rétractation réservé aux consommateurs ne s’applique. En cas d’annulation par le client, les prestations réalisées, temps réservés, dépenses engagées et engagements non annulables restent dus ; l’acompte est imputé sur ces montants. En cas de manquement contractuel, l’autre partie peut résilier le contrat huit jours après une mise en demeure restée sans effet, sans préjudice des sommes déjà dues. Un impayé, un contenu manifestement illicite ou une atteinte aux droits d’un tiers peut justifier une suspension immédiate.",
+      },
+      {
+        heading: "Responsabilité",
+        body:
+          "La responsabilité de 3h36 Agency est limitée aux dommages directs, prévisibles et démontrés résultant d’un manquement contractuel. Sauf disposition impérative contraire, fraude, faute lourde ou dommage corporel, son montant cumulé ne peut excéder les sommes hors taxes effectivement payées au titre de la prestation directement concernée au cours des douze mois précédant le fait générateur. Les pertes indirectes, pertes de chance, de données non sauvegardées, de trafic, de revenus ou d’exploitation sont exclues.",
+      },
+      {
+        heading: "Confidentialité et données personnelles",
+        body:
+          "Chaque partie protège les informations confidentielles reçues dans le cadre du projet et ne les utilise que pour son exécution. Les traitements réalisés par 3h36 Agency pour gérer les demandes, devis, prestations et factures sont décrits dans la Politique de confidentialité. Lorsqu’une prestation implique de traiter des données pour le compte du client, les obligations propres à cette sous-traitance sont précisées par écrit selon le projet.",
+      },
+      {
+        heading: "Force majeure",
+        body:
+          "Aucune partie n’est responsable d’un retard ou d’une inexécution causé par un événement de force majeure au sens du droit français. La partie concernée informe l’autre dès que possible. Les obligations affectées sont suspendues pendant l’événement ; si celui-ci se prolonge au-delà de trente jours, chacune des parties peut mettre fin aux prestations non exécutées sans indemnité, les travaux déjà réalisés restant dus.",
+      },
+      {
+        heading: "Droit applicable et litiges",
+        body:
+          "Le contrat est soumis au droit français. Avant toute action, les parties s’efforcent de résoudre leur différend à l’amiable pendant trente jours à compter d’une notification écrite suffisamment détaillée. À défaut d’accord, le litige relève des juridictions françaises compétentes selon les règles de droit commun.",
+      },
+      {
+        heading: "Version des conditions",
+        body:
+          "La version en vigueur est celle du 20 août 2026. Elle s’applique aux commandes acceptées à compter de cette date. Une modification ultérieure ne s’applique pas rétroactivement à une commande déjà formée sans accord des parties.",
       },
     ],
   },
@@ -543,7 +667,7 @@ export const pageContentByRoute: Record<PageRoute, PageContent> = {
       {
         heading: "Responsable du traitement et données collectées",
         body:
-          "Le responsable du traitement est [À compléter — identité juridique, adresse et coordonnées de contact]. Le formulaire recueille uniquement les informations nécessaires pour comprendre la demande et la transmettre au bon interlocuteur, ainsi que les données techniques indispensables à sa sécurité.",
+          "Le responsable du traitement est Loris Ducroux EI, 3h36 Agency, 21 boulevard du Musée, 73000 Chambéry, joignable à contact@3h36agency.fr et au 06 11 15 75 01. Les formulaires recueillent uniquement les informations nécessaires pour comprendre la demande, y répondre et protéger le site contre les abus.",
         bullets: [
           "Identité et coordonnées : nom, entreprise, e-mail et téléphone facultatif",
           "Informations sur le projet : catégorie de besoin et message libre",
@@ -555,9 +679,10 @@ export const pageContentByRoute: Record<PageRoute, PageContent> = {
       {
         heading: "Finalités et bases légales",
         body:
-          "Les données servent à répondre aux demandes, qualifier un projet, préparer une proposition, assurer la sécurité du site et, avec le consentement requis, mesurer l’audience. Les bases légales exactes doivent être confirmées pour chaque traitement dans le registre de l’éditeur.",
+          "Les données servent à répondre aux demandes, qualifier un projet, préparer et exécuter une prestation, respecter les obligations administratives, assurer la sécurité du site et, uniquement après consentement, mesurer l’audience.",
         bullets: [
-          "Mesures précontractuelles ou intérêt légitime pour traiter une demande professionnelle, selon le contexte",
+          "Mesures précontractuelles pour étudier une demande, établir un diagnostic ou préparer un devis",
+          "Intérêt légitime pour sécuriser le site et assurer le suivi raisonnable d’une relation professionnelle",
           "Exécution du contrat pour les données nécessaires à une prestation en cours",
           "Obligation légale pour les données comptables ou administratives concernées",
           "Consentement pour les traceurs et communications qui l’exigent",
@@ -566,12 +691,14 @@ export const pageContentByRoute: Record<PageRoute, PageContent> = {
       {
         heading: "Destinataires, conservation et sécurité",
         body:
-          "L’accès est limité aux personnes autorisées et aux prestataires nécessaires : Vercel pour l’hébergement, Resend pour l’envoi du formulaire et Google Analytics 4 pour la mesure consentie. Google peut traiter des données hors de l’Espace économique européen selon les garanties prévues par ses conditions de traitement.",
+          "L’accès est limité aux personnes autorisées et aux prestataires nécessaires : Vercel pour l’hébergement, Resend pour l’acheminement des formulaires, Infomaniak pour le domaine et les DNS, et Google Analytics 4 pour la mesure consentie. Selon leurs configurations et sous-traitants, certains traitements peuvent impliquer un transfert hors de l’Espace économique européen, encadré par les mécanismes prévus par la réglementation applicable.",
         bullets: [
-          "Durée de conservation des demandes sans suite : [À compléter]",
-          "Durée de conservation des données clients et obligations d’archivage : [À compléter]",
+          "Demandes et données de prospects : jusqu’à 3 ans après la collecte ou le dernier contact émanant de la personne",
+          "Données contractuelles : pendant la relation puis jusqu’à 5 ans à des fins de preuve et de gestion des droits",
+          "Factures et pièces comptables : 10 ans conformément aux obligations légales",
+          "Journaux techniques de sécurité : au maximum 12 mois, sauf nécessité liée à un incident",
           "Choix analytics mémorisé pendant 6 mois ; attribution locale effacée à la fin de la session ou au retrait",
-          "Copie de l’attribution jointe à une demande : même conservation que la demande concernée [durée à compléter]",
+          "Copie de l’attribution jointe à une demande : même conservation que la demande concernée",
           "Cookies Google Analytics _ga et _ga_* : durée réglée à 6 mois sans prolongation automatique à chaque visite",
           "Données événementielles GA4 : propriété à régler sur 2 mois avant l’activation en production",
         ],
@@ -579,7 +706,12 @@ export const pageContentByRoute: Record<PageRoute, PageContent> = {
       {
         heading: "Vos droits",
         body:
-          "Vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou la portabilité de vos données lorsque ces droits s’appliquent, ainsi que vous opposer à certains traitements ou retirer votre consentement. La demande peut être adressée via la page de contact. Vous pouvez également introduire une réclamation auprès de la CNIL.",
+          "Vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou la portabilité de vos données lorsque ces droits s’appliquent, ainsi que vous opposer à certains traitements ou retirer votre consentement. Écrivez à contact@3h36agency.fr ou à 3h36 Agency, 21 boulevard du Musée, 73000 Chambéry. Une preuve d’identité peut être demandée en cas de doute raisonnable. Une réponse est apportée en principe sous un mois. Vous pouvez également introduire une réclamation auprès de la CNIL.",
+      },
+      {
+        heading: "Mise à jour de la politique",
+        body:
+          "La présente politique a été mise à jour le 20 août 2026. Elle peut évoluer pour refléter une modification des services, des prestataires ou de la réglementation. La date de mise à jour est alors adaptée sur cette page.",
       },
     ],
     cta: {

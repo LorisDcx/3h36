@@ -197,6 +197,41 @@ test("keeps the launch offer focused and shows the published value of its follow
   assert.match(html, /Offre de lancement · 3 projets/i);
 });
 
+test("publishes complete legal notices without placeholders", async () => {
+  const response = await render("/mentions-legales");
+  assert.equal(response.status, 200);
+
+  const html = await response.text();
+  assert.match(html, /Loris Ducroux EI/i);
+  assert.match(html, /21 boulevard du Musée/i);
+  assert.match(html, /920 178 316/i);
+  assert.match(html, /Vercel Inc/i);
+  assert.match(html, /Infomaniak Network SA/i);
+  assert.doesNotMatch(html, /À compléter|base de travail/i);
+});
+
+test("publishes B2B terms with payment and tax clauses", async () => {
+  const response = await render("/conditions-generales-vente");
+  assert.equal(response.status, 200);
+
+  const html = await response.text();
+  assert.match(html, /clients agissant à des fins professionnelles/i);
+  assert.match(html, /TVA non applicable/i);
+  assert.match(html, /indemnité forfaitaire de 40 €/i);
+  assert.match(html, /droit français/i);
+});
+
+test("publishes a named privacy controller and concrete retention periods", async () => {
+  const response = await render("/politique-confidentialite");
+  assert.equal(response.status, 200);
+
+  const html = await response.text();
+  assert.match(html, /responsable du traitement est Loris Ducroux EI/i);
+  assert.match(html, /jusqu’à 3 ans/i);
+  assert.match(html, /10 ans/i);
+  assert.doesNotMatch(html, /À compléter|doivent être confirmées/i);
+});
+
 test("does not load Google Analytics before consent", async () => {
   const response = await render("/");
   assert.equal(response.status, 200);
