@@ -69,7 +69,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(34px, 5vh, 54px) 0 clamp(44px, 6vh, 68px);
+  padding: clamp(48px, 6vh, 68px) 0 clamp(64px, 8vh, 88px);
 }
 
 .hero::before {
@@ -139,7 +139,7 @@
 
 .campaignHeroGrid {
   grid-template-columns: minmax(0, 1.1fr) minmax(390px, 0.9fr);
-  gap: clamp(28px, 3.5vw, 48px);
+  gap: clamp(38px, 4.5vw, 64px);
   align-items: start;
   justify-items: stretch;
   text-align: left;
@@ -156,7 +156,7 @@
 }
 
 .campaignHeroGrid h1 {
-  font-size: clamp(3rem, 4.25vw, 4.45rem);
+  font-size: clamp(3.15rem, 4.65vw, 4.8rem);
 }
 
 .campaignHeroGrid .signalRow {
@@ -216,7 +216,7 @@
 
 .lead {
   max-width: 650px;
-  margin: 20px auto 0;
+  margin: 25px auto 0;
   color: var(--ink-soft);
   font-size: clamp(0.98rem, 1.5vw, 1.16rem);
   line-height: 1.58;
@@ -226,8 +226,8 @@
   display: grid;
   gap: 7px;
   max-width: 620px;
-  margin-top: 16px;
-  padding: 13px 15px;
+  margin-top: 22px;
+  padding: 16px 18px;
   border-left: 2px solid var(--copper);
   background: rgba(255, 253, 249, 0.62);
 }
@@ -257,7 +257,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 7px 16px;
-  margin: 13px 0 0;
+  margin: 18px 0 0;
   padding: 0;
   color: var(--ink-soft);
   font-size: 0.73rem;
@@ -279,7 +279,7 @@
 
 .formCard,
 .formConfirmation {
-  padding: clamp(22px, 2.4vw, 30px);
+  padding: clamp(26px, 3vw, 36px);
   border: 1px solid rgba(16, 43, 58, 0.14);
   border-radius: 20px;
   background: rgba(255, 253, 249, 0.97);
@@ -288,7 +288,7 @@
 
 .formHeading {
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
 
 .formHeading h2,
@@ -297,10 +297,10 @@
   margin: 0;
   color: var(--night);
   font-family: var(--serif);
-  font-size: clamp(1.7rem, 2.4vw, 2.1rem);
+  font-size: clamp(1.8rem, 2.8vw, 2.3rem);
   font-weight: 500;
   letter-spacing: -0.04em;
-  line-height: 1.03;
+  line-height: 1;
 }
 
 .formHeading > span {
@@ -311,13 +311,13 @@
 }
 
 .form {
-  margin-top: 20px;
+  margin-top: 26px;
 }
 
 .formGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 15px;
 }
 
 .field,
@@ -368,7 +368,7 @@
 .fieldWide input,
 .fieldWide select {
   width: 100%;
-  min-height: 46px;
+  min-height: 49px;
   padding: 10px 13px;
   border: 1px solid rgba(16, 43, 58, 0.22);
   border-radius: 9px;
@@ -398,7 +398,7 @@
 }
 
 .formProgress {
-  margin: 0 0 12px;
+  margin: 0 0 16px;
   color: var(--copper-dark);
   font-size: 0.71rem;
   font-weight: 790;
@@ -521,7 +521,7 @@
 }
 
 .formFinePrint {
-  margin: 9px 0 0;
+  margin: 12px 0 0;
   color: var(--ink-soft);
   font-size: 0.7rem;
   line-height: 1.5;
@@ -575,7 +575,7 @@
 .diagnosticSection,
 .proofSection,
 .detailsSection {
-  padding: clamp(68px, 8vh, 96px) 0;
+  padding: clamp(82px, 10vh, 120px) 0;
 }
 
 .proofStrip {
@@ -626,6 +626,9 @@
 
 .diagnosticSection {
   border-top: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.46);
+  box-shadow: 0 0 0 100vmax rgba(255, 255, 255, 0.46);
+  clip-path: inset(0 -100vmax);
 }
 
 .proofSection {
@@ -661,12 +664,12 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-  margin-top: clamp(32px, 4vh, 46px);
+  margin-top: clamp(44px, 6vh, 60px);
 }
 
 .resultCard {
   display: flex;
-  min-height: 390px;
+  min-height: 435px;
   flex-direction: column;
   padding: clamp(23px, 2.8vw, 34px);
   border: 1px solid rgba(16, 43, 58, 0.14);
@@ -699,7 +702,7 @@
 
 .resultCard > strong {
   display: block;
-  margin-top: clamp(32px, 4vh, 44px);
+  margin-top: clamp(44px, 6vh, 60px);
   color: var(--night);
   font-family: var(--serif);
   font-size: clamp(3.15rem, 4.4vw, 5.25rem);
@@ -750,7 +753,7 @@
 
 .proofMethod {
   max-width: 780px;
-  margin: 18px 0 0;
+  margin: 22px 0 0;
   color: var(--ink-soft);
   font-size: 0.66rem;
   line-height: 1.55;
@@ -788,7 +791,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
-  margin: clamp(34px, 4vh, 48px) 0 0;
+  margin: clamp(44px, 6vh, 60px) 0 0;
   padding: 0;
   border: 1px solid rgba(16, 43, 58, 0.16);
   background: var(--white);
@@ -797,7 +800,7 @@
 
 .journeyStep {
   position: relative;
-  min-height: 200px;
+  min-height: 220px;
   padding: clamp(24px, 3vw, 36px);
 }
 
@@ -834,7 +837,7 @@
 
 .journeyStep > strong {
   display: block;
-  margin-top: 28px;
+  margin-top: 35px;
   color: var(--night);
   font-family: var(--serif);
   font-size: clamp(1.45rem, 2vw, 2rem);
@@ -854,18 +857,18 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-  margin-top: clamp(32px, 4vh, 46px);
+  margin-top: clamp(44px, 6vh, 60px);
 }
 
 .pointCard {
-  min-height: 190px;
+  min-height: 210px;
   padding: 25px;
   border: 1px solid rgba(16, 43, 58, 0.14);
   background: var(--white);
 }
 
 .pointCard h3 {
-  margin: 28px 0 0;
+  margin: 36px 0 0;
   color: var(--night);
   font-family: var(--serif);
   font-size: 1.54rem;
@@ -885,9 +888,21 @@
   border-top: 1px solid var(--line);
 }
 
+.page > .detailsSection:nth-of-type(4) {
+  background: rgba(16, 43, 58, 0.026);
+  box-shadow: 0 0 0 100vmax rgba(16, 43, 58, 0.026);
+  clip-path: inset(0 -100vmax);
+}
+
+.page > .detailsSection:nth-of-type(5) {
+  background: rgba(255, 255, 255, 0.46);
+  box-shadow: 0 0 0 100vmax rgba(255, 255, 255, 0.46);
+  clip-path: inset(0 -100vmax);
+}
+
 .detailsList {
   max-width: 830px;
-  margin: clamp(30px, 4vh, 44px) 0 0 auto;
+  margin: clamp(42px, 6vh, 58px) 0 0 auto;
   border-top: 1px solid rgba(16, 43, 58, 0.2);
 }
 
@@ -977,7 +992,7 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 0;
   width: 100%;
-  margin: clamp(34px, 4vh, 48px) 0 0;
+  margin: clamp(44px, 6vh, 60px) 0 0;
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 28px;
   background:
@@ -1002,7 +1017,7 @@
 
 .pilotHeading {
   grid-column: 1 / 8;
-  padding: clamp(32px, 4vw, 48px);
+  padding: clamp(36px, 4.5vw, 56px);
 }
 
 .pilotHeading > p:first-child,
@@ -1033,7 +1048,7 @@
   min-height: 100%;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(32px, 4vw, 48px);
+  padding: clamp(36px, 4.5vw, 56px);
   border-left: 1px solid rgba(255, 255, 255, 0.13);
   background: rgba(255, 255, 255, 0.035);
 }
@@ -1066,7 +1081,7 @@
 
 .pilotScope,
 .pilotOutcome {
-  padding: clamp(28px, 3.5vw, 40px) clamp(32px, 4vw, 48px);
+  padding: clamp(32px, 4vw, 46px) clamp(36px, 4.5vw, 56px);
   border-top: 1px solid rgba(255, 255, 255, 0.13);
 }
 
@@ -1141,7 +1156,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 28px;
-  padding: 20px clamp(32px, 4vw, 48px);
+  padding: 22px clamp(36px, 4.5vw, 56px);
   border-top: 1px solid rgba(255, 255, 255, 0.13);
   background: rgba(0, 0, 0, 0.14);
 }
@@ -1207,7 +1222,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 28px;
-  margin-top: clamp(38px, 5vh, 54px);
+  margin-top: clamp(52px, 8vh, 76px);
   padding: clamp(26px, 4vw, 42px);
   border: 1px solid rgba(16, 43, 58, 0.18);
   background: var(--white);
