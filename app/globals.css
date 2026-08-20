@@ -8181,12 +8181,12 @@ h3 {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
-  gap: clamp(24px, 4vw, 56px);
-  width: min(1000px, calc(100% - 36px));
+  gap: clamp(18px, 3vw, 34px);
+  width: min(880px, calc(100% - 36px));
   margin: 0 auto;
-  padding: 24px 26px;
+  padding: 16px 18px;
   border: 1px solid rgba(16, 43, 58, 0.16);
-  border-radius: 18px;
+  border-radius: 14px;
   background: rgba(255, 253, 249, 0.98);
   box-shadow: 0 22px 70px rgba(7, 27, 37, 0.2);
   backdrop-filter: blur(14px);
@@ -8194,12 +8194,12 @@ h3 {
 
 .analytics-consent-copy {
   display: grid;
-  gap: 6px;
+  gap: 3px;
 }
 
 .analytics-consent-copy > span {
   color: var(--copper-dark);
-  font-size: 0.65rem;
+  font-size: 0.58rem;
   font-weight: 800;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -8207,24 +8207,24 @@ h3 {
 
 .analytics-consent-copy strong {
   font-family: var(--serif);
-  font-size: clamp(1.22rem, 2vw, 1.6rem);
+  font-size: clamp(1rem, 1.55vw, 1.18rem);
   font-weight: 500;
   line-height: 1.15;
 }
 
 .analytics-consent-copy p {
-  max-width: 650px;
-  margin: 2px 0 0;
+  max-width: 540px;
+  margin: 0;
   color: var(--ink-soft);
-  font-size: 0.78rem;
-  line-height: 1.55;
+  font-size: 0.7rem;
+  line-height: 1.4;
 }
 
 .analytics-consent-copy a {
   width: fit-content;
-  margin-top: 2px;
+  margin-top: 1px;
   color: var(--ink);
-  font-size: 0.72rem;
+  font-size: 0.67rem;
   font-weight: 750;
   text-decoration: underline;
   text-decoration-color: var(--copper-light);
@@ -8233,20 +8233,20 @@ h3 {
 
 .analytics-consent-actions {
   display: grid;
-  grid-template-columns: repeat(2, minmax(145px, 1fr));
+  grid-template-columns: repeat(2, minmax(132px, 1fr));
   gap: 9px;
 }
 
 .analytics-consent-actions button {
-  min-height: 46px;
-  padding: 8px 14px;
+  min-height: 42px;
+  padding: 8px 12px;
   border: 1px solid rgba(16, 43, 58, 0.24);
   border-radius: 999px;
   background: transparent;
   color: var(--ink);
   cursor: pointer;
   font-family: inherit;
-  font-size: 0.73rem;
+  font-size: 0.69rem;
   font-weight: 750;
   line-height: 1.25;
   transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
@@ -8284,7 +8284,7 @@ h3 {
   .analytics-consent {
     grid-template-columns: 1fr;
     align-items: stretch;
-    gap: 18px;
+    gap: 12px;
   }
 }
 
@@ -8294,7 +8294,7 @@ h3 {
     bottom: 10px;
     left: 10px;
     width: calc(100% - 20px);
-    padding: 20px;
+    padding: 15px;
     border-radius: 16px;
   }
 

@@ -5,20 +5,22 @@ import { Analytics } from "./Analytics";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 
-const FOCUSED_LANDING_ROUTES = new Set(["/offre-lancement", "/site-internet-batiment-savoie"]);
+const HEADERLESS_ROUTES = new Set(["/offre-lancement"]);
+const FOOTERLESS_ROUTES = new Set(["/offre-lancement", "/diagnostic-acquisition-locale"]);
 
 export function SiteChrome({ children }: Readonly<{ children: React.ReactNode }>) {
   const pathname = usePathname();
-  const isFocusedLanding = FOCUSED_LANDING_ROUTES.has(pathname);
+  const isHeaderless = HEADERLESS_ROUTES.has(pathname);
+  const isFooterless = FOOTERLESS_ROUTES.has(pathname);
 
   return (
     <>
       <a className="skip-link" href="#contenu">
         Aller au contenu
       </a>
-      {!isFocusedLanding ? <Header /> : null}
+      {!isHeaderless ? <Header /> : null}
       {children}
-      {!isFocusedLanding ? <Footer /> : null}
+      {!isFooterless ? <Footer /> : null}
       <Analytics />
     </>
   );

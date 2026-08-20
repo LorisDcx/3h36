@@ -1,16 +1,8 @@
 import { checkLeadRateLimit } from "@/lib/lead-rate-limit";
 
-const NEEDS = {
-  "more-qualified-quotes": "Recevoir davantage de demandes de devis qualifiées",
-  "website-redesign": "Refondre un site vieillissant",
-  "show-services": "Mieux présenter mes prestations et réalisations",
-  "measure-contacts": "Mesurer les appels et formulaires",
-} as const;
-
 const DEFAULT_CONTACT_EMAIL = "contact@3h36agency.fr";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-type NeedKey = keyof typeof NEEDS;
 type LeadAttribution = {
   landingPage: string;
   referrer: string;
@@ -22,12 +14,14 @@ type LeadAttribution = {
 };
 
 type DiagnosticPayload = {
+  activity: string;
+  area: string;
+  challenge: string;
   name: string;
   company: string;
   website: string;
   email: string;
   phone: string;
-  need: NeedKey;
   consent: true;
   contactUrl?: string;
   attribution: LeadAttribution | null;
@@ -70,10 +64,6 @@ function cleanWebsite(value: unknown) {
   }
 }
 
-function isNeedKey(value: string): value is NeedKey {
-  return value in NEEDS;
-}
-
 function escapeHtml(value: string) {
   return value
     .replaceAll("&", "&amp;")
@@ -103,28 +93,31 @@ function parsePayload(value: unknown): DiagnosticPayload | null {
   if (!value || typeof value !== "object") return null;
   const input = value as Record<string, unknown>;
   const name = cleanText(input.name, 100);
-  const company = cleanText(input.company, 120);
+  const activity = cleanText(input.activity, 100);
+  const area = cleanText(input.area, 100);
+  const challenge = cleanText(input.challenge, 120);
+  const company = cleanText(input.company, 120) || activity;
   const websiteRaw = cleanText(input.website, 300);
   const website = cleanWebsite(websiteRaw);
   const email = cleanText(input.email, 200).toLowerCase();
   const phone = cleanText(input.phone, 40);
-  const need = cleanText(input.need, 80);
   const contactUrl = cleanText(input.contactUrl, 300);
   const attribution = parseAttribution(input.attribution);
 
   if (
+    activity.length < 2 ||
+    area.length < 2 ||
+    challenge.length < 2 ||
     name.length < 2 ||
-    company.length < 2 ||
     (websiteRaw && !website) ||
     !EMAIL_PATTERN.test(email) ||
     (phone && phone.length < 6) ||
-    !isNeedKey(need) ||
     input.consent !== true
   ) {
     return null;
   }
 
-  return { name, company, website, email, phone, need, consent: true, contactUrl, attribution };
+  return { activity, area, challenge, name, company, website, email, phone, consent: true, contactUrl, attribution };
 }
 
 export async function POST(request: Request) {
@@ -171,14 +164,15 @@ export async function POST(request: Request) {
     );
   }
 
-  const need = NEEDS[payload.need];
   const safe = {
+    activity: escapeHtml(payload.activity),
+    area: escapeHtml(payload.area),
+    challenge: escapeHtml(payload.challenge),
     name: escapeHtml(payload.name),
     company: escapeHtml(payload.company),
     website: escapeHtml(payload.website || "Non renseigné"),
     email: escapeHtml(payload.email),
     phone: escapeHtml(payload.phone || "Non renseigné"),
-    need: escapeHtml(need),
   };
   const attributionText = payload.attribution
     ? [
@@ -213,20 +207,22 @@ export async function POST(request: Request) {
       from,
       to: [recipient],
       reply_to: payload.email,
-      subject: `[3h36 · Diagnostic BTP] ${payload.company}`,
+      subject: `[3h36 · Diagnostic acquisition] ${payload.company}`,
       text: [
-        "Nouvelle demande de diagnostic gratuit — Bâtiment Savoie",
+        "Nouvelle demande de diagnostic acquisition locale",
         `Entreprise : ${payload.company}`,
         `Contact : ${payload.name}`,
         `E-mail : ${payload.email}`,
         `Téléphone : ${payload.phone || "Non renseigné"}`,
         `Site actuel : ${payload.website || "Non renseigné"}`,
-        `Besoin principal : ${need}`,
+        `Activité : ${payload.activity}`,
+        `Zone : ${payload.area}`,
+        `Sujet : ${payload.challenge}`,
         ...attributionText,
       ].join("\n"),
       html: `
         <div style="font-family:Arial,sans-serif;color:#102b3a;line-height:1.55">
-          <p style="color:#c9461d;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Diagnostic BTP · 3h36</p>
+          <p style="color:#c9461d;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Diagnostic acquisition · 3h36</p>
           <h1 style="font-family:Georgia,serif;font-size:26px;margin:0 0 22px">Nouvelle demande de diagnostic</h1>
           <table style="border-collapse:collapse;width:100%;max-width:680px">
             <tr><td style="padding:7px 0;color:#526873">Entreprise</td><td style="padding:7px 0"><strong>${safe.company}</strong></td></tr>
@@ -234,7 +230,9 @@ export async function POST(request: Request) {
             <tr><td style="padding:7px 0;color:#526873">E-mail</td><td style="padding:7px 0">${safe.email}</td></tr>
             <tr><td style="padding:7px 0;color:#526873">Téléphone</td><td style="padding:7px 0">${safe.phone}</td></tr>
             <tr><td style="padding:7px 0;color:#526873">Site actuel</td><td style="padding:7px 0">${safe.website}</td></tr>
-            <tr><td style="padding:7px 0;color:#526873">Besoin principal</td><td style="padding:7px 0">${safe.need}</td></tr>
+            <tr><td style="padding:7px 0;color:#526873">Activité</td><td style="padding:7px 0">${safe.activity}</td></tr>
+            <tr><td style="padding:7px 0;color:#526873">Zone</td><td style="padding:7px 0">${safe.area}</td></tr>
+            <tr><td style="padding:7px 0;color:#526873">Sujet</td><td style="padding:7px 0">${safe.challenge}</td></tr>
           </table>
           ${attributionHtml}
         </div>

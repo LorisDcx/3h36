@@ -123,17 +123,16 @@ test("renders a direct contact journey without self-categorising the project", a
   assert.doesNotMatch(html, /Google Ads<\/span>|Budget indicatif|Accompagnement mensuel/i);
 });
 
-test("places the standard contact form near the top of the homepage", async () => {
+test("keeps a direct contact journey on the homepage", async () => {
   const response = await render();
   assert.equal(response.status, 200);
 
   const html = await response.text();
-  assert.match(html, /href="#contact"/i);
-  assert.match(html, /id="contact"/i);
-  assert.match(html, /Le formulaire est ici, sans détour/i);
+  assert.match(html, /href="\/contact"/i);
+  assert.match(html, /Commençons par remettre le besoin au clair/i);
   assert.match(html, /06 11 15 75 01/i);
   assert.match(html, /contact@3h36agency\.fr/i);
-  assert.match(html, /Envoyer ma demande/i);
+  assert.match(html, /Parler de votre projet/i);
 });
 
 test("renders the two named team profiles with replaceable photo placeholders", async () => {
@@ -148,18 +147,44 @@ test("renders the two named team profiles with replaceable photo placeholders", 
   assert.doesNotMatch(html, /Trois indépendants réunis en Savoie/i);
 });
 
-test("renders the focused BTP acquisition landing with its diagnostic form", async () => {
+test("keeps the BTP page as a complete SEO and service page", async () => {
   const response = await render("/site-internet-batiment-savoie");
   assert.equal(response.status, 200);
 
   const html = await response.text();
-  assert.doesNotMatch(html, /class="site-header"/i);
-  assert.match(html, /Un site conçu pour transformer vos recherches locales/i);
-  assert.match(html, /À partir de 2 500 € HT/i);
-  assert.match(html, /Recevoir mon diagnostic gratuit/i);
-  assert.match(html, /id="diagnostic-website"/i);
-  assert.match(html, /name="need"/i);
-  assert.match(html, /projet client réellement livré/i);
+  assert.match(html, /class="site-header"/i);
+  assert.match(html, /Un site de bâtiment qui montre votre savoir-faire/i);
+  assert.match(html, /Des chantiers visibles seulement sur les réseaux sociaux/i);
+  assert.match(html, /Des réponses sans promesse artificielle/i);
+});
+
+test("renders the acquisition campaign with the agency header and its two-step diagnostic", async () => {
+  const response = await render("/diagnostic-acquisition-locale");
+  assert.equal(response.status, 200);
+
+  const html = await response.text();
+  assert.match(html, /class="site-header"/i);
+  assert.match(html, /Recevez-vous vraiment les bonnes/i);
+  assert.match(html, /Faisons le point avant de vous recommander/i);
+  assert.match(html, /data-step="1"/i);
+  assert.match(html, /Votre activité/i);
+  assert.match(html, /Pilote d’acquisition locale/i);
+  assert.match(html, /690 € HT/i);
+  assert.match(html, /Diagnostic, 15 à 30 min/i);
+  assert.match(html, /Pilote d’acquisition, 30 jours/i);
+  assert.match(html, /Vous décidez/i);
+  assert.match(html, /5 entreprises en Savoie/i);
+  assert.match(html, /5 pilotes disponibles en Savoie/i);
+  assert.match(html, /Une fois les cinq places attribuées/i);
+  assert.match(html, /Google mérite votre budget/i);
+  assert.match(html, /Une présence digitale doit produire quelque chose/i);
+  assert.match(html, /\+300 %/i);
+  assert.match(html, /500\+/i);
+  assert.match(html, /SEO \+/i);
+  assert.match(html, /E-commerce/i);
+  assert.match(html, /Recevoir mon diagnostic offert/i);
+  assert.match(html, /Que se passe-t-il après/i);
+  assert.match(html, /290 € HT par mois/i);
 });
 
 test("keeps the launch offer focused and shows the published value of its follow-up", async () => {
@@ -200,8 +225,8 @@ test("rejects an invalid contact payload on the server", async () => {
   assert.match(await response.text(), /champs obligatoires/i);
 });
 
-test("rejects an invalid BTP diagnostic payload on the server", async () => {
-  const response = await render("/api/batiment-diagnostic", {
+test("rejects an invalid acquisition diagnostic payload on the server", async () => {
+  const response = await render("/api/acquisition-diagnostic", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ need: "unknown" }),
@@ -211,13 +236,15 @@ test("rejects an invalid BTP diagnostic payload on the server", async () => {
   assert.match(await response.text(), /champs obligatoires/i);
 });
 
-test("accepts a whitelisted BTP diagnostic payload caught by the honeypot", async () => {
-  const response = await render("/api/batiment-diagnostic", {
+test("accepts an acquisition diagnostic payload caught by the honeypot", async () => {
+  const response = await render("/api/acquisition-diagnostic", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
       name: "Test Contact",
-      company: "Entreprise Test",
+      activity: "Rénovation",
+      area: "Chambéry",
+      challenge: "Pas assez de demandes",
       website: "https://example.com",
       email: "contact@example.com",
       phone: "0600000000",

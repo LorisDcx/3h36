@@ -185,6 +185,9 @@ export function Logo() {
 
 export function Header() {
   const pathname = usePathname();
+  const isDiagnosticCampaign = pathname === "/diagnostic-acquisition-locale";
+  const primaryCtaHref = isDiagnosticCampaign ? "#diagnostic" : "/contact";
+  const primaryCtaLabel = isDiagnosticCampaign ? "Diagnostic offert" : "Parler de votre projet";
   const headerRef = useRef<HTMLElement>(null);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -239,8 +242,8 @@ export function Header() {
 
         </nav>
 
-        <Link className="button button-small header-cta" href="/contact" onClick={closeNavigation}>
-          <span>Parler de votre projet</span>
+        <Link className="button button-small header-cta" href={primaryCtaHref} onClick={closeNavigation}>
+          <span>{primaryCtaLabel}</span>
           <span className="header-cta-arrow" aria-hidden="true">↗</span>
         </Link>
 
@@ -273,8 +276,8 @@ export function Header() {
                 <MobileDropdown key={menu.id} menu={menu} pathname={pathname} onNavigate={closeNavigation} />
               ))}
 
-              <Link className="button mobile-nav-cta" href="/contact" onClick={closeNavigation} tabIndex={mobileOpen ? 0 : -1}>
-                Parler de votre projet
+              <Link className="button mobile-nav-cta" href={primaryCtaHref} onClick={closeNavigation} tabIndex={mobileOpen ? 0 : -1}>
+                {primaryCtaLabel}
               </Link>
             </nav>
           </div>
