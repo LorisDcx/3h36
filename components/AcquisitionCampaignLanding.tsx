@@ -207,7 +207,7 @@ export function AcquisitionCampaignLanding() {
               Budget publicitaire Google non inclus et payé directement à Google. Aucun volume de demandes n’est garanti.
             </p>
             <div className={styles.pilotFooterAction}>
-              <Link href="#diagnostic" className={styles.pilotCta}>Vérifier si le pilote est pertinent <span aria-hidden="true">→</span></Link>
+              <Link href="#diagnostic" className={styles.pilotCta}>Vérifier si le pilote est pertinent</Link>
               <small>Places attribuées au fur et à mesure des diagnostics validés.</small>
             </div>
           </div>
@@ -252,7 +252,7 @@ export function AcquisitionCampaignLanding() {
             <span>Quelques minutes suffisent. Nous vous dirons ce que nous conserverions, ce que nous corrigerions et si un test d’acquisition paraît pertinent.</span>
           </div>
           <div className={styles.finalActions}>
-            <Link href="#diagnostic" className={styles.pilotCta}>Recevoir mon diagnostic offert <span aria-hidden="true">→</span></Link>
+            <Link href="#diagnostic" className={styles.pilotCta}>Recevoir mon diagnostic offert</Link>
             {phoneHref ? <a href={phoneHref}>ou appeler le {contact.phone}</a> : null}
           </div>
         </aside>

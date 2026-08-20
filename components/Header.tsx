@@ -244,7 +244,6 @@ export function Header() {
 
         <Link className="button button-small header-cta" href={primaryCtaHref} onClick={closeNavigation}>
           <span>{primaryCtaLabel}</span>
-          <span className="header-cta-arrow" aria-hidden="true">↗</span>
         </Link>
 
         <div className="mobile-navigation">
@@ -371,7 +370,7 @@ function DesktopDropdown({
             <strong>{menu.title}</strong>
             <span className="nav-dropdown-description">{menu.description}</span>
             <span className="nav-dropdown-overview-link">
-              Tout découvrir <span aria-hidden="true">↗</span>
+              Tout découvrir
             </span>
           </Link>
 

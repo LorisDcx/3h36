@@ -188,7 +188,7 @@ export function BatimentDiagnosticForm() {
                 <option value="Je ne sais pas encore">Je ne sais pas encore</option>
               </select>
             </div>
-            <button className={styles.formSubmit} type="button" onClick={continueToContact}>Voir la suite du diagnostic <span aria-hidden="true">→</span></button>
+            <button className={styles.formSubmit} type="button" onClick={continueToContact}>Voir la suite du diagnostic</button>
           </div>
         ) : (
           <div className={styles.formGrid} data-step="2">
@@ -229,7 +229,7 @@ export function BatimentDiagnosticForm() {
             {status === "error" ? <p className={styles.formError} role="alert">{errorMessage}</p> : null}
             <div className={styles.formActions}>
               <button className={styles.formBack} type="button" onClick={() => setStep(1)}>Retour</button>
-              <button className={styles.formSubmit} type="submit" disabled={status === "sending"}>{status === "sending" ? "Envoi en cours…" : "Recevoir mon diagnostic offert"} <span aria-hidden="true">↗</span></button>
+              <button className={styles.formSubmit} type="submit" disabled={status === "sending"}>{status === "sending" ? "Envoi en cours…" : "Recevoir mon diagnostic offert"}</button>
             </div>
           </div>
         )}
