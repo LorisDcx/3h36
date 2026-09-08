@@ -1,6 +1,7 @@
 import { checkLeadRateLimit } from "@/lib/lead-rate-limit";
 
 const PROJECTS = {
+  "one-page": "One page",
   "site-vitrine": "Site vitrine",
   "site-acquisition": "Site acquisition",
   refonte: "Refonte de site",

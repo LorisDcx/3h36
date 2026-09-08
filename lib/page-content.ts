@@ -1,5 +1,6 @@
 export type PageRoute =
   | "/services"
+  | "/one-page"
   | "/site-vitrine"
   | "/site-acquisition"
   | "/solutions-metiers"
@@ -46,7 +47,7 @@ export const pageContentByRoute: Record<PageRoute, PageContent> = {
     seo: {
       title: "Services web, acquisition et automatisation | 3h36 Agency",
       description:
-        "Sites vitrines dès 1 200 € HT, sites d’acquisition dès 2 500 € HT et solutions métiers sur devis pour TPE et PME.",
+        "One pages dès 600 € HT, sites vitrines dès 1 200 € HT, sites d’acquisition dès 2 500 € HT et outils métiers sur mesure pour TPE et PME.",
     },
     sections: [
       {
@@ -61,13 +62,14 @@ export const pageContentByRoute: Record<PageRoute, PageContent> = {
         ],
       },
       {
-        heading: "Trois offres, trois niveaux d’ambition",
+        heading: "Quatre offres, quatre niveaux d’ambition",
         body:
           "Les offres partagent la même exigence de clarté, de performance et d’accompagnement. Leur différence tient au niveau de stratégie, de mesure et de personnalisation nécessaire.",
         bullets: [
+          "One page — une page claire et rapide pour présenter une activité, à partir de 600 € HT",
           "Site vitrine — jusqu’à 5 pages, SEO technique de base et mesure d’audience, à partir de 1 200 € HT",
           "Site acquisition — 8 à 10 pages, SEO local, tracking complet et parcours de conversion, à partir de 2 500 € HT",
-          "Solutions métiers & automatisations — outil ou workflow conçu autour de vos processus, sur devis",
+          "Outil métier — outil ou workflow conçu autour de vos processus, sur devis",
         ],
       },
       {
@@ -93,16 +95,62 @@ export const pageContentByRoute: Record<PageRoute, PageContent> = {
     },
   },
 
+  "/one-page": {
+    slug: "one-page",
+    eyebrow: "Une présence rapide et ciblée",
+    title: "Une page qui va droit à l’essentiel",
+    description:
+      "À partir de 600 € HT, une page claire pour présenter une activité, une offre ou un lancement et faciliter le premier contact.",
+    seo: {
+      title: "Création de one page dès 600 € HT | 3h36 Agency",
+      description:
+        "Une page responsive, rapide et mesurable pour présenter votre activité, votre offre ou votre lancement.",
+    },
+    sections: [
+      {
+        heading: "Pour lancer ou clarifier une offre",
+        body:
+          "Le one page concentre les informations essentielles dans un parcours court : votre activité, votre proposition de valeur, vos preuves et la prochaine action à réaliser.",
+        bullets: [
+          "Structure et message travaillés ensemble",
+          "Une page responsive et optimisée mobile",
+          "Formulaire et appels à l’action clairs",
+          "Intégration des textes et visuels fournis",
+        ],
+      },
+      {
+        heading: "Un périmètre simple et transparent",
+        body:
+          "Le format convient à une activité qui démarre, à une offre précise ou à une campagne qui doit être mise en ligne rapidement.",
+        bullets: [
+          "Socle SEO technique et mesure d’audience",
+          "Connexion du domaine et mise en ligne",
+          "Deux séries de corrections",
+          "Délai indicatif : une semaine",
+        ],
+      },
+      {
+        heading: "Quand passer au site vitrine ?",
+        body:
+          "Dès que plusieurs offres, publics ou preuves doivent être expliqués séparément, le site vitrine devient plus pertinent. Le devis est alors dimensionné selon le nombre de pages et le niveau d’accompagnement nécessaire.",
+      },
+    ],
+    cta: {
+      label: "Obtenir une estimation",
+      href: "/contact",
+    },
+  },
+
   "/site-vitrine": {
     slug: "site-vitrine",
     eyebrow: "Une présence professionnelle et solide",
     title: "Un site vitrine clair, rapide et rassurant",
     description:
-      "À partir de 1 200 € HT, une formule cadrée pour présenter votre entreprise, faciliter le contact et poser une base technique saine sans lancer un projet inutilement complexe.",
+      "À partir de 1 200 € HT, une formule multi-pages pour présenter votre entreprise, ses services et ses réalisations avec un cadre technique solide.",
     seo: {
       title: "Création de site vitrine dès 1 200 € HT | 3h36 Agency",
       description:
-        "Un site vitrine responsive jusqu’à 5 pages, rapide, mesurable et optimisé pour les bases du SEO. Délai indicatif : 2 à 4 semaines.",
+        "Un site vitrine responsive jusqu’à 5 pages, rapide, mesurable et optimisé pour les bases du SEO. Délai indicatif : 1 à 2 semaines.",
     },
     sections: [
       {
@@ -131,7 +179,7 @@ export const pageContentByRoute: Record<PageRoute, PageContent> = {
       {
         heading: "Un cadre transparent sur les délais et les options",
         body:
-          "Le délai indicatif est de 2 à 4 semaines après réception de l’ensemble des contenus. Le calendrier de paiement conseillé est de 50 % à la commande, 30 % à la validation de la maquette et 20 % avant la mise en ligne.",
+          "Le délai indicatif est de 1 à 2 semaines. Le calendrier de paiement conseillé est de 50 % à la commande, 30 % à la validation de la maquette et 20 % avant la mise en ligne.",
         bullets: [
           "Non inclus par défaut : rédaction complète, logo, identité visuelle et shooting photo",
           "Non inclus par défaut : espace client, réservation complexe et fonctions métier",
@@ -187,9 +235,9 @@ export const pageContentByRoute: Record<PageRoute, PageContent> = {
           "La rédaction SEO, les pages locales supplémentaires, le blog, le CRM, les séquences e-mail, Google Ads, le suivi des appels, la création de visuels, la photographie ou le multilingue ne sont ajoutés que lorsqu’ils servent réellement l’objectif.",
       },
       {
-        heading: "Un projet cadré sur 4 à 8 semaines",
+        heading: "Un projet cadré sur 2 à 3 semaines",
         body:
-          "Le délai indicatif est de 4 à 8 semaines. Le calendrier de paiement conseillé est de 40 % à la commande, 30 % à la validation de la structure, 20 % à la validation du développement et 10 % avant la mise en ligne.",
+          "Le délai indicatif est de 2 à 3 semaines. Le calendrier de paiement conseillé est de 40 % à la commande, 30 % à la validation de la structure, 20 % à la validation du développement et 10 % avant la mise en ligne.",
         bullets: [
           "Les contenus, accès et validations fournis par le client conditionnent le planning",
           "Le tracking est vérifié avant d’interpréter les résultats",
@@ -292,7 +340,7 @@ export const pageContentByRoute: Record<PageRoute, PageContent> = {
         ],
       },
       {
-        heading: "Visibilité — 390 € HT par mois",
+        heading: "Visibilité — 290 € HT par mois",
         body:
           "Ce forfait reprend le socle technique et ajoute un suivi régulier des contenus, du référencement et de la présence locale. Il vise une amélioration continue, sans promettre une position précise sur Google.",
         bullets: [
@@ -304,7 +352,7 @@ export const pageContentByRoute: Record<PageRoute, PageContent> = {
         ],
       },
       {
-        heading: "Acquisition — 690 € HT par mois",
+        heading: "Acquisition — 490 € HT par mois",
         body:
           "Le forfait couvre le suivi des conversions, le pilotage des campagnes et les recommandations sur les pages d’atterrissage. Le budget média reste distinct et payé directement à la régie.",
         bullets: [

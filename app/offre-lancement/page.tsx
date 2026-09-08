@@ -67,9 +67,9 @@ export default function LaunchOfferPage() {
 
           <div className={styles.offerGrid} aria-label="Tarifs de lancement">
             <article className={styles.offerCard}>
-              <p>Site vitrine</p>
-              <strong>960 € HT</strong>
-              <span>au lieu de 1 200 € HT</span>
+              <p>One page</p>
+              <strong>480 € HT</strong>
+              <span>au lieu de 600 € HT</span>
             </article>
             <article className={`${styles.offerCard} ${styles.offerCardFeatured}`}>
               <p>Site acquisition</p>

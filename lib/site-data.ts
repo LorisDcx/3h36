@@ -4,7 +4,7 @@ export type NavigationItem = {
 };
 
 export type Offer = {
-  id: "site-vitrine" | "site-acquisition" | "solutions-metiers";
+  id: "one-page" | "site-vitrine" | "site-acquisition" | "solutions-metiers";
   title: string;
   description: string;
   price: string;
@@ -175,6 +175,22 @@ export const expertises = [
 
 export const offers: readonly Offer[] = [
   {
+    id: "one-page",
+    title: "One page",
+    description:
+      "Une page claire et rapide pour présenter une activité, une offre ou un lancement et faciliter le premier contact.",
+    price: "À partir de 600 € HT",
+    features: [
+      "Cadrage du message et de la structure",
+      "Une page responsive sur mesure",
+      "Formulaire et appels à l’action",
+      "Socle SEO et mesure d’audience",
+      "Mise en ligne et prise en main",
+    ],
+    timeline: "1 semaine",
+    cta: { label: "Découvrir l’offre", href: "/one-page" },
+  },
+  {
     id: "site-vitrine",
     title: "Site vitrine",
     description:
@@ -187,7 +203,7 @@ export const offers: readonly Offer[] = [
       "Socle SEO et mesure d’audience",
       "Mise en ligne et prise en main",
     ],
-    timeline: "2 à 4 semaines après réception des contenus",
+    timeline: "1 à 2 semaines",
     cta: { label: "Découvrir l’offre", href: "/site-vitrine" },
   },
   {
@@ -196,7 +212,7 @@ export const offers: readonly Offer[] = [
     description:
       "Un dispositif plus complet pour être trouvé, guider vers l’action et mesurer les demandes obtenues.",
     price: "À partir de 2 500 € HT",
-    badge: "Le plus complet",
+    badge: "Le plus orienté résultats",
     features: [
       "Cadrage marketing",
       "8 à 10 pages orientées conversion",
@@ -204,7 +220,7 @@ export const offers: readonly Offer[] = [
       "Formulaires qualifiants et tracking",
       "Suivi pendant 30 jours",
     ],
-    timeline: "4 à 8 semaines",
+    timeline: "2 à 3 semaines",
     cta: { label: "Voir le périmètre", href: "/site-acquisition" },
   },
   {
@@ -220,7 +236,7 @@ export const offers: readonly Offer[] = [
       "Développement sur mesure",
       "Déploiement et évolutions",
     ],
-    timeline: "Planning défini après cadrage",
+    timeline: "Délai défini après cadrage",
     cta: { label: "Étudier le besoin", href: "/solutions-metiers" },
   },
 ];
@@ -391,7 +407,7 @@ export const monthlyPlans = [
   {
     id: "visibilite",
     name: "Visibilité",
-    price: "390 € HT / mois",
+    price: "290 € HT / mois",
     description: "Pour faire progresser régulièrement les contenus et la présence dans les recherches.",
     features: ["Socle technique", "Suivi SEO", "Optimisation locale", "Contenu ou page prioritaire", "Point de pilotage"],
     note: "Aucune position sur Google ne peut être garantie.",
@@ -400,7 +416,7 @@ export const monthlyPlans = [
   {
     id: "acquisition",
     name: "Acquisition",
-    price: "690 € HT / mois",
+    price: "490 € HT / mois",
     description: "Pour piloter campagnes, conversions et améliorations des pages d’atterrissage.",
     features: ["Tracking des conversions", "Pilotage SEA", "Optimisation des campagnes", "Recommandations de pages", "Reporting utile"],
     note: "Le budget média est distinct et payé directement à la régie.",
@@ -426,7 +442,7 @@ export const collectiveRoles = [
 export const faqItems = [
   {
     question: "Combien coûte un projet avec 3h36 agency ?",
-    answer: "Le site vitrine démarre à 1 200 € HT, le site d’acquisition à 2 500 € HT et les outils métiers sont chiffrés après cadrage. Toute proposition détaille le périmètre, les options et les coûts tiers éventuels.",
+    answer: "Le one page démarre à 600 € HT, le site vitrine à 1 200 € HT, le site d’acquisition à 2 500 € HT et les outils métiers sont chiffrés après cadrage. Toute proposition détaille le périmètre, les options et les coûts tiers éventuels.",
   },
   {
     question: "Avec qui vais-je travailler ?",
@@ -434,7 +450,7 @@ export const faqItems = [
   },
   {
     question: "Combien de temps faut-il prévoir ?",
-    answer: "Comptez généralement 2 à 4 semaines pour un site vitrine après réception des contenus, et 4 à 8 semaines pour un site d’acquisition. Un outil métier fait l’objet d’un planning spécifique.",
+    answer: "Comptez généralement une semaine pour un one page, une à deux semaines pour un site vitrine et deux à trois semaines pour un site d’acquisition. Un outil métier fait l’objet d’un planning spécifique.",
   },
   {
     question: "Pouvez-vous reprendre un site ou une identité existante ?",

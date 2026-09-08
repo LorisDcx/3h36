@@ -60,6 +60,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 const displayedPrices: Partial<Record<string, string>> = {
+  "one-page": "À partir de 600 € HT",
   "site-vitrine": "À partir de 1 200 € HT",
   "site-acquisition": "À partir de 2 500 € HT",
   "solutions-metiers": "Sur devis",
@@ -141,20 +142,20 @@ function ServicesOverview() {
 
 function ComparisonTable() {
   const rows = [
-    ["Design responsive", "Oui", "Oui", "Selon projet"],
-    ["SEO technique", "Base", "Avancé", "Selon projet"],
-    ["Tracking", "Base", "Complet", "Sur mesure"],
-    ["Landing pages", "Option", "Inclus", "Selon projet"],
-    ["Automatisation", "Non", "Option", "Oui"],
-    ["Formation", "Oui", "Oui", "Oui"],
-    ["Accompagnement", "Option", "30 jours", "Contrat dédié"],
-    ["Prix", "Dès 1 200 €", "Dès 2 500 €", "Sur devis"],
+    ["Design responsive", "Oui", "Oui", "Oui", "Selon projet"],
+    ["SEO technique", "Base", "Base", "Avancé", "Selon projet"],
+    ["Tracking", "Base", "Base", "Complet", "Sur mesure"],
+    ["Landing pages", "Non", "Option", "Inclus", "Selon projet"],
+    ["Automatisation", "Non", "Non", "Option", "Oui"],
+    ["Formation", "Oui", "Oui", "Oui", "Oui"],
+    ["Accompagnement", "Option", "Option", "30 jours", "Contrat dédié"],
+    ["Prix", "Dès 600 €", "Dès 1 200 €", "Dès 2 500 €", "Sur devis"],
   ];
   return (
     <div className="comparison-wrap">
       <table className="comparison-table">
-        <caption className="sr-only">Comparaison des trois offres 3h36 Agency</caption>
-        <thead><tr><th>Fonctionnalité</th><th>Site vitrine</th><th>Site acquisition</th><th>Solutions métiers</th></tr></thead>
+        <caption className="sr-only">Comparaison des quatre offres 3h36 Agency</caption>
+        <thead><tr><th>Fonctionnalité</th><th>One page</th><th>Site vitrine</th><th>Site acquisition</th><th>Outil métier</th></tr></thead>
         <tbody>{rows.map((row) => <tr key={row[0]}>{row.map((cell, index) => <td key={`${row[0]}-${index}`}>{index === 0 ? <strong>{cell}</strong> : cell}</td>)}</tr>)}</tbody>
       </table>
     </div>

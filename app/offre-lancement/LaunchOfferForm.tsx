@@ -6,14 +6,15 @@ import { getLeadAttribution, trackAnalyticsEvent } from "@/lib/analytics-client"
 import styles from "./launch-offer.module.css";
 
 const PROJECT_OPTIONS = [
+  { value: "one-page", label: "One page", note: "Présenter une activité ou une offre rapidement" },
   { value: "site-vitrine", label: "Site vitrine", note: "Présenter clairement votre entreprise" },
   { value: "site-acquisition", label: "Site acquisition", note: "Générer des demandes et mesurer les conversions" },
   { value: "refonte", label: "Refonte de site", note: "Moderniser un site existant" },
 ] as const;
 
 const BUDGET_OPTIONS = [
-  "Moins de 1 200 €",
-  "1 200 à 2 500 €",
+  "Moins de 600 €",
+  "600 à 2 500 €",
   "2 500 à 5 000 €",
   "Plus de 5 000 €",
   "À définir",

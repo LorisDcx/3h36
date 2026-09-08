@@ -244,7 +244,7 @@ export default function Home() {
               <h2 id="offers-title">Savoir ce que l’on achète avant de commencer.</h2>
             </div>
             <p>
-              Trois cadres pour se situer. Le devis final précise les livrables, les responsabilités, le calendrier et ce qui n’est pas inclus.
+              Quatre cadres pour se situer. Le devis final précise les livrables, les responsabilités, le calendrier et ce qui n’est pas inclus.
             </p>
           </div>
           <div className="compact-offer-grid">
