@@ -144,37 +144,6 @@ export const caseStudies: Record<ProjectSlug, CaseStudy> = {
       "Le studio dispose d’un site qui présente autant la personnalité artistique que le cadre concret d’un projet, du premier repérage à la demande de rendez-vous.",
     stack: ["Astro", "React", "Tailwind", "GSAP", "Lenis", "Netlify"],
   },
-  flowsaver: {
-    headline: "Rendre lisible le passage critique de l’essai au paiement.",
-    introduction:
-      "FlowSaver est une couche Stripe-native conçue pour suivre les essais gratuits et déclencher les bons scénarios lorsqu’un paiement ou une conversion nécessite une action.",
-    audience: "Équipes SaaS et fondateurs indépendants utilisant Stripe",
-    challenge:
-      "Les équipes reconstruisent souvent les mêmes webhooks, relances et écrans de suivi. Le produit devait expliquer une mécanique complexe tout en restant simple à connecter et à piloter.",
-    approach:
-      "Le parcours a été organisé autour de trois moments : connecter Stripe, activer un scénario puis suivre les essais, paiements et récupérations depuis un dashboard unique.",
-    contributions: [
-      {
-        title: "Stratégie produit",
-        description:
-          "Un positionnement centré sur la continuité essai-paiement et des cas d’usage immédiatement compréhensibles.",
-      },
-      {
-        title: "Expérience SaaS",
-        description:
-          "Landing, onboarding, dashboard, suivi des paiements et actions opérateur conçus comme un seul parcours.",
-      },
-      {
-        title: "Intégration Stripe",
-        description:
-          "Connexion Stripe Connect, essais et checkout hébergés, widget d’intégration et scénarios automatisés de récupération.",
-      },
-    ],
-    outcome:
-      "FlowSaver transforme une infrastructure dispersée en un produit cohérent, capable de montrer où se situe chaque essai et quelle action peut suivre.",
-    stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Stripe Connect", "Netlify"],
-    note: "Le produit est actuellement présenté comme une bêta expérimentale.",
-  },
   wildeye: {
     headline: "Explorer le vivant sans exposer ce qui doit rester protégé.",
     introduction:
@@ -206,62 +175,32 @@ export const caseStudies: Record<ProjectSlug, CaseStudy> = {
     stack: ["Next.js", "React", "TypeScript", "Mapbox GL", "Supabase", "Zustand"],
   },
   cramdesk: {
-    headline: "Transformer un PDF de cours en session de révision.",
+    headline: "Montrer comment réviser un cours avant de déposer son PDF.",
     introduction:
-      "Cramdesk part d’un geste familier — déposer un document — pour produire les formats dont un étudiant a besoin pour apprendre et s’entraîner.",
-    audience: "Étudiants qui révisent à partir de supports PDF",
+      "Sur CramDesk, un étudiant peut essayer trois façons de réviser la membrane cellulaire à partir du même cours de biologie.",
+    audience: "Étudiants qui révisent à partir de cours en PDF",
     challenge:
-      "La richesse fonctionnelle pouvait rapidement rendre le service abstrait. La priorité était de faire comprendre le bénéfice dès le premier écran et de réduire la distance entre le document et la première activité de révision.",
+      "Que va devenir mon cours une fois le fichier envoyé ? Pour répondre à cette question, il fallait montrer à quoi ressemble une séance de révision.",
     approach:
-      "L’expérience a été recentrée sur le dépôt du PDF, puis sur une démonstration courte du traitement et des formats générés. Le ton, les preuves visuelles et les appels à l’action restent directs.",
+      "Le premier écran propose de déposer un PDF. Juste en dessous, une démonstration interactive permet de découvrir l’espace de travail sans avoir de document sous la main.",
     contributions: [
       {
-        title: "Positionnement",
+        title: "Un atelier de révision",
         description:
-          "Une promesse simple, formulée autour du résultat immédiat pour l’étudiant plutôt que de la technologie employée.",
+          "Le fond crème quadrillé évoque une page de cahier. Les titres en caractères à empattements et les illustrations au trait reprennent les codes des fiches de cours.",
       },
       {
-        title: "Parcours de conversion",
+        title: "Un dépôt de fichier guidé",
         description:
-          "Dépôt du PDF dans le héros, explication en trois étapes et progression claire vers la création d’un compte.",
+          "Les accents rouge brique attirent le regard vers le bouton de sélection. Le format accepté et la taille maximale du fichier figurent juste en dessous.",
       },
       {
-        title: "Présentation du produit",
+        title: "Un cours à explorer",
         description:
-          "Flashcards, QCM, résumés, présentations, chat documentaire, progression et exports rendus faciles à parcourir.",
+          "L’étudiant lit une synthèse, retourne des cartes de révision et teste ses connaissances avec un quiz sur le même chapitre.",
       },
     ],
     outcome:
-      "Le service rend tangible une proposition pourtant large : partir d’un seul document et accéder rapidement à plusieurs manières de réviser.",
-  },
-  "loris-lazulis": {
-    headline: "Installer la confiance avant un achat engageant.",
-    introduction:
-      "Loris Lazulis accompagne de manière indépendante les particuliers qui souhaitent mieux comprendre une pierre naturelle certifiée avant de l’acheter.",
-    audience: "Particuliers préparant l’achat d’une pierre naturelle certifiée",
-    challenge:
-      "Certificats, provenance et intérêts commerciaux rendent ce marché difficile à lire. Le service devait inspirer confiance sans se présenter comme vendeur, expert de laboratoire ou organisme de certification.",
-    approach:
-      "Une direction quiet luxury, des espaces généreux et une rédaction pédagogique installent une posture calme. La méthode, les honoraires et les limites d’intervention sont expliqués avant le formulaire.",
-    contributions: [
-      {
-        title: "Positionnement & rédaction",
-        description:
-          "Un rôle indépendant clairement délimité, une méthode compréhensible et un vocabulaire qui évite toute promesse excessive.",
-      },
-      {
-        title: "Direction éditoriale",
-        description:
-          "Palette pierre, typographies élégantes, blog et contenus consacrés à la provenance et aux documents de certification.",
-      },
-      {
-        title: "Qualification des demandes",
-        description:
-          "Un formulaire structuré autour du type de pierre, du budget, de l’usage et du délai pour préparer l’échange.",
-      },
-    ],
-    outcome:
-      "La présence en ligne clarifie le service, son cadre et ses honoraires tout en donnant aux visiteurs les informations nécessaires avant de demander un accompagnement.",
-    stack: ["Astro", "Tailwind", "React Islands", "MDX", "Vercel"],
+      "L’étudiant peut comparer les trois formats sur un exemple concret, puis importer son propre cours pour le résumer, poser des questions et s’entraîner.",
   },
 };

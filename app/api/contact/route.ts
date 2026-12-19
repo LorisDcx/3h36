@@ -1,4 +1,5 @@
 import { checkLeadRateLimit } from "@/lib/lead-rate-limit";
+import { contactTopics } from "@/lib/contact-topics";
 
 const NEEDS = {
   "project-contact": {
@@ -15,16 +16,17 @@ const NEEDS = {
   },
 } as const;
 
-const FOCUSES = {
-  site: { label: "Site web & outils" },
-  visibility: { label: "Visibilité & acquisition" },
-  image: { label: "Image & contenus" },
+const FOCUS_LABELS = {
+  ...contactTopics,
+  // Keep accepting requests from older versions of the form already open in a browser.
+  visibility: "Visibilité & acquisition",
+  image: "Image & contenus",
 } as const;
 
 const DEFAULT_CONTACT_EMAIL = "contact@3h36agency.fr";
 
 type NeedKey = keyof typeof NEEDS;
-type FocusKey = keyof typeof FOCUSES;
+type FocusKey = keyof typeof FOCUS_LABELS;
 
 type ContactAttribution = {
   landingPage: string;
@@ -52,11 +54,11 @@ type ContactPayload = {
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function isNeedKey(value: string): value is NeedKey {
-  return value in NEEDS;
+  return Object.hasOwn(NEEDS, value);
 }
 
 function isFocusKey(value: string): value is FocusKey {
-  return value in FOCUSES;
+  return Object.hasOwn(FOCUS_LABELS, value);
 }
 
 function cleanText(value: unknown, maxLength: number) {
@@ -179,7 +181,7 @@ export async function POST(request: Request) {
   }
 
   const need = NEEDS[payload.need];
-  const focus = payload.focus ? FOCUSES[payload.focus] : null;
+  const focus = payload.focus ? FOCUS_LABELS[payload.focus] : null;
   const recipient = process.env.CONTACT_EMAIL?.trim() || DEFAULT_CONTACT_EMAIL;
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = process.env.CONTACT_FROM_EMAIL?.trim();
@@ -197,7 +199,7 @@ export async function POST(request: Request) {
   const safePhone = escapeHtml(payload.phone || "Non renseigné");
   const safeDescription = escapeHtml(payload.description).replaceAll("\n", "<br>");
   const safeNeed = escapeHtml(need.label);
-  const safeFocus = escapeHtml(focus?.label || "Non précisé");
+  const safeFocus = escapeHtml(focus || "Non précisé");
   const attributionText = payload.attribution
     ? [
         "",
@@ -231,10 +233,10 @@ export async function POST(request: Request) {
       from,
       to: [recipient],
       reply_to: payload.email,
-      subject: `[3h36] ${focus?.label || need.label} · ${payload.company}`,
+      subject: `[3h36] ${focus || need.label} · ${payload.company}`,
       text: [
         `Besoin : ${need.label}`,
-        `Sujet principal : ${focus?.label || "Non précisé"}`,
+        `Sujet principal : ${focus || "Non précisé"}`,
         `Nom : ${payload.name}`,
         `Entreprise : ${payload.company}`,
         `E-mail : ${payload.email}`,

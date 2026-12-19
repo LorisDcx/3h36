@@ -1,9 +1,10 @@
+import type { ContactHref } from "@/lib/contact-topics";
+
 export type SeoSectorPagePath =
   | "secteurs"
   | "secteurs/batiment"
   | "secteurs/batiment/seo-local"
   | "secteurs/batiment/google-ads"
-  | "secteurs/batiment/photo-video"
   | "secteurs/pme"
   | "secteurs/startups"
   | "secteurs/independants";
@@ -28,7 +29,7 @@ export type SectorPageCta = Readonly<{
   title: string;
   description: string;
   label: string;
-  href: "/contact";
+  href: ContactHref;
 }>;
 
 export type SeoSectorPage = Readonly<{
@@ -243,12 +244,12 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
     seo: {
       title: "Communication et acquisition pour le bâtiment en Savoie | 3h36",
       description:
-        "Un système digital pour artisans et entreprises du bâtiment en Savoie : métiers, chantiers, SEO local, Google Ads, photo, vidéo et devis qualifiés.",
+        "Sites internet, SEO local et Google Ads pour artisans et entreprises du bâtiment en Savoie. Présentez vos chantiers et qualifiez vos demandes de devis.",
     },
     eyebrow: "Bâtiment, rénovation et maîtrise d’œuvre",
     h1: "Rendre votre savoir-faire visible avant même la première visite de chantier.",
     lead:
-      "Dans le bâtiment, la confiance se construit avec des faits : des métiers clairement délimités, des chantiers comparables, une zone réaliste, des images propres et une prise de contact adaptée. 3h36 réunit site, SEO local, campagnes et production visuelle dans un système conçu pour réduire les demandes hors cible et donner aux bons prospects les raisons de vous appeler.",
+      "Dans le bâtiment, vos prospects veulent voir les prestations, les chantiers comparables et la zone desservie. 3h36 organise ces informations sur votre site et pilote le SEO local et Google Ads pour attirer des demandes compatibles avec votre activité.",
     audience: [
       {
         title: "Artisans et entreprises spécialisées",
@@ -329,7 +330,7 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
       {
         title: "3. Choisir les bons leviers",
         description:
-          "Le SEO local capte une demande durable, Google Ads répond à une intention immédiate, et la photo-vidéo alimente les pages comme les campagnes. Leur poids dépend du métier et du calendrier commercial.",
+          "Le SEO local développe la visibilité dans la durée et Google Ads capte les recherches sur les prestations et zones prioritaires. Les pages de chantier et les visuels que vous fournissez aident les prospects à se décider.",
       },
       {
         title: "4. Relier acquisition et terrain",
@@ -354,7 +355,7 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
           "Un format réutilisable pour présenter le contexte, l’intervention, les contraintes et les visuels validés de chaque chantier pertinent.",
       },
       {
-        title: "Plan SEO, Ads et contenus",
+        title: "Plan SEO, Google Ads et pages de services",
         description:
           "Une feuille de route coordonnée entre recherche locale, campagnes, images, avis et mesure des conversions.",
       },
@@ -395,7 +396,7 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
       {
         question: "Pouvez-vous travailler avec nos photos de chantier existantes ?",
         answer:
-          "Oui après inventaire de leur qualité, de leur contexte et des droits de diffusion. Les images utiles peuvent être organisées et complétées par une production pensée pour les pages et formats manquants.",
+          "Oui. Nous sélectionnons avec vous les images disponibles et autorisées, puis les intégrons aux pages de services et de réalisations avec le contexte du chantier.",
       },
       {
         question: "Comment savoir si le SEO ou Google Ads doit passer en premier ?",
@@ -413,11 +414,6 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
         href: "/secteurs/batiment/google-ads",
         label: "Google Ads pour le bâtiment",
         description: "Capter une demande active sans payer durablement les mauvaises recherches.",
-      },
-      {
-        href: "/secteurs/batiment/photo-video",
-        label: "Photo et vidéo de chantier",
-        description: "Transformer le travail réalisé en preuves commerciales réutilisables.",
       },
       {
         href: "/site-internet-batiment-savoie",
@@ -616,11 +612,6 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
         description: "Tester et capter une demande immédiate sur des recherches sélectionnées.",
       },
       {
-        href: "/secteurs/batiment/photo-video",
-        label: "Photo et vidéo de chantier",
-        description: "Créer les preuves visuelles qui enrichissent métiers et réalisations.",
-      },
-      {
         href: "/secteurs/batiment",
         label: "Système digital bâtiment",
         description: "Replacer le SEO local dans une stratégie complète de demandes qualifiées.",
@@ -817,11 +808,6 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
         description: "Construire en parallèle une visibilité organique sur les métiers et zones utiles.",
       },
       {
-        href: "/secteurs/batiment/photo-video",
-        label: "Photo et vidéo de chantier",
-        description: "Alimenter les annonces et landing pages avec des preuves propres à l’entreprise.",
-      },
-      {
         href: "/secteurs/batiment",
         label: "Système digital bâtiment",
         description: "Relier campagnes, site, réputation locale et traitement des demandes.",
@@ -832,208 +818,7 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
       description:
         "Indiquez vos prestations prioritaires, votre zone, votre capacité et vos campagnes existantes. Nous déterminerons si Ads est le bon premier levier et dans quelles limites.",
       label: "Cadrer une campagne",
-      href: "/contact",
-    },
-  },
-
-  "secteurs/batiment/photo-video": {
-    path: "secteurs/batiment/photo-video",
-    seo: {
-      title: "Photo et vidéo de chantier en Savoie | 3h36",
-      description:
-        "Reportages photo et vidéo pour artisans et entreprises du bâtiment : chantiers, gestes métier, équipes et contenus pensés pour site, SEO et campagnes.",
-    },
-    eyebrow: "Production visuelle pour le bâtiment",
-    h1: "Transformer vos chantiers en preuves que vos prospects peuvent comprendre.",
-    lead:
-      "Une belle image finale ne raconte pas toujours la difficulté résolue, les gestes maîtrisés ni le rôle de l’entreprise. 3h36 prépare les prises de vue à partir des usages commerciaux : pages métier, études de chantier, recrutement, réseaux ou campagnes. Chaque reportage vise une matière visuelle exploitable, contextualisée et respectueuse des contraintes du site.",
-    audience: [
-      {
-        title: "Artisans dont le savoir-faire est visuel",
-        description:
-          "Métiers où la précision du geste, la qualité des finitions, les matériaux et les étapes expliquent mieux la valeur qu’une longue promesse commerciale.",
-      },
-      {
-        title: "Entreprises avec des chantiers de référence",
-        description:
-          "Structures qui veulent documenter une opération représentative avant qu’elle ne devienne inaccessible, occupée ou masquée par la suite des travaux.",
-      },
-      {
-        title: "Équipes qui recrutent",
-        description:
-          "Entreprises souhaitant montrer les personnes, l’environnement, les moyens et la réalité du travail sans recourir uniquement à des images génériques.",
-      },
-      {
-        title: "Acteurs B2B qui doivent expliquer une intervention",
-        description:
-          "Maîtres d’œuvre, bureaux d’études, fabricants et spécialistes pour lesquels schémas, plans, contexte et parole d’expert complètent la seule vue du résultat.",
-      },
-    ],
-    realities: [
-      {
-        title: "Le bon moment de prise de vue est court",
-        description:
-          "Certaines étapes ne restent visibles que quelques heures ou quelques jours. Le planning éditorial doit suivre l’avancement du chantier et identifier les séquences irremplaçables.",
-      },
-      {
-        title: "La sécurité et les autorisations priment",
-        description:
-          "Accès, équipements, coactivité, droit à l’image, confidentialité et accord du client final sont cadrés avant la production. Une image utile ne justifie jamais de perturber ou de mettre en risque le chantier.",
-      },
-      {
-        title: "Un format ne convient pas à tous les supports",
-        description:
-          "Une bannière de site, une étude de cas, une vidéo verticale et une annonce demandent des cadrages, durées et espaces de texte différents. Les usages doivent être connus avant la prise de vue.",
-      },
-      {
-        title: "Le contexte donne sa valeur à l’image",
-        description:
-          "Lieu, contrainte, étape et métier permettent au prospect de comprendre ce qu’il regarde. Sans légende ni classement, même une photothèque de qualité devient difficile à exploiter.",
-      },
-    ],
-    problems: [
-      {
-        title: "Uniquement des photos avant-après",
-        description:
-          "Elles montrent une transformation mais pas toujours la méthode, les détails, l’équipe ni la complexité. Les étapes intermédiaires rendent le savoir-faire plus tangible.",
-      },
-      {
-        title: "Des images verticales récupérées au hasard",
-        description:
-          "Les photos prises pour un message rapide manquent souvent de résolution, stabilité, variété et cadrages adaptés aux pages du site ou aux supports imprimés.",
-      },
-      {
-        title: "Un reportage sans plan de diffusion",
-        description:
-          "Une production peut rester inutilisée si personne ne sait quelles pages, publications, campagnes ou présentations elle doit alimenter.",
-      },
-      {
-        title: "Des visuels sans informations associées",
-        description:
-          "Lorsque métier, commune, date, étape, matériaux et autorisations ne sont pas consignés, retrouver et publier correctement les images devient coûteux.",
-      },
-    ],
-    approach: [
-      {
-        title: "1. Définir les usages et la narration",
-        description:
-          "Nous listons les pages et formats à alimenter, les messages, les gestes à montrer, les intervenants et les informations nécessaires à la future étude de cas.",
-      },
-      {
-        title: "2. Préparer le chantier",
-        description:
-          "Repérage, horaires, lumière, accès, sécurité, personnes, autorisations et moments clés sont anticipés avec l’interlocuteur responsable.",
-      },
-      {
-        title: "3. Produire une matière variée",
-        description:
-          "Vues d’ensemble, détails, gestes, portraits, ambiance, progression et séquences vidéo sont captés selon le périmètre validé, sans mise en scène incompatible avec le terrain.",
-      },
-      {
-        title: "4. Livrer pour la diffusion",
-        description:
-          "Sélection, traitement, montage, déclinaisons et classement facilitent l’utilisation sur le site, les réseaux, les campagnes, les dossiers et les supports de recrutement.",
-      },
-    ],
-    deliverables: [
-      {
-        title: "Plan de prises de vue",
-        description:
-          "Une liste organisée des séquences, personnes, gestes, détails et formats nécessaires en fonction des usages retenus.",
-      },
-      {
-        title: "Reportage photo de chantier",
-        description:
-          "Une sélection cohérente de vues larges, détails, actions et équipes, traitée pour les supports définis au cadrage.",
-      },
-      {
-        title: "Séquences ou montage vidéo",
-        description:
-          "Selon le projet, des rushes organisés ou des formats montés conçus pour une page, une présentation ou des publications spécifiques.",
-      },
-      {
-        title: "Déclinaisons multi-supports",
-        description:
-          "Des exports adaptés aux proportions et contraintes du web, des réseaux, de la publicité ou de documents commerciaux prévus au périmètre.",
-      },
-      {
-        title: "Fiche de contexte éditorial",
-        description:
-          "Les informations validées du chantier sont associées aux médias pour faciliter légendes, textes alternatifs et rédaction d’une étude de réalisation.",
-      },
-    ],
-    qualificationCriteria: [
-      {
-        title: "Un chantier représentatif",
-        description:
-          "Le sujet doit correspondre aux types de projets que l’entreprise veut obtenir, ou montrer un savoir-faire utile à sa marque employeur et à ses partenaires.",
-      },
-      {
-        title: "Un accès sécurisé et coordonné",
-        description:
-          "Un interlocuteur doit pouvoir confirmer les conditions d’accès, les équipements requis, les étapes et la compatibilité de la production avec le planning du chantier.",
-      },
-      {
-        title: "Des autorisations clarifiées",
-        description:
-          "Client final, propriétaires, personnes identifiables, plans et informations sensibles sont vérifiés avant diffusion. Les usages autorisés doivent être compris par les parties concernées.",
-      },
-      {
-        title: "Des supports cibles identifiés",
-        description:
-          "Le reportage gagne en valeur lorsque site, étude de cas, campagnes, recrutement ou réseaux sont priorisés avant de choisir les cadrages et livrables.",
-      },
-    ],
-    faq: [
-      {
-        question: "Pouvez-vous intervenir pendant un chantier en activité ?",
-        answer:
-          "Oui si les conditions d’accès, de sécurité et de coactivité sont validées avec l’entreprise responsable. Le déroulé est adapté pour limiter l’impact sur les équipes et respecter les zones interdites.",
-      },
-      {
-        question: "Faut-il filmer tout le chantier ?",
-        answer:
-          "Non. Quelques étapes choisies peuvent mieux raconter l’intervention qu’une captation continue. Nous sélectionnons les moments selon le savoir-faire à montrer et les contenus prévus.",
-      },
-      {
-        question: "Proposez-vous des prises de vue par drone ?",
-        answer:
-          "Elles ne sont envisagées que lorsque le sujet le justifie et que la zone, la météo, les autorisations et le cadre réglementaire permettent l’intervention d’un opérateur adapté. Ce besoin est confirmé au cadrage.",
-      },
-      {
-        question: "Les images peuvent-elles améliorer le SEO ?",
-        answer:
-          "Des images originales, légères, correctement nommées et contextualisées enrichissent une page et sa compréhension. Elles ne remplacent ni un contenu utile, ni une architecture claire, ni l’autorité nécessaire au référencement.",
-      },
-    ],
-    relatedRoutes: [
-      {
-        href: "/photo-video-entreprise-savoie",
-        label: "Photo et vidéo d’entreprise",
-        description: "Découvrir l’offre de production visuelle au-delà du seul chantier.",
-      },
-      {
-        href: "/secteurs/batiment/seo-local",
-        label: "SEO local bâtiment",
-        description: "Intégrer les réalisations aux pages métiers et à la visibilité locale.",
-      },
-      {
-        href: "/secteurs/batiment/google-ads",
-        label: "Google Ads bâtiment",
-        description: "Utiliser des preuves visuelles cohérentes sur les pages d’acquisition.",
-      },
-      {
-        href: "/secteurs/batiment",
-        label: "Système digital bâtiment",
-        description: "Relier les contenus aux chantiers, aux zones et aux demandes qualifiées.",
-      },
-    ],
-    cta: {
-      title: "Le prochain chantier peut devenir une preuve durable.",
-      description:
-        "Indiquez le type d’ouvrage, l’étape à venir, le lieu et les supports que vous souhaitez alimenter. Nous préparerons un périmètre compatible avec le terrain.",
-      label: "Préparer un reportage",
-      href: "/contact",
+      href: "/contact?sujet=sea",
     },
   },
 
@@ -1199,7 +984,7 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
       {
         question: "Pouvez-vous travailler avec notre équipe ou nos prestataires actuels ?",
         answer:
-          "Oui si les rôles, accès, livrables et décisions sont clarifiés. Le collectif peut prendre un périmètre complet ou s’intégrer à une équipe interne et à des partenaires déjà en place.",
+          "Oui si les rôles, accès, livrables et décisions sont clarifiés. L’agence peut piloter le périmètre convenu avec l’équipe interne et les partenaires déjà en place.",
       },
       {
         question: "Comment préparer la visibilité dans les moteurs IA ?",
@@ -1258,7 +1043,7 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
       {
         title: "Startups qui préparent un lancement",
         description:
-          "Projets ayant besoin d’aligner identité, démonstration, liste d’attente, demande de démo ou premier parcours de conversion autour d’une date et d’une cible.",
+          "Projets ayant besoin d’aligner le site, la démonstration et la prise de contact autour d’une date et d’un public précis.",
       },
       {
         title: "Jeunes entreprises qui professionnalisent leur image",
@@ -1324,7 +1109,7 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
       {
         title: "2. Construire un socle modulable",
         description:
-          "Positionnement, langage, identité et composants sont assez cohérents pour inspirer confiance, mais assez souples pour intégrer les apprentissages sans recommencer entièrement.",
+          "Les messages et composants du site sont pensés pour intégrer les retours sans reconstruire le parcours à chaque changement.",
       },
       {
         title: "3. Matérialiser l’offre",
@@ -1344,9 +1129,9 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
           "Problème, cible, catégorie, proposition, alternatives, preuves disponibles et vocabulaire de base consignés dans un document utilisable par l’équipe.",
       },
       {
-        title: "Identité visuelle évolutive",
+        title: "Parcours et interface",
         description:
-          "Un système reconnaissable avec règles, composants et déclinaisons prioritaires, dimensionné aux usages présents plutôt qu’à une organisation imaginaire.",
+          "Les écrans et composants nécessaires à la démonstration, à l’inscription ou à la prise de contact.",
       },
       {
         title: "Site ou landing de validation",
@@ -1354,9 +1139,9 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
           "Un parcours qui explique la valeur, matérialise le produit, répond aux principales objections et mesure l’action définie au cadrage.",
       },
       {
-        title: "Kit de lancement",
+        title: "Mesure du lancement",
         description:
-          "Selon le besoin : démonstration, présentation, visuels, contenus fondateurs, e-mails et pages nécessaires pour coordonner la mise sur le marché.",
+          "Le suivi des inscriptions, des demandes de démo ou de l’activation du premier usage choisi.",
       },
       {
         title: "Plan d’expérimentation",
@@ -1388,9 +1173,9 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
     ],
     faq: [
       {
-        question: "Faut-il une identité complète avant de lancer une startup ?",
+        question: "Que faut-il pour lancer un premier site de startup ?",
         answer:
-          "Il faut une identité suffisamment claire et cohérente pour le prochain jalon, pas nécessairement tous les supports imaginables. Nous priorisons les usages réels puis enrichissons le système lorsque l’offre et l’équipe se stabilisent.",
+          "Un public précis, une proposition compréhensible, une preuve disponible et une action à mesurer suffisent pour cadrer une première page.",
       },
       {
         question: "Pouvez-vous travailler à partir d’un MVP existant ?",
@@ -1412,12 +1197,7 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
       {
         href: "/lancement-marque-startup-savoie",
         label: "Lancement de marque startup",
-        description: "Découvrir l’offre de positionnement, identité et mise en marché.",
-      },
-      {
-        href: "/identite-visuelle-chambery",
-        label: "Identité visuelle",
-        description: "Construire un système reconnaissable et réellement utilisable par l’équipe.",
+        description: "Découvrir le cadrage, le site de lancement et le premier test d’acquisition.",
       },
       {
         href: "/site-acquisition",
@@ -1614,11 +1394,6 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
         href: "/site-internet-consultant-savoie",
         label: "Site internet pour consultant",
         description: "Découvrir l’offre de conception dédiée aux experts indépendants.",
-      },
-      {
-        href: "/identite-visuelle-chambery",
-        label: "Identité visuelle",
-        description: "Créer un langage reconnaissable, cohérent avec la personnalité et les missions.",
       },
       {
         href: "/referencement-seo",

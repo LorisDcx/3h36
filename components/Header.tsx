@@ -28,10 +28,17 @@ const headerMenus = [
     id: "solutions",
     label: "Solutions",
     href: "/services",
-    eyebrow: "Créer, rendre visible, convertir",
-    title: "Le bon dispositif pour votre prochain cap.",
-    description: "Sites, image de marque et acquisition réunis dans une même direction.",
+    eyebrow: "Expertises",
+    title: "Stratégie, web et acquisition",
+    description: "Du choix des priorités au suivi des demandes.",
     columns: [
+      {
+        title: "Stratégie & pilotage",
+        links: [
+          { label: "Stratégie digitale", href: "/strategie-digitale-savoie", description: "Audit, feuille de route et décisions de budget." },
+          { label: "Accompagnement mensuel", href: "/accompagnement", description: "Maintenance, visibilité et pilotage." },
+        ],
+      },
       {
         title: "Sites & outils",
         links: [
@@ -42,19 +49,11 @@ const headerMenus = [
         ],
       },
       {
-        title: "Image",
+        title: "SEO, SEA & acquisition",
         links: [
-          { label: "Identité & contenus", href: "/identite-visuelle-chambery", description: "Une image cohérente et reconnaissable." },
-          { label: "Photo & vidéo", href: "/photo-video-entreprise-savoie", description: "Des contenus qui prouvent votre savoir-faire." },
-        ],
-      },
-      {
-        title: "Visibilité",
-        links: [
+          { label: "Google Ads (SEA)", href: "/gestion-google-ads", description: "Campagnes, budget et demandes qualifiées." },
           { label: "Référencement SEO", href: "/referencement-seo", description: "Être trouvé sur les recherches utiles." },
           { label: "Visibilité GEO", href: "/geo", description: "Devenir une source lisible par les IA." },
-          { label: "Gestion Google Ads", href: "/gestion-google-ads", description: "Acheter une visibilité mesurable." },
-          { label: "Accompagnement mensuel", href: "/accompagnement", description: "Faire progresser le dispositif dans la durée." },
         ],
       },
     ],
@@ -97,10 +96,10 @@ const headerMenus = [
       {
         title: "Projets à découvrir",
         links: [
-          { label: "Plum", href: "/realisations/plum", description: "Plateforme, identité et expérience de marque." },
+          { label: "Plum", href: "/realisations/plum", description: "Plateforme et outil de travail éditorial." },
           { label: "Urgeza", href: "/realisations/urgeza", description: "E-commerce et univers de lancement." },
           { label: "AvisZen", href: "/realisations/aviszen", description: "Produit numérique et parcours de confiance." },
-          { label: "Delco Ink", href: "/realisations/delco-ink", description: "Identité et présence digitale." },
+          { label: "Delco Ink", href: "/realisations/delco-ink", description: "Site et parcours de contact local." },
         ],
       },
     ],
@@ -135,14 +134,14 @@ const headerMenus = [
     id: "agency",
     label: "Agence",
     href: "/a-propos",
-    eyebrow: "Le collectif 3h36",
-    title: "Une équipe dimensionnée pour le projet.",
-    description: "Stratégie, création et diffusion coordonnées par un interlocuteur clair.",
+    eyebrow: "3h36 Agency",
+    title: "L’agence à Chambéry",
+    description: "Votre interlocuteur, notre méthode et les modalités d’accompagnement.",
     columns: [
       {
         title: "Nous connaître",
         links: [
-          { label: "À propos", href: "/a-propos", description: "Notre collectif et notre manière de travailler." },
+          { label: "À propos", href: "/a-propos", description: "Loris Ducroux et le fonctionnement de l’agence." },
           { label: "Notre méthode", href: "/methode", description: "Les étapes qui cadrent chaque projet." },
         ],
       },
@@ -177,7 +176,7 @@ export function Logo() {
       </span>
       <span className="brand-copy">
         <strong className="brand-agency">Agency</strong>
-        <span className="brand-signature">Web · image · acquisition</span>
+        <span className="brand-signature">Web · SEO · Google Ads</span>
       </span>
     </span>
   );
@@ -185,7 +184,11 @@ export function Logo() {
 
 export function Header() {
   const pathname = usePathname();
+  const isDiagnosticCampaign = pathname === "/diagnostic-acquisition-locale";
+  const primaryCtaHref = isDiagnosticCampaign ? "#diagnostic" : "/contact";
+  const primaryCtaLabel = isDiagnosticCampaign ? "Diagnostic offert" : "Parler de votre projet";
   const headerRef = useRef<HTMLElement>(null);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -199,6 +202,9 @@ export function Header() {
 
     function closeWithEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
+        if (mobileOpen && headerRef.current?.contains(document.activeElement)) {
+          mobileToggleRef.current?.focus();
+        }
         setOpenMenu(null);
         setMobileOpen(false);
       }
@@ -210,7 +216,7 @@ export function Header() {
       document.removeEventListener("pointerdown", closeFromOutside);
       document.removeEventListener("keydown", closeWithEscape);
     };
-  }, []);
+  }, [mobileOpen]);
 
   function closeNavigation() {
     setOpenMenu(null);
@@ -239,13 +245,13 @@ export function Header() {
 
         </nav>
 
-        <Link className="button button-small header-cta" href="/contact" onClick={closeNavigation}>
-          <span>Parler de votre projet</span>
-          <span className="header-cta-arrow" aria-hidden="true">↗</span>
+        <Link className="button button-small header-cta" href={primaryCtaHref} onClick={closeNavigation}>
+          <span>{primaryCtaLabel}</span>
         </Link>
 
         <div className="mobile-navigation">
           <button
+            ref={mobileToggleRef}
             className="mobile-nav-toggle"
             type="button"
             aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
@@ -266,15 +272,15 @@ export function Header() {
             <nav aria-label="Navigation mobile">
               <div className="mobile-nav-heading">
                 <span>Explorer 3h36</span>
-                <span>Web · image · acquisition</span>
+                <span>Web · SEO · Google Ads</span>
               </div>
 
               {headerMenus.map((menu) => (
                 <MobileDropdown key={menu.id} menu={menu} pathname={pathname} onNavigate={closeNavigation} />
               ))}
 
-              <Link className="button mobile-nav-cta" href="/contact" onClick={closeNavigation} tabIndex={mobileOpen ? 0 : -1}>
-                Parler de votre projet
+              <Link className="button mobile-nav-cta" href={primaryCtaHref} onClick={closeNavigation} tabIndex={mobileOpen ? 0 : -1}>
+                {primaryCtaLabel}
               </Link>
             </nav>
           </div>
@@ -302,6 +308,7 @@ function DesktopDropdown({
   const dropdownId = `desktop-${menu.id}-navigation`;
   const compact = menu.columns.reduce((total, column) => total + column.links.length, 0) <= 4;
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   function cancelPendingClose() {
     if (closeTimerRef.current) {
@@ -335,21 +342,23 @@ function DesktopDropdown({
         onOpen();
       }}
       onMouseLeave={scheduleClose}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          triggerRef.current?.focus();
+          closeImmediately();
+        }
+      }}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) closeImmediately();
       }}
     >
       <button
+        ref={triggerRef}
         className={`nav-menu-trigger${active ? " is-active" : ""}`}
         type="button"
-        aria-haspopup="true"
         aria-controls={dropdownId}
         aria-expanded={open}
         onClick={onToggle}
-        onFocus={() => {
-          cancelPendingClose();
-          onOpen();
-        }}
       >
         <span>{menu.label}</span>
         <span className="nav-menu-chevron" aria-hidden="true">⌄</span>
@@ -368,7 +377,7 @@ function DesktopDropdown({
             <strong>{menu.title}</strong>
             <span className="nav-dropdown-description">{menu.description}</span>
             <span className="nav-dropdown-overview-link">
-              Tout découvrir <span aria-hidden="true">↗</span>
+              Tout découvrir
             </span>
           </Link>
 

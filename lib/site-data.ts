@@ -4,7 +4,7 @@ export type NavigationItem = {
 };
 
 export type Offer = {
-  id: "site-vitrine" | "site-acquisition" | "solutions-metiers";
+  id: "one-page" | "site-vitrine" | "site-acquisition" | "solutions-metiers";
   title: string;
   description: string;
   price: string;
@@ -25,10 +25,8 @@ export type ProjectSlug =
   | "urgeza"
   | "aviszen"
   | "delco-ink"
-  | "flowsaver"
   | "wildeye"
-  | "cramdesk"
-  | "loris-lazulis";
+  | "cramdesk";
 
 export type Project = {
   slug: ProjectSlug;
@@ -84,7 +82,7 @@ export const navigation = [
   { label: "Secteurs", href: "/secteurs" },
   { label: "Réalisations", href: "/realisations" },
   { label: "Ressources", href: "/ressources" },
-  { label: "Collectif", href: "/a-propos" },
+  { label: "Agence", href: "/a-propos" },
 ] as const satisfies readonly NavigationItem[];
 
 export const clientMarks = [
@@ -92,10 +90,8 @@ export const clientMarks = [
   { name: "URGEZA", slug: "urgeza", wordmark: "URGEZA" },
   { name: "AvisZen", slug: "aviszen", image: "/images/clients/aviszen-logo-sm.webp" },
   { name: "Delco Ink", slug: "delco-ink", image: "/images/clients/delco-ink-logo.webp" },
-  { name: "FlowSaver", slug: "flowsaver", wordmark: "FlowSaver" },
   { name: "WildEye", slug: "wildeye", wordmark: "WildEye" },
-  { name: "Cramdesk", slug: "cramdesk", image: "/images/clients/cramdesk-logo-sm.webp", wordmark: "Cramdesk" },
-  { name: "Loris Lazulis", slug: "loris-lazulis", wordmark: "Loris Lazulis" },
+  { name: "CramDesk", slug: "cramdesk", image: "/images/clients/cramdesk-logo-sm.webp", wordmark: "CramDesk" },
 ] as const;
 
 export const expertises = [
@@ -103,13 +99,14 @@ export const expertises = [
     id: "strategie",
     number: "01",
     title: "Stratégie & pilotage",
-    lead: "Donner une direction commune avant de produire.",
+    lead: "Décider quoi faire, dans quel ordre et avec quels moyens.",
     description:
-      "Nous clarifions l’offre, les publics et les priorités. Toute l’équipe avance ensuite avec le même cap et des décisions faciles à suivre.",
-    deliverables: ["Cadrage et priorisation", "Architecture de l’offre", "Planning et coordination"],
+      "Nous clarifions les offres à développer, les publics à toucher et les moyens disponibles. Le cadrage fixe les étapes, les décisions et les indicateurs à suivre.",
+    deliverables: ["Audit et priorités", "Feuille de route et budget", "Coordination et suivi"],
     image: "/images/expertises/strategy-v2.webp",
     imageAlt: "Atelier de stratégie composé de cartes, repères et fils convergeant vers une direction commune",
     visualLabel: "Cadrer avant de produire",
+    link: { href: "/strategie-digitale-savoie", label: "Stratégie digitale et pilotage" },
   },
   {
     id: "digital",
@@ -119,61 +116,44 @@ export const expertises = [
     description:
       "Du site vitrine à l’outil métier, nous concevons la structure, les parcours, l’interface et le développement comme un ensemble lisible.",
     deliverables: ["UX et arborescence", "Design d’interface", "Développement responsive"],
-    image: "/images/expertises/digital-v2.webp",
-    imageAlt: "Ordinateur et tablette présentant un système d’interface abstrait et cohérent",
-    visualLabel: "Des outils pensés pour leurs usages",
-  },
-  {
-    id: "identite",
-    number: "03",
-    title: "Identité & création graphique",
-    lead: "Rendre la marque reconnaissable et cohérente.",
-    description:
-      "Nous créons un langage visuel capable de rester cohérent sur le site, les réseaux et les supports commerciaux.",
-    deliverables: ["Direction artistique", "Identité visuelle", "Déclinaisons print et digitales"],
-    image: "/images/expertises/identity-v2.webp",
-    imageAlt: "Atelier d’identité visuelle avec papiers, formes géométriques et nuancier sans texte",
-    visualLabel: "Un système visuel cohérent",
-  },
-  {
-    id: "photo-video",
-    number: "04",
-    title: "Photo & vidéo",
-    lead: "Montrer le vrai visage de l’activité.",
-    description:
-      "Portraits, gestes métier, lieux et produits donnent une matière crédible à chaque support. Les usages sont prévus dès la prise de vue.",
-    deliverables: ["Intentions et repérage", "Prises de vue", "Montage et déclinaisons"],
-    image: "/images/expertises/photo-video-v2.webp",
-    imageAlt: "Matériel de production photo et vidéo disposé dans un studio éditorial lumineux",
-    visualLabel: "Des images prévues pour leurs supports",
+    image: "/images/projects/aviszen-home-web.webp",
+    imageAlt: "Interface AvisZen avec son générateur de réponses aux avis",
+    visualLabel: "Voir l’étude de cas AvisZen",
+    proof: "/realisations/aviszen",
+    link: { href: "/creation-site-internet-chambery", label: "Création et refonte de sites" },
   },
   {
     id: "acquisition",
-    number: "05",
+    number: "03",
     title: "SEO, SEA & acquisition",
-    lead: "Créer de la visibilité que l’on peut piloter.",
+    lead: "Transformer les recherches en demandes utiles.",
     description:
-      "Nous relions contenus, recherche locale, campagnes et conversions pour comprendre ce qui fonctionne et améliorer le dispositif.",
-    deliverables: ["SEO et recherche locale", "Landing pages", "Suivi et pilotage des campagnes"],
+      "Nous travaillons le référencement naturel et pilotons les campagnes Google Ads. Pages d’atterrissage, suivi des conversions et qualité des demandes guident les décisions de budget.",
+    deliverables: ["Référencement naturel et local", "Campagnes Google Ads (SEA)", "Pages d’atterrissage et conversions", "Coût et qualité des contacts"],
     image: "/images/expertises/acquisition-v2.webp",
     imageAlt: "Système de mesure abstrait représentant une progression maîtrisée de l’acquisition",
     visualLabel: "Mesurer ce qui compte",
-  },
-  {
-    id: "contenus",
-    number: "06",
-    title: "Contenus & réseaux sociaux",
-    lead: "Installer une parole régulière sans la diluer.",
-    description:
-      "Nous construisons une ligne, des formats récurrents et un calendrier réaliste pour publier avec constance sans perdre la cohérence de marque.",
-    deliverables: ["Ligne éditoriale", "Calendrier de publication", "Gabarits et production"],
-    image: "/images/expertises/content-v2.webp",
-    imageAlt: "Organisation éditoriale composée d’un téléphone abstrait, de cartes et d’un calendrier sans texte",
-    visualLabel: "Un rythme éditorial tenable",
+    link: { href: "/gestion-google-ads", label: "Gestion des campagnes Google Ads" },
   },
 ] as const;
 
 export const offers: readonly Offer[] = [
+  {
+    id: "one-page",
+    title: "One page",
+    description:
+      "Une page claire et rapide pour présenter une activité, une offre ou un lancement et faciliter le premier contact.",
+    price: "À partir de 600 € HT",
+    features: [
+      "Cadrage du message et de la structure",
+      "Une page responsive sur mesure",
+      "Formulaire et appels à l’action",
+      "Socle SEO et mesure d’audience",
+      "Mise en ligne et prise en main",
+    ],
+    timeline: "1 semaine",
+    cta: { label: "Découvrir l’offre", href: "/one-page" },
+  },
   {
     id: "site-vitrine",
     title: "Site vitrine",
@@ -187,7 +167,7 @@ export const offers: readonly Offer[] = [
       "Socle SEO et mesure d’audience",
       "Mise en ligne et prise en main",
     ],
-    timeline: "2 à 4 semaines après réception des contenus",
+    timeline: "1 à 2 semaines",
     cta: { label: "Découvrir l’offre", href: "/site-vitrine" },
   },
   {
@@ -196,7 +176,7 @@ export const offers: readonly Offer[] = [
     description:
       "Un dispositif plus complet pour être trouvé, guider vers l’action et mesurer les demandes obtenues.",
     price: "À partir de 2 500 € HT",
-    badge: "Le plus complet",
+    badge: "Le plus orienté résultats",
     features: [
       "Cadrage marketing",
       "8 à 10 pages orientées conversion",
@@ -204,7 +184,7 @@ export const offers: readonly Offer[] = [
       "Formulaires qualifiants et tracking",
       "Suivi pendant 30 jours",
     ],
-    timeline: "4 à 8 semaines",
+    timeline: "2 à 3 semaines",
     cta: { label: "Voir le périmètre", href: "/site-acquisition" },
   },
   {
@@ -220,7 +200,7 @@ export const offers: readonly Offer[] = [
       "Développement sur mesure",
       "Déploiement et évolutions",
     ],
-    timeline: "Planning défini après cadrage",
+    timeline: "Délai défini après cadrage",
     cta: { label: "Étudier le besoin", href: "/solutions-metiers" },
   },
 ];
@@ -310,21 +290,6 @@ export const projects = [
     tone: "sage",
   },
   {
-    slug: "flowsaver",
-    name: "FlowSaver",
-    sector: "SaaS · Stripe",
-    type: "Produit SaaS",
-    context: "Les équipes SaaS doivent protéger le passage de l’essai au paiement sans reconstruire leurs propres scénarios Stripe.",
-    objective: "Rendre lisibles la connexion, le suivi des essais et les actions de récupération dans un même espace.",
-    solution: "Un parcours Stripe-native qui relie landing produit, dashboard, suivi des paiements et scénarios de relance.",
-    levers: ["Stratégie produit", "UX/UI", "Stripe", "Full-stack"],
-    status: "En ligne",
-    href: "https://flowsaver.vercel.app/",
-    image: "/images/projects/flowsaver-home-web.webp",
-    imageAlt: "Aperçu du site FlowSaver",
-    tone: "forest",
-  },
-  {
     slug: "wildeye",
     name: "WildEye",
     sector: "Nature & sciences citoyennes",
@@ -341,33 +306,18 @@ export const projects = [
   },
   {
     slug: "cramdesk",
-    name: "Cramdesk",
+    name: "CramDesk",
     sector: "Éducation",
     type: "Produit SaaS",
-    context: "Les étudiants ont besoin de transformer rapidement leurs PDF de cours en supports réellement utilisables pour réviser.",
-    objective: "Rendre le passage du document aux formats d’apprentissage immédiat, clair et sans détour.",
-    solution: "Une expérience centrée sur le dépôt de PDF qui produit flashcards, quiz, résumés, présentations et chat documentaire.",
+    context: "Avant un examen, les étudiants doivent repérer puis retenir les notions clés de leurs cours.",
+    objective: "Montrer aux étudiants ce qu’ils pourront faire avec leur cours avant même de déposer un fichier.",
+    solution: "Sur la page d’accueil, un cours de biologie permet de passer de la synthèse aux cartes de révision puis au quiz.",
     levers: ["Positionnement", "Parcours", "UX/UI", "Landing SaaS"],
     status: "En ligne",
     href: "https://www.cramdesk.com/",
-    image: "/images/projects/cramdesk-home-web.webp",
-    imageAlt: "Aperçu de Cramdesk",
+    image: "/images/projects/cramdesk-atelier.webp",
+    imageAlt: "Accueil de CramDesk avec la zone de dépôt du cours en PDF",
     tone: "orange",
-  },
-  {
-    slug: "loris-lazulis",
-    name: "Loris Lazulis",
-    sector: "Pierres naturelles certifiées",
-    type: "Présence éditoriale",
-    context: "Un service indépendant devait rassurer avant un achat engageant dans un marché où certificats et intérêts sont difficiles à lire.",
-    objective: "Expliquer le rôle du service, ses limites, sa méthode et les informations nécessaires avant toute prise de contact.",
-    solution: "Une présence éditoriale quiet luxury qui clarifie sourcing, analyse documentaire, honoraires et parcours de demande.",
-    levers: ["Positionnement", "Éditorial", "UX/UI", "Développement"],
-    status: "En ligne",
-    href: "https://loris-lazulis.com/",
-    image: "/images/projects/loris-lazulis-og.svg",
-    imageAlt: "Aperçu de l’univers Loris Lazulis",
-    tone: "sand",
   },
 ] as const satisfies readonly Project[];
 
@@ -391,7 +341,7 @@ export const monthlyPlans = [
   {
     id: "visibilite",
     name: "Visibilité",
-    price: "390 € HT / mois",
+    price: "290 € HT / mois",
     description: "Pour faire progresser régulièrement les contenus et la présence dans les recherches.",
     features: ["Socle technique", "Suivi SEO", "Optimisation locale", "Contenu ou page prioritaire", "Point de pilotage"],
     note: "Aucune position sur Google ne peut être garantie.",
@@ -400,7 +350,7 @@ export const monthlyPlans = [
   {
     id: "acquisition",
     name: "Acquisition",
-    price: "690 € HT / mois",
+    price: "490 € HT / mois",
     description: "Pour piloter campagnes, conversions et améliorations des pages d’atterrissage.",
     features: ["Tracking des conversions", "Pilotage SEA", "Optimisation des campagnes", "Recommandations de pages", "Reporting utile"],
     note: "Le budget média est distinct et payé directement à la régie.",
@@ -408,41 +358,41 @@ export const monthlyPlans = [
   },
 ] as const satisfies readonly MonthlyPlan[];
 
-export const collectiveRoles = [
+export const projectCommitments = [
   {
-    number: "01",
-    name: "Loris",
-    role: "Stratégie, web & acquisition",
-    description: "Cadrage, expérience, développement, SEO/SEA et pilotage des actions mesurables.",
+    title: "Un périmètre et un budget lisibles",
+    description: "Livrables, étapes et coûts externes sont définis avant de commencer.",
   },
   {
-    number: "02",
-    name: "Lilian",
-    role: "Communication, image & direction graphique",
-    description: "Direction artistique, identité visuelle, systèmes graphiques et déclinaisons de marque.",
+    title: "Vos comptes à votre nom",
+    description: "Vous gardez l’accès à votre domaine, à vos comptes publicitaires et à vos données de mesure.",
   },
 ] as const;
 
 export const faqItems = [
   {
     question: "Combien coûte un projet avec 3h36 agency ?",
-    answer: "Le site vitrine démarre à 1 200 € HT, le site d’acquisition à 2 500 € HT et les outils métiers sont chiffrés après cadrage. Toute proposition détaille le périmètre, les options et les coûts tiers éventuels.",
+    answer: "Le one page démarre à 600 € HT, le site vitrine à 1 200 € HT, le site d’acquisition à 2 500 € HT et les outils métiers sont chiffrés après cadrage. Toute proposition détaille le périmètre, les options et les coûts tiers éventuels.",
   },
   {
     question: "Avec qui vais-je travailler ?",
-    answer: "3h36 agency réunit Loris, pour la stratégie web et l’acquisition, et Lilian, pour la communication, l’image et la direction graphique. Vous gardez un interlocuteur principal et les expertises sont activées selon le besoin réel du projet.",
+    answer: "Loris Ducroux est votre interlocuteur pour la stratégie, le web et l’acquisition. Il suit avec vous le périmètre, le budget et les décisions du premier échange au suivi du projet.",
   },
   {
     question: "Combien de temps faut-il prévoir ?",
-    answer: "Comptez généralement 2 à 4 semaines pour un site vitrine après réception des contenus, et 4 à 8 semaines pour un site d’acquisition. Un outil métier fait l’objet d’un planning spécifique.",
+    answer: "Comptez généralement une semaine pour un one page, une à deux semaines pour un site vitrine et deux à trois semaines pour un site d’acquisition. Un outil métier fait l’objet d’un planning spécifique.",
   },
   {
-    question: "Pouvez-vous reprendre un site ou une identité existante ?",
-    answer: "Oui. Un état des lieux permet de décider ce qui peut être conservé, amélioré ou doit être refondu. La recommandation tient compte du budget et de la valeur réelle d’une reprise.",
+    question: "Pouvez-vous reprendre un site ou un compte Google Ads existant ?",
+    answer: "Oui. Nous examinons les pages, les campagnes et la mesure disponibles pour décider ce qui mérite d’être conservé ou amélioré. Votre compte et son historique restent à votre nom.",
   },
   {
     question: "Qui fournit les textes et les images ?",
-    answer: "Le rôle de chacun est défini au devis. Nous pouvons structurer ou rédiger les contenus et organiser une production photo/vidéo. Si vous les fournissez, nous donnons un cadre précis sur les formats et les échéances.",
+    answer: "Vous fournissez les informations métier et les visuels que vous pouvez publier. Nous définissons les éléments nécessaires à chaque page et intégrons les ressources validées au site.",
+  },
+  {
+    question: "Comment sont facturées les campagnes Google Ads ?",
+    answer: "Le budget publicitaire est payé directement à Google depuis votre compte. Le cadrage, le suivi des conversions et le pilotage des campagnes sont chiffrés séparément.",
   },
   {
     question: "Le référencement est-il inclus ?",
@@ -462,7 +412,7 @@ export const faqItems = [
   },
   {
     question: "Travaillez-vous uniquement en Savoie ?",
-    answer: "Le collectif est basé en Savoie et peut travailler localement ou à distance. Les modalités de réunion et de production sont adaptées au projet.",
+    answer: "L’agence est basée à Chambéry, en Savoie, et accompagne aussi des projets à distance. Le rythme des échanges est fixé au démarrage.",
   },
   {
     question: "Le paiement peut-il être échelonné ?",
@@ -481,16 +431,12 @@ export const footerLinks = [
     ],
   },
   {
-    title: "Solutions prioritaires",
+    title: "Expertises",
     links: [
-      { label: "Agence web Chambéry", href: "/agence-web-chambery" },
-      { label: "Sites pour le bâtiment", href: "/site-internet-batiment-savoie" },
-      { label: "Refonte de site PME", href: "/refonte-site-internet-pme-savoie" },
-      { label: "SEO en Savoie", href: "/referencement-seo" },
-      { label: "Visibilité GEO", href: "/geo" },
-      { label: "Google Ads", href: "/gestion-google-ads" },
-      { label: "Agence web Aix-les-Bains", href: "/agence-web-aix-les-bains" },
-      { label: "Agence web Albertville", href: "/agence-web-albertville" },
+      { label: "Stratégie et pilotage", href: "/strategie-digitale-savoie" },
+      { label: "Sites et outils digitaux", href: "/services#offres-web" },
+      { label: "Référencement SEO", href: "/referencement-seo" },
+      { label: "Google Ads (SEA)", href: "/gestion-google-ads" },
     ],
   },
   {
@@ -501,6 +447,7 @@ export const footerLinks = [
       { label: "Accompagnement", href: "/accompagnement" },
       { label: "Contact", href: "/contact" },
       { label: "Mentions légales", href: "/mentions-legales" },
+      { label: "CGV", href: "/conditions-generales-vente" },
       { label: "Confidentialité", href: "/politique-confidentialite" },
     ],
   },

@@ -13,6 +13,8 @@ const { default: worker } = await import(workerPath.href);
 const responseCache = new Map();
 const failures = [];
 const warnings = [];
+const searchableAgents = ["googlebot", "oai-searchbot", "perplexitybot", "claude-searchbot"];
+const jsonOutput = process.argv.includes("--json");
 
 function fail(message) {
   failures.push(message);
@@ -261,8 +263,47 @@ function extractMetadata(html) {
     return name === "robots" || name === "googlebot";
   });
   const hrefs = [...new Set(attributeValues(tokens, "a", "href"))];
+  const ids = new Set(tokens.flatMap((token) => token.attributes.get("id") ?? []));
+  const jsonLd = tokens.flatMap((token, index) => {
+    if (token.name !== "script" || token.attributes.get("type") !== "application/ld+json") return [];
+    return html.slice(token.end, tokens[index + 1]?.start);
+  });
 
-  return { canonicals, descriptions, headings, hrefs, robots, titles };
+  return { canonicals, descriptions, headings, hrefs, ids, jsonLd, robots, titles };
+}
+
+function isNoIndex(response, metadata) {
+  const directives = [...metadata.robots, response.headers.get("x-robots-tag") ?? ""];
+  return directives.some((value) => /(^|[\s,])(?:noindex|none)([\s,]|$)/i.test(value));
+}
+
+function countValidJsonLd(blocks, pageUrl) {
+  let valid = 0;
+  for (const [index, block] of blocks.entries()) {
+    try {
+      const parsed = JSON.parse(block);
+      if (!parsed || typeof parsed !== "object" || (Array.isArray(parsed) && parsed.length === 0)) {
+        throw new Error("Un objet ou une liste de données est attendu.");
+      }
+      valid += 1;
+    } catch (error) {
+      fail(`${pageUrl} contient un bloc JSON-LD invalide (${index + 1}) : ${error.message}`);
+    }
+  }
+  return valid;
+}
+
+function discoverablePages(linksByPage) {
+  const visited = new Set(["/"]);
+  const queue = ["/"];
+  for (const pathname of queue) {
+    for (const href of linksByPage.get(pathname) ?? []) {
+      if (visited.has(href)) continue;
+      visited.add(href);
+      queue.push(href);
+    }
+  }
+  return visited;
 }
 
 function addUniqueValue(index, value, pageUrl) {
@@ -317,6 +358,28 @@ function parseRobots(source) {
   return { groups, sitemaps };
 }
 
+function robotCanCrawl(groups, agent, pathname) {
+  const specific = groups.filter((group) => group.agents.includes(agent));
+  const matchingGroups = specific.length ? specific : groups.filter((group) => group.agents.includes("*"));
+  let matchedLength = -1;
+  let allowed = true;
+
+  for (const { key, value } of matchingGroups.flatMap((group) => group.directives)) {
+    if (!value) continue;
+    const exactEnd = value.endsWith("$");
+    const path = exactEnd ? value.slice(0, -1) : value;
+    const pattern = path.split("*").map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".*");
+    if (!new RegExp(`^${pattern}${exactEnd ? "$" : ""}`).test(pathname)) continue;
+    const length = path.replaceAll("*", "").length;
+    if (length > matchedLength || (length === matchedLength && key === "allow")) {
+      matchedLength = length;
+      allowed = key === "allow";
+    }
+  }
+
+  return allowed;
+}
+
 async function main() {
   const sitemapResponse = await render("/sitemap.xml", "application/xml,text/xml;q=0.9,*/*;q=0.8");
   if (sitemapResponse.status !== 200) {
@@ -351,9 +414,12 @@ async function main() {
 
   const noIndexPaths = [
     "/mentions-legales",
+    "/conditions-generales-vente",
     "/politique-confidentialite",
     "/cookies",
     "/observatoire-geo-savoie",
+    "/diagnostic-acquisition-locale",
+    "/offre-lancement",
   ];
 
   for (const pathname of noIndexPaths) {
@@ -368,7 +434,7 @@ async function main() {
     }
 
     const metadata = extractMetadata(await response.text());
-    if (!metadata.robots.some((directive) => /(^|[\s,])noindex([\s,]|$)/i.test(directive))) {
+    if (!isNoIndex(response, metadata)) {
       fail(`${pathname} doit declarer noindex tant que son contenu n'est pas publiable dans l'index.`);
     }
   }
@@ -377,7 +443,10 @@ async function main() {
   const descriptionIndex = new Map();
   const canonicalIndex = new Map();
   const internalLinks = new Map();
+  const pageMetadata = new Map();
+  const linksByPage = new Map();
   let auditedPages = 0;
+  let jsonLdBlocks = 0;
 
   for (const pageUrl of parsedSitemapUrls) {
     let response;
@@ -402,6 +471,8 @@ async function main() {
     auditedPages += 1;
     const html = await response.text();
     const metadata = extractMetadata(html);
+    pageMetadata.set(pathnameForWorker(pageUrl), metadata);
+    jsonLdBlocks += countValidJsonLd(metadata.jsonLd, pageUrl.href);
 
     if (metadata.titles.length !== 1) {
       fail(`${pageUrl.href} doit contenir exactement un <title> (trouvé : ${metadata.titles.length})`);
@@ -439,10 +510,12 @@ async function main() {
       }
     }
 
-    if (metadata.robots.some((directive) => /(^|[\s,])noindex([\s,]|$)/i.test(directive))) {
+    if (isNoIndex(response, metadata)) {
       fail(`${pageUrl.href} est noindex alors qu'elle figure dans le sitemap.`);
     }
 
+    const crawlLinks = new Set();
+    linksByPage.set(pageUrl.pathname, crawlLinks);
     for (const href of metadata.hrefs) {
       let target;
       try {
@@ -453,11 +526,13 @@ async function main() {
       }
 
       if (!["http:", "https:"].includes(target.protocol) || target.origin !== siteOrigin) continue;
-      target.hash = "";
       if (!isPrimaryHtmlPath(target)) continue;
-      const key = `${target.pathname}${target.search}`;
-      if (!internalLinks.has(key)) internalLinks.set(key, new Set());
-      internalLinks.get(key).add(pageUrl.href);
+      const key = pathnameForWorker(target);
+      crawlLinks.add(target.pathname);
+      if (!internalLinks.has(key)) internalLinks.set(key, { sources: new Set(), fragments: new Set() });
+      const link = internalLinks.get(key);
+      link.sources.add(pageUrl.href);
+      if (target.hash) link.fragments.add(target.hash.slice(1));
     }
   }
 
@@ -465,11 +540,19 @@ async function main() {
   reportDuplicates("Meta description", descriptionIndex);
   reportDuplicates("Canonical", canonicalIndex);
 
-  for (const [pathname, sources] of internalLinks) {
+  let checkedFragments = 0;
+  for (const [pathname, { sources, fragments }] of internalLinks) {
     try {
       const response = await render(pathname);
       if (response.status < 200 || response.status >= 400) {
         fail(`Lien interne cassé vers ${pathname} (statut ${response.status}), trouvé sur : ${[...sources].join(", ")}`);
+        continue;
+      }
+      if (!response.ok || !fragments.size) continue;
+      const metadata = pageMetadata.get(pathname) ?? extractMetadata(await response.text());
+      for (const fragment of fragments) {
+        checkedFragments += 1;
+        if (!metadata.ids.has(decodeURIComponent(fragment))) fail(`Ancre introuvable : ${pathname}#${fragment}`);
       }
     } catch (error) {
       fail(
@@ -480,29 +563,30 @@ async function main() {
     }
   }
 
+  const reachable = discoverablePages(linksByPage);
+  const reachableCount = [...linksByPage.keys()].filter((pathname) => reachable.has(pathname)).length;
+  const unreachable = parsedSitemapUrls.filter((url) => !reachable.has(url.pathname));
+  for (const url of unreachable) warn(`Page du sitemap sans chemin depuis l’accueil : ${url.href}`);
+
   const robotsResponse = await render("/robots.txt", "text/plain,*/*;q=0.8");
   if (robotsResponse.status !== 200) fail(`/robots.txt répond avec le statut ${robotsResponse.status}`);
   const robotsText = await robotsResponse.text();
   const robots = parseRobots(robotsText);
   const sitemapInRobots = robots.sitemaps.some((value) => {
     try {
-      return new URL(value).pathname === "/sitemap.xml";
+      return new URL(value).href === `${siteOrigin}/sitemap.xml`;
     } catch {
       return false;
     }
   });
   if (!sitemapInRobots) fail("robots.txt ne référence pas /sitemap.xml avec une URL absolue valide.");
 
-  for (const requiredAgent of ["oai-searchbot", "perplexitybot"]) {
-    const groups = robots.groups.filter((group) => group.agents.includes(requiredAgent));
-    if (groups.length === 0) {
-      fail(`robots.txt ne contient pas de règle dédiée à ${requiredAgent}.`);
-      continue;
-    }
-    const blockedAtRoot = groups.some((group) =>
-      group.directives.some((directive) => directive.key === "disallow" && directive.value === "/"),
+  for (const agent of searchableAgents) {
+    const blocked = parsedSitemapUrls.filter((url) =>
+      !robotCanCrawl(robots.groups, agent, pathnameForWorker(url)),
     );
-    if (blockedAtRoot) fail(`robots.txt bloque ${requiredAgent} à la racine.`);
+    if (blocked.length) fail(`robots.txt bloque ${agent} sur : ${blocked.map((url) => url.pathname).join(", ")}`);
+    if (robotCanCrawl(robots.groups, agent, "/api/contact")) fail(`robots.txt n’exclut plus /api/ pour ${agent}.`);
   }
 
   const feedResponse = await render("/feed.xml", "application/rss+xml,application/xml;q=0.9,*/*;q=0.8");
@@ -514,6 +598,22 @@ async function main() {
     if (!feedContentType.toLowerCase().includes("xml") || !/<rss\b/i.test(feedXml)) {
       fail("/feed.xml ne renvoie pas un flux RSS XML valide.");
     }
+  }
+
+  if (jsonOutput) {
+    console.log(JSON.stringify({
+      siteOrigin,
+      indexablePagesChecked: auditedPages,
+      reachableFromHome: reachableCount,
+      internalRoutes: internalLinks.size,
+      checkedFragments,
+      jsonLdBlocks,
+      searchableAgents,
+      warnings,
+      failures,
+    }, null, 2));
+    if (failures.length > 0) process.exitCode = 1;
+    return;
   }
 
   if (failures.length > 0) {
@@ -529,7 +629,8 @@ async function main() {
   }
 
   console.log(`Audit SEO réussi — ${auditedPages} pages indexables et ${internalLinks.size} routes internes vérifiées.`);
-  console.log("Sitemap, métadonnées, canoniques, indexabilité, liens internes et robots GEO : OK.");
+  console.log(`${jsonLdBlocks} blocs JSON-LD de syntaxe valide, ${checkedFragments} ancres vérifiées et ${reachableCount}/${auditedPages} pages du sitemap accessibles depuis l’accueil.`);
+  console.log("Sitemap, métadonnées, canoniques, indexabilité, liens internes et robots SEO/GEO : OK.");
 }
 
 await main();

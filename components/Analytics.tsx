@@ -125,13 +125,8 @@ export function Analytics() {
           page_path: window.location.pathname,
           link_text: (anchor.textContent ?? "Contact").trim().slice(0, 100),
         });
-      } else if (href === "#diagnostic" && window.location.pathname === "/site-internet-batiment-savoie") {
-        trackAnalyticsEvent("batiment_diagnostic_cta_click", {
-          page_path: window.location.pathname,
-          link_text: (anchor.textContent ?? "Diagnostic").trim().slice(0, 100),
-        });
       } else if (href.startsWith("mailto:") || href.startsWith("tel:")) {
-        trackAnalyticsEvent("contact_link_click", {
+        trackAnalyticsEvent(href.startsWith("tel:") ? "phone_click" : "contact_link_click", {
           page_path: window.location.pathname,
           contact_method: href.startsWith("mailto:") ? "email" : "phone",
         });

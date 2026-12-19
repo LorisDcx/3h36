@@ -1,36 +1,24 @@
 import type { Metadata } from "next";
+import { isContactTopic } from "@/lib/contact-topics";
+import { websiteMetadata } from "@/lib/seo-metadata";
 import ContactForm from "./ContactForm";
 
-export const metadata: Metadata = {
-  title: "Parler de votre projet",
-  description: "Présentez votre activité et votre projet en quelques lignes pour échanger avec le bon interlocuteur de 3h36 agency.",
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    type: "website",
-    locale: "fr_FR",
-    url: "/contact",
-    siteName: "3h36 Agency",
-    title: "Parler de votre projet — 3h36 Agency",
-    description:
-      "Présentez votre activité et votre projet en quelques lignes pour échanger avec le bon interlocuteur de 3h36 agency.",
-    images: [
-      {
-        url: "/og-seo-geo-v1.jpg",
-        width: 1200,
-        height: 630,
-        alt: "3h36 Agency — collectif web, design et acquisition en Savoie",
-      },
-    ],
-  },
-};
+export const metadata: Metadata = websiteMetadata(
+  "Parler de votre projet",
+  "Présentez votre besoin en stratégie digitale, création de site, référencement ou Google Ads à 3h36 Agency.",
+  "/contact",
+);
 
-export default function ContactPage() {
+export default async function ContactPage({ searchParams }: { searchParams: Promise<{ sujet?: string | string[] }> }) {
+  const { sujet } = await searchParams;
+  const topic = typeof sujet === "string" && isContactTopic(sujet) ? sujet : "";
+
   return (
     <main id="contenu" className="contact-main">
       <section className="contact-compact" aria-labelledby="contact-title">
         <div className="shell contact-compact-grid">
           <h1 className="sr-only" id="contact-title">Parlons de votre projet.</h1>
-          <ContactForm />
+          <ContactForm initialTopic={topic} />
         </div>
       </section>
     </main>

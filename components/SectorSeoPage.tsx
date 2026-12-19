@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_URL, websiteMetadata } from "@/lib/seo-metadata";
 import type { SeoSectorPage, SeoSectorPagePath } from "@/lib/seo-sector-pages";
-
-const SITE_URL = "https://www.3h36agency.fr";
-const SOCIAL_IMAGE = `${SITE_URL}/og-seo-geo-v1.jpg`;
 
 const breadcrumbLabels: Record<SeoSectorPagePath, string> = {
   secteurs: "Secteurs",
   "secteurs/batiment": "Bâtiment",
   "secteurs/batiment/seo-local": "SEO local",
   "secteurs/batiment/google-ads": "Google Ads",
-  "secteurs/batiment/photo-video": "Photo et vidéo",
   "secteurs/pme": "PME",
   "secteurs/startups": "Startups",
   "secteurs/independants": "Indépendants",
@@ -34,35 +31,7 @@ function getBreadcrumbs(path: SeoSectorPagePath): BreadcrumbItem[] {
 }
 
 export function createSectorMetadata(page: SeoSectorPage): Metadata {
-  const canonicalPath = `/${page.path}`;
-  const title = page.seo.title.replace(/\s*\|.*$/, "");
-
-  return {
-    title,
-    description: page.seo.description,
-    alternates: { canonical: canonicalPath },
-    openGraph: {
-      type: "website",
-      locale: "fr_FR",
-      url: canonicalPath,
-      title: page.seo.title,
-      description: page.seo.description,
-      images: [
-        {
-          url: SOCIAL_IMAGE,
-          width: 1200,
-          height: 630,
-          alt: `${title} — 3h36 Agency`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: page.seo.title,
-      description: page.seo.description,
-      images: [SOCIAL_IMAGE],
-    },
-  };
+  return websiteMetadata(page.seo.title.replace(/\s*\|.*$/, ""), page.seo.description, `/${page.path}`);
 }
 
 export function SectorSeoPage({ page }: { page: SeoSectorPage }) {

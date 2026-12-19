@@ -12,11 +12,9 @@ const projectRelatedRoutes: Record<string, readonly { href: string; label: strin
   plum: [
     { href: "/secteurs/startups", label: "Lancement de startup" },
     { href: "/solutions-metiers", label: "Solutions métiers" },
-    { href: "/identite-visuelle-chambery", label: "Identité visuelle" },
   ],
   urgeza: [
     { href: "/lancement-marque-startup-savoie", label: "Lancement de marque" },
-    { href: "/identite-visuelle-chambery", label: "Identité visuelle" },
     { href: "/site-acquisition", label: "Site d’acquisition" },
   ],
   aviszen: [
@@ -27,12 +25,6 @@ const projectRelatedRoutes: Record<string, readonly { href: string; label: strin
   "delco-ink": [
     { href: "/creation-site-internet-chambery", label: "Création de site à Chambéry" },
     { href: "/referencement-seo-chambery", label: "SEO local à Chambéry" },
-    { href: "/photo-video-entreprise-savoie", label: "Photo et vidéo" },
-  ],
-  flowsaver: [
-    { href: "/secteurs/startups", label: "Accompagnement startup" },
-    { href: "/solutions-metiers", label: "Développement sur mesure" },
-    { href: "/site-acquisition", label: "Site d’acquisition" },
   ],
   wildeye: [
     { href: "/solutions-metiers", label: "Application sur mesure" },
@@ -43,11 +35,6 @@ const projectRelatedRoutes: Record<string, readonly { href: string; label: strin
     { href: "/secteurs/startups", label: "Lancement de startup" },
     { href: "/lancement-marque-startup-savoie", label: "Marque et lancement" },
     { href: "/site-acquisition", label: "Landing d’acquisition" },
-  ],
-  "loris-lazulis": [
-    { href: "/site-internet-consultant-savoie", label: "Site pour consultant" },
-    { href: "/identite-visuelle-chambery", label: "Identité de marque" },
-    { href: "/referencement-seo", label: "Contenus et SEO" },
   ],
 };
 

@@ -6,18 +6,21 @@ import styles from "./batiment-landing.module.css";
 
 const SITE_URL = "https://www.3h36agency.fr";
 
-const problems = [
+const diagnosticPoints = [
   {
-    title: "Un site vieillissant ou peu convaincant",
-    description: "Vos réalisations, métiers et différences sont difficiles à comprendre en quelques secondes.",
+    number: "01",
+    title: "Visibilité locale",
+    description: "Ce qui aide — ou empêche — votre entreprise d’être trouvée sur les recherches utiles.",
   },
   {
-    title: "Des prestations mal présentées",
-    description: "Le prospect ne sait pas si vous intervenez sur son type de chantier, dans sa zone ou à son budget.",
+    number: "02",
+    title: "Parcours de demande",
+    description: "Les points qui rassurent un prospect et ceux qui rendent le contact inutilement difficile.",
   },
   {
-    title: "Aucune mesure des demandes",
-    description: "Appels, formulaires et sources d’acquisition ne permettent pas de savoir ce qui génère de vrais projets.",
+    number: "03",
+    title: "Priorités concrètes",
+    description: "Les premières actions à privilégier avant d’engager une refonte ou de la publicité.",
   },
 ] as const;
 
@@ -32,19 +35,19 @@ const deliverables = [
 
 const faqs = [
   {
-    question: "À qui s’adresse cette offre ?",
+    question: "À qui s’adresse ce diagnostic ?",
     answer:
-      "Aux artisans et entreprises du bâtiment de 2 à 30 salariés basés en Savoie, qui souhaitent mieux présenter leur savoir-faire et générer des demandes de devis mieux qualifiées.",
+      "Aux artisans et entreprises du bâtiment de 2 à 30 salariés basés en Savoie, qui veulent mieux présenter leur savoir-faire et générer des demandes de devis mieux qualifiées.",
   },
   {
-    question: "Que regardez-vous dans le diagnostic ?",
+    question: "Que regardez-vous concrètement ?",
     answer:
-      "La clarté de votre offre, vos preuves, votre présence locale, le parcours de demande et ce qui empêche aujourd’hui un prospect de vous contacter avec assez d’informations.",
+      "La clarté de votre offre, vos preuves, votre présence locale, le parcours de demande et les freins qui empêchent aujourd’hui un prospect de vous contacter avec les bonnes informations.",
   },
   {
     question: "Le budget inclut-il les campagnes Google Ads ?",
     answer:
-      "Non. Le budget de 2 500 € HT couvre la conception du site d’acquisition. Les dépenses publicitaires, licences, productions photo/vidéo et prestations partenaires sont cadrées séparément lorsque nécessaires.",
+      "Non. Le budget de 2 500 € HT couvre la conception du site d’acquisition. Les dépenses publicitaires, licences, productions photo-vidéo et prestations partenaires sont cadrées séparément lorsque nécessaires.",
   },
 ] as const;
 
@@ -93,107 +96,87 @@ export function BatimentLandingPage() {
         <div className={styles.heroGlow} aria-hidden="true" />
         <div className={styles.heroGrid}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>Entreprises du bâtiment · Savoie</p>
+            <p className={styles.eyebrow}>Artisans & entreprises du bâtiment · Savoie</p>
             <h1 id="batiment-hero-title">
-              Un site conçu pour transformer vos recherches locales en <em>demandes de devis qualifiées.</em>
+              3 priorités pour obtenir de meilleures <em>demandes de devis.</em>
             </h1>
             <p className={styles.lead}>
-              Pour les artisans et entreprises du bâtiment de 2 à 30 salariés qui veulent rendre leurs métiers,
-              réalisations et zones d’intervention immédiatement compréhensibles.
+              Nous regardons votre présence locale, votre site si vous en avez un et votre parcours de contact.
             </p>
-            <div className={styles.heroOffer}>
-              <span>Site d’acquisition</span>
-              <strong>À partir de 2 500 € HT</strong>
-              <p>Un périmètre clair, sans abonnement obligatoire.</p>
-            </div>
-            <a className={styles.primaryAction} href="#diagnostic">
-              Recevoir mon diagnostic gratuit <span aria-hidden="true">↗</span>
-            </a>
-            <p className={styles.heroReassurance}>Diagnostic concret · Réponse sous un jour ouvré · Sans engagement</p>
+            <p className={styles.heroReassurance}>Réponse personnelle sous un jour ouvré · Sans engagement</p>
           </div>
 
           <div id="diagnostic" className={styles.formColumn}>
             <BatimentDiagnosticForm />
           </div>
-        </div>
-      </section>
 
-      <section className={styles.problemSection} aria-labelledby="batiment-problems-title">
-        <div className={styles.sectionHeader}>
-          <p>Les trois freins les plus fréquents</p>
-          <h2 id="batiment-problems-title">Un bon site ne doit pas seulement être joli. Il doit orienter la bonne demande.</h2>
-        </div>
-        <div className={styles.problemGrid}>
-          {problems.map((problem, index) => (
-            <article className={styles.problemCard} key={problem.title}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <h3>{problem.title}</h3>
-              <p>{problem.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.offerSection} aria-labelledby="batiment-deliverables-title">
-        <div className={styles.offerIntro}>
-          <p>Le cadre de l’offre</p>
-          <h2 id="batiment-deliverables-title">Un site d’acquisition construit autour de votre activité réelle.</h2>
-          <p>
-            Le projet commence par vos métiers prioritaires, les chantiers recherchés et les zones que vous pouvez
-            réellement couvrir. L’objectif : obtenir des demandes plus faciles à qualifier, pas de gonfler le volume.
+          <p className={styles.priceNote}>
+            <strong>Un site d’acquisition démarre à 2 500 € HT.</strong>
+            <span>Le diagnostic est offert ; le devis dépend ensuite du périmètre réel.</span>
           </p>
-          <Link href="/realisations/delco-ink" className={styles.proofLink}>
-            Voir un projet client réellement livré <span aria-hidden="true">↗</span>
-          </Link>
         </div>
-        <ul className={styles.deliverables}>
-          {deliverables.map((deliverable) => (
-            <li key={deliverable}>{deliverable}</li>
-          ))}
-        </ul>
       </section>
 
-      <section className={styles.methodSection} aria-labelledby="batiment-method-title">
-        <div>
-          <p>Une démarche mesurable</p>
-          <h2 id="batiment-method-title">Vos futurs prospects doivent savoir s’ils sont au bon endroit avant de vous appeler.</h2>
+      <section className={styles.diagnosticSection} aria-labelledby="diagnostic-points-title">
+        <div className={styles.sectionIntro}>
+          <p>Le diagnostic en bref</p>
+          <h2 id="diagnostic-points-title">Trois points pour savoir où agir en premier.</h2>
         </div>
-        <ol className={styles.methodSteps}>
-          <li>
-            <span>01</span>
-            <div><h3>Clarifier l’offre</h3><p>Métiers, prestations prioritaires, zone réelle et critères d’un bon projet.</p></div>
-          </li>
-          <li>
-            <span>02</span>
-            <div><h3>Rassembler les preuves</h3><p>Réalisations, photos, avis et informations qui peuvent être vérifiées.</p></div>
-          </li>
-          <li>
-            <span>03</span>
-            <div><h3>Mesurer les contacts</h3><p>Formulaires, appels et sources sont préparés pour distinguer le trafic des vraies opportunités.</p></div>
-          </li>
-        </ol>
-      </section>
-
-      <section className={styles.faqSection} aria-labelledby="batiment-faq-title">
-        <div className={styles.sectionHeader}>
-          <p>Avant de demander un diagnostic</p>
-          <h2 id="batiment-faq-title">Les réponses aux questions essentielles.</h2>
-        </div>
-        <div className={styles.faqGrid}>
-          {faqs.map((item) => (
-            <article key={item.question}>
-              <h3>{item.question}</h3>
-              <p>{item.answer}</p>
+        <div className={styles.pointGrid}>
+          {diagnosticPoints.map((point) => (
+            <article className={styles.pointCard} key={point.title}>
+              <span>{point.number}</span>
+              <h3>{point.title}</h3>
+              <p>{point.description}</p>
             </article>
           ))}
         </div>
+      </section>
+
+      <section className={styles.detailsSection} aria-labelledby="batiment-details-title">
+        <div className={styles.detailsIntro}>
+          <p>Avant de laisser vos coordonnées</p>
+          <h2 id="batiment-details-title">Les détails, seulement si vous en avez besoin.</h2>
+          <p>
+            Le premier échange permet de vérifier le besoin. Le périmètre, les responsabilités et les coûts tiers sont
+            ensuite détaillés dans une proposition claire.
+          </p>
+        </div>
+
+        <div className={styles.detailsList}>
+          <details>
+            <summary>À qui s’adresse cette démarche&nbsp;?</summary>
+            <p>{faqs[0].answer}</p>
+          </details>
+          <details>
+            <summary>Que regardons-nous dans le diagnostic&nbsp;?</summary>
+            <p>{faqs[1].answer}</p>
+          </details>
+          <details>
+            <summary>Ce qui est compris dans un site d’acquisition</summary>
+            <ul className={styles.deliverables}>
+              {deliverables.map((deliverable) => (
+                <li key={deliverable}>{deliverable}</li>
+              ))}
+            </ul>
+          </details>
+          <details>
+            <summary>Les campagnes Google Ads sont-elles incluses&nbsp;?</summary>
+            <p>{faqs[2].answer}</p>
+          </details>
+        </div>
+
+        <Link href="/realisations" className={styles.proofLink}>
+          Voir les réalisations livrées par 3h36 <span aria-hidden="true">↗</span>
+        </Link>
       </section>
 
       <footer className={styles.footer}>
         <Logo />
-        <p>Agence web, image et acquisition basée en Savoie.</p>
+        <p>Agence web, SEO et Google Ads basée à Chambéry.</p>
         <div>
           <Link href="/politique-confidentialite">Confidentialité</Link>
+          <Link href="/conditions-generales-vente">CGV</Link>
           <Link href="/mentions-legales">Mentions légales</Link>
         </div>
       </footer>

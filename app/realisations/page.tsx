@@ -8,12 +8,12 @@ const SITE_URL = "https://www.3h36agency.fr";
 export const metadata: Metadata = {
   title: "Réalisations",
   description:
-    "Découvrez huit projets web conçus pour des activités locales, des marques et des produits numériques : contexte, objectif, solution et périmètre d’intervention.",
+    "Découvrez nos projets web conçus pour des activités locales, des marques et des produits numériques : contexte, objectif, solution et périmètre d’intervention.",
   alternates: { canonical: "/realisations" },
   openGraph: {
     title: "Réalisations — 3h36 Agency",
     description:
-      "Huit projets réels, du site local au produit SaaS, présentés sans résultat ni promesse inventés.",
+      "Du site vitrine au logiciel en ligne, découvrez les choix de conception de chaque projet et explorez les sites publiés.",
   },
 };
 
@@ -38,7 +38,7 @@ export default function RealisationsPage() {
       <section className="page-hero" aria-labelledby="realisations-title">
         <div className="shell">
           <p className="eyebrow">Réalisations · sites et produits en ligne</p>
-          <h1 id="realisations-title">Huit projets, huit problèmes concrets.</h1>
+          <h1 id="realisations-title">{projects.length} projets, {projects.length} problèmes concrets.</h1>
           <p className="page-hero-lead">
             Activité locale, marque ou produit numérique : chaque projet part d’un
             contexte précis. Nous présentons ici l’objectif, la réponse apportée et

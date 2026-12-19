@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { getLeadAttribution, trackAnalyticsEvent } from "@/lib/analytics-client";
+import { contactTopics, type ContactTopic } from "@/lib/contact-topics";
 import {
   type ChangeEvent,
   type FormEvent,
@@ -14,7 +15,7 @@ const CONTACT_NEED = "project-contact";
 
 type ContactFormValues = {
   need: typeof CONTACT_NEED;
-  focus: "" | "site" | "visibility" | "image";
+  focus: "" | ContactTopic;
   name: string;
   company: string;
   email: string;
@@ -36,8 +37,8 @@ const INITIAL_VALUES: ContactFormValues = {
   contactUrl: "",
 };
 
-export default function ContactForm() {
-  const [values, setValues] = useState<ContactFormValues>(INITIAL_VALUES);
+export default function ContactForm({ initialTopic }: { initialTopic: ContactTopic | "" }) {
+  const [values, setValues] = useState<ContactFormValues>({ ...INITIAL_VALUES, focus: initialTopic });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const confirmationRef = useRef<HTMLElement>(null);
@@ -87,6 +88,7 @@ export default function ContactForm() {
       trackAnalyticsEvent("generate_lead", {
         form_name: "project_contact",
         need_category: values.need,
+        project_topic: values.focus || "unspecified",
       });
       setStatus("success");
     } catch (error) {
@@ -161,9 +163,9 @@ export default function ContactForm() {
                 onChange={updateField("focus")}
               >
                 <option value="">Choisir si vous avez déjà une idée</option>
-                <option value="site">Site web &amp; outils</option>
-                <option value="visibility">Visibilité &amp; acquisition</option>
-                <option value="image">Image &amp; contenus</option>
+                {Object.entries(contactTopics).map(([topic, label]) => (
+                  <option value={topic} key={topic}>{label}</option>
+                ))}
               </select>
             </div>
 

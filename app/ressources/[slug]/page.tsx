@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { seoArticles, type SeoArticle } from "@/lib/seo-articles";
+import { SITE_URL, siteShareImage } from "@/lib/seo-metadata";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
-const SITE_URL = "https://www.3h36agency.fr";
-const SOCIAL_IMAGE = `${SITE_URL}/og-seo-geo-v1.jpg`;
+const editorialProfile = { name: "3h36 Agency", url: `${SITE_URL}/a-propos` };
 
 function getArticle(slug: string): SeoArticle | undefined {
   return seoArticles.find((article) => article.slug === slug);
@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: article.seoTitle,
     description: article.seoDescription,
-    authors: [{ name: "3h36 Agency", url: SITE_URL }],
+    authors: [editorialProfile],
     alternates: { canonical: `/ressources/${article.slug}` },
     openGraph: {
       type: "article",
@@ -71,15 +71,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: article.seoDescription,
       publishedTime: article.publishedAt,
       modifiedTime: article.updatedAt,
-      authors: [SITE_URL],
+      authors: [editorialProfile.url],
       section: article.category,
-      images: [{ url: SOCIAL_IMAGE, width: 1200, height: 630, alt: article.title }],
+      images: [siteShareImage],
     },
     twitter: {
       card: "summary_large_image",
       title: article.seoTitle,
       description: article.seoDescription,
-      images: [SOCIAL_IMAGE],
+      images: [siteShareImage.url],
     },
   };
 }
@@ -104,9 +104,10 @@ export default async function ResourceArticlePage({ params }: PageProps) {
     inLanguage: "fr-FR",
     articleSection: article.category,
     mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
-    author: { "@id": `${SITE_URL}/#organization` },
+    author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, ...editorialProfile },
     publisher: { "@id": `${SITE_URL}/#organization` },
-    image: SOCIAL_IMAGE,
+    image: siteShareImage.url,
+    citation: article.references.map(({ title, url }) => ({ "@type": "CreativeWork", name: title, url })),
     isPartOf: { "@type": "Blog", name: "Ressources 3h36 Agency", url: `${SITE_URL}/ressources` },
     isRelatedTo: relatedArticles.map((relatedArticle) => ({
       "@type": "Article",
@@ -169,7 +170,7 @@ export default async function ResourceArticlePage({ params }: PageProps) {
                 </div>
                 <div>
                   <span>Édité par</span>
-                  <strong>3h36 Agency</strong>
+                  <strong><Link className="text-link" href="/a-propos">{editorialProfile.name}</Link></strong>
                 </div>
               </aside>
             </div>

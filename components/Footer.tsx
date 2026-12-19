@@ -12,8 +12,8 @@ export function Footer() {
             <Logo />
           </Link>
           <p>
-            Agence web, image et acquisition basée en Savoie. Sites, SEO, GEO,
-            identité et contenus réunis autour d’une direction commune.
+            Agence web à Chambéry. Stratégie digitale, sites et outils métiers,
+            référencement SEO et gestion des campagnes Google Ads.
           </p>
         </div>
 
@@ -41,7 +41,6 @@ export function Footer() {
       <div className="shell footer-bottom">
         <p>© {new Date().getFullYear()} 3h36 Agency</p>
         <div>
-          <p>Image claire · site solide · visibilité augmentée</p>
           <AnalyticsConsentButton />
         </div>
       </div>

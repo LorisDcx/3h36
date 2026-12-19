@@ -1,3 +1,5 @@
+import type { ContactHref } from "@/lib/contact-topics";
+
 export type SeoCommercialPageSlug =
   | "agence-web-chambery"
   | "creation-site-internet-chambery"
@@ -9,8 +11,6 @@ export type SeoCommercialPageSlug =
   | "google-ads-chambery"
   | "gestion-google-ads"
   | "lancement-marque-startup-savoie"
-  | "identite-visuelle-chambery"
-  | "photo-video-entreprise-savoie"
   | "site-internet-consultant-savoie"
   | "agence-web-aix-les-bains"
   | "agence-web-albertville";
@@ -35,7 +35,7 @@ export type SeoPageCta = Readonly<{
   title: string;
   description: string;
   label: string;
-  href: "/contact";
+  href: ContactHref;
 }>;
 
 export type SeoCommercialPage = Readonly<{
@@ -66,12 +66,12 @@ export const seoCommercialPagesBySlug: Record<
     seo: {
       title: "Agence web à Chambéry : site, SEO et Ads | 3h36",
       description:
-        "3h36 accompagne les entreprises de Chambéry avec un site clair, une image crédible et une acquisition mesurable en SEO local et Google Ads.",
+        "3h36 accompagne les entreprises de Chambéry en stratégie digitale, création de sites et d’outils, SEO local et gestion Google Ads.",
     },
-    eyebrow: "Collectif web et acquisition à Chambéry",
+    eyebrow: "Agence web et acquisition à Chambéry",
     h1: "Une agence web à Chambéry pour transformer votre présence en demandes utiles.",
     lead:
-      "3h36 réunit stratégie, design, développement, contenus et acquisition dans une même direction. Nous concevons des dispositifs adaptés aux PME, entreprises du bâtiment, jeunes marques et experts indépendants du bassin chambérien : pas seulement un site à montrer, mais une présence cohérente que vos prospects peuvent trouver, comprendre et choisir.",
+      "Depuis Chambéry, 3h36 aide les PME, entreprises du bâtiment, startups et indépendants à structurer leurs priorités, créer leurs sites et outils, et piloter le référencement naturel et les campagnes Google Ads.",
     audience: [
       {
         title: "PME en phase de structuration",
@@ -86,7 +86,7 @@ export const seoCommercialPagesBySlug: Record<
       {
         title: "Créateurs d’entreprise et startups",
         description:
-          "Lorsque la marque doit convaincre ses premiers clients, partenaires ou investisseurs, nous alignons le positionnement, l’identité, le site et les premières actions d’acquisition.",
+          "Pour convaincre les premiers clients, partenaires ou investisseurs, nous alignons le positionnement, le site et les premières actions d’acquisition.",
       },
       {
         title: "Consultants et indépendants à forte expertise",
@@ -120,7 +120,7 @@ export const seoCommercialPagesBySlug: Record<
       {
         title: "2. Concevoir le parcours et la preuve",
         description:
-          "Arborescence, messages, identité et appels à l’action sont conçus ensemble. Les réalisations, méthodes, certifications et éléments de réassurance ne sont publiés que lorsqu’ils peuvent être documentés.",
+          "Arborescence, pages d’offre et appels à l’action sont conçus ensemble. Les réalisations, méthodes et certifications sont publiées lorsqu’elles peuvent être documentées.",
       },
       {
         title: "3. Développer un socle rapide et indexable",
@@ -352,7 +352,7 @@ export const seoCommercialPagesBySlug: Record<
   "site-internet-batiment-savoie": {
     slug: "site-internet-batiment-savoie",
     seo: {
-      title: "Site d’acquisition pour le bâtiment en Savoie dès 2 500 € | 3h36",
+      title: "Site internet bâtiment en Savoie dès 2 500 €",
       description:
         "Site d’acquisition pour artisans et entreprises du bâtiment en Savoie : SEO local, demandes de devis qualifiées et suivi des conversions, dès 2 500 € HT.",
     },
@@ -478,11 +478,6 @@ export const seoCommercialPagesBySlug: Record<
       },
     ],
     relatedRoutes: [
-      {
-        href: "/photo-video-entreprise-savoie",
-        label: "Photo et vidéo d’entreprise",
-        description: "Constituer une banque d’images de vos équipes et chantiers.",
-      },
       {
         href: "/google-ads-chambery",
         label: "Google Ads local",
@@ -976,7 +971,7 @@ export const seoCommercialPagesBySlug: Record<
       description:
         "Indiquez votre offre, votre zone, votre budget envisagé et la valeur d’une demande sérieuse. Nous vous dirons si Search est un canal cohérent et ce qu’il faut préparer.",
       label: "Évaluer une campagne",
-      href: "/contact",
+      href: "/contact?sujet=sea",
     },
   },
 
@@ -985,12 +980,12 @@ export const seoCommercialPagesBySlug: Record<
     seo: {
       title: "Lancement de marque et startup en Savoie | 3h36",
       description:
-        "Positionnement, identité, landing page, MVP et acquisition pour startups et nouvelles entreprises en Savoie prêtes à tester une offre sérieusement.",
+        "Cadrage, site de lancement, MVP et acquisition pour les startups et les jeunes entreprises qui veulent tester une offre en Savoie.",
     },
     eyebrow: "De l’hypothèse à une marque testable",
-    h1: "Lancer une marque crédible sans construire trop tôt ce que le marché n’a pas validé.",
+    h1: "Lancer votre startup avec un site, un MVP et un plan d’acquisition",
     lead:
-      "Une jeune entreprise doit expliquer une idée nouvelle, rassurer sans historique et apprendre vite. Nous organisons le positionnement, l’identité, la landing page ou le MVP et les premiers canaux d’acquisition autour d’hypothèses explicites. L’objectif n’est pas de jouer à la grande marque : c’est de disposer d’un système assez solide pour convaincre, tester et évoluer.",
+      "Nous cadrons l’offre et le public à tester, puis construisons la page de lancement ou le MVP. Les premières actions d’acquisition permettent de mesurer les inscriptions, demandes de démo ou usages utiles avant d’investir davantage.",
     audience: [
       {
         title: "Fondateurs avec une expertise et un problème identifié",
@@ -1005,7 +1000,7 @@ export const seoCommercialPagesBySlug: Record<
       {
         title: "Entreprise nouvelle avec un budget de lancement",
         description:
-          "Identité, outils et acquisition peuvent avancer avec cohérence lorsque les priorités et décisions sont portées par un interlocuteur disponible.",
+          "Le site, les outils et l’acquisition avancent ensemble lorsqu’un interlocuteur suit les priorités et les arbitrages.",
       },
       {
         title: "Projet qui doit monter en gamme",
@@ -1020,9 +1015,9 @@ export const seoCommercialPagesBySlug: Record<
           "Un prospect ne peut pas évaluer une liste de fonctions s’il ne reconnaît pas la situation, la conséquence et la différence apportée par le produit.",
       },
       {
-        title: "L’identité cherche à compenser un positionnement flou",
+        title: "Le site cherche à convaincre trop de publics",
         description:
-          "Logo et univers visuel deviennent coûteux à reprendre lorsqu’ils ont été conçus avant les choix de cible, catégorie, ton et promesse.",
+          "Une page qui vise plusieurs publics à la fois rend l’offre difficile à comprendre et les résultats du test difficiles à interpréter.",
       },
       {
         title: "Le MVP contient trop de scénarios",
@@ -1042,9 +1037,9 @@ export const seoCommercialPagesBySlug: Record<
           "Public prioritaire, situation déclenchante, alternative actuelle, bénéfice attendu et raison de croire sont formulés dans un langage testable.",
       },
       {
-        title: "2. Construire le minimum de marque nécessaire",
+        title: "2. Définir le parcours à tester",
         description:
-          "Nom si nécessaire, messages, identité flexible et principes d’interface sont dimensionnés pour la phase réelle, avec assez de cohérence pour être crédible.",
+          "Nous définissons ce que le visiteur doit comprendre, la preuve dont il a besoin et l’action qui permet de tester l’hypothèse.",
       },
       {
         title: "3. Mettre en ligne un parcours observable",
@@ -1054,7 +1049,7 @@ export const seoCommercialPagesBySlug: Record<
       {
         title: "4. Recruter les premiers retours",
         description:
-          "Réseaux, partenariats, contenu, approche directe ou publicité sont choisis selon la cible. Le canal sert d’abord à apprendre avant d’être présenté comme une machine de croissance.",
+          "Le référencement ou une campagne de recherche s’appuie sur une demande observable. Si le public ne formule pas encore le besoin sur Google, nous commençons par valider l’offre avec lui.",
       },
       {
         title: "5. Consolider ce qui est confirmé",
@@ -1069,9 +1064,9 @@ export const seoCommercialPagesBySlug: Record<
           "Cible, problème, catégorie, proposition de valeur, preuves disponibles, ton et messages prioritaires.",
       },
       {
-        title: "Identité de lancement",
+        title: "Parcours et maquettes d’interface",
         description:
-          "Logo ou signature, couleurs, typographies, principes visuels et règles essentielles pour présenter la marque avec cohérence.",
+          "Des écrans adaptés au premier usage, à la démonstration du produit et à l’action attendue.",
       },
       {
         title: "Landing page ou site de lancement",
@@ -1093,9 +1088,9 @@ export const seoCommercialPagesBySlug: Record<
       "Nous ne présentons pas une inscription comme un client, un prototype comme un produit mature, ni un projet interne comme une mission externe. Les étapes, statuts et limites des produits montrés dans nos études de cas sont indiqués avec transparence.",
     faq: [
       {
-        question: "Faut-il avoir terminé le produit avant de travailler la marque ?",
+        question: "Faut-il avoir terminé le produit avant de lancer un site ?",
         answer:
-          "Non. Un premier positionnement et un système visuel flexible aident à tester le produit. Il faut toutefois accepter que certains choix évoluent avec les retours et éviter de figer trop tôt une plateforme de marque très lourde.",
+          "Non. Une page peut expliquer le problème, montrer l’état actuel du produit et recueillir des demandes de démo. Elle doit distinguer ce qui est disponible de ce qui reste à construire.",
       },
       {
         question: "Pouvez-vous développer un MVP ?",
@@ -1115,11 +1110,6 @@ export const seoCommercialPagesBySlug: Record<
     ],
     relatedRoutes: [
       {
-        href: "/identite-visuelle-chambery",
-        label: "Identité visuelle",
-        description: "Créer un système de marque crédible et adaptable.",
-      },
-      {
         href: "/solutions-metiers",
         label: "MVP et solutions métiers",
         description: "Concevoir une première boucle produit utile.",
@@ -1135,319 +1125,6 @@ export const seoCommercialPagesBySlug: Record<
       description:
         "Présentez le problème, le public, ce qui a déjà été testé et l’étape que vous voulez atteindre. Nous vous proposerons un périmètre compatible avec cette phase.",
       label: "Cadrer mon lancement",
-      href: "/contact",
-    },
-  },
-
-  "identite-visuelle-chambery": {
-    slug: "identite-visuelle-chambery",
-    seo: {
-      title: "Identité visuelle et design de marque à Chambéry | 3h36",
-      description:
-        "Identité visuelle à Chambéry : positionnement, logo, système graphique, contenus et déploiement digital pour entreprises, startups et indépendants.",
-    },
-    eyebrow: "Identité, direction artistique et contenus",
-    h1: "Une identité visuelle qui rend votre entreprise reconnaissable et cohérente.",
-    lead:
-      "Une image professionnelle ne se limite pas à un logo. Elle organise les signes qui permettent d’identifier votre entreprise, de comprendre sa personnalité et de retrouver le même niveau d’exigence sur un site, une proposition commerciale, un réseau social ou une photographie. Nous créons ce système à partir du positionnement réel de la marque.",
-    audience: [
-      {
-        title: "Entreprise qui se lance",
-        description:
-          "Vous avez besoin d’un socle visuel capable de convaincre dès les premiers supports, sans acheter une charte disproportionnée ou une collection d’effets difficiles à utiliser.",
-      },
-      {
-        title: "PME devenue plus mature que son image",
-        description:
-          "L’entreprise, ses offres et ses clients ont évolué mais les supports accumulent plusieurs styles. Une refonte rétablit la cohérence sans effacer inutilement les repères acquis.",
-      },
-      {
-        title: "Expert ou consultant qui doit incarner une position",
-        description:
-          "La direction visuelle aide à sortir des codes génériques tout en laissant la méthode, la voix et les preuves occuper le premier plan.",
-      },
-      {
-        title: "Marque qui prépare un site ou une campagne",
-        description:
-          "Lorsque l’identité et les contenus sont pensés avec les futurs formats, le déploiement gagne en qualité et évite les adaptations improvisées.",
-      },
-    ],
-    problems: [
-      {
-        title: "Un logo isolé sans règles d’usage",
-        description:
-          "Sans variantes, proportions, typographies, couleurs et exemples, le signe est rapidement déformé ou entouré de choix incohérents.",
-      },
-      {
-        title: "Une identité copiée sur les tendances du secteur",
-        description:
-          "Suivre les mêmes références que tous les concurrents produit une image correcte mais interchangeable. Nous cherchons une différence pertinente, pas une originalité décorative.",
-      },
-      {
-        title: "Des supports impossibles à produire en autonomie",
-        description:
-          "Une charte utile prévoit les formats récurrents et un niveau de complexité compatible avec les personnes qui devront créer les prochaines pages, publications ou documents.",
-      },
-      {
-        title: "Le discours et le visuel racontent deux marques",
-        description:
-          "Ton, promesse, photographie, mise en page et animation doivent soutenir la même perception. Nous travaillons leur articulation avant de multiplier les déclinaisons.",
-      },
-    ],
-    approach: [
-      {
-        title: "1. Comprendre la position à rendre visible",
-        description:
-          "Public, alternatives, personnalité, niveau de gamme, preuves, usages et contraintes sont rassemblés dans un brief décisionnel.",
-      },
-      {
-        title: "2. Explorer des territoires distincts",
-        description:
-          "Des directions argumentées permettent de comparer des logiques de marque, pas seulement des préférences de couleurs. La piste retenue est éprouvée sur de vrais supports.",
-      },
-      {
-        title: "3. Construire le système",
-        description:
-          "Signature, palette, typographies, compositions, iconographie, image et mouvement sont définis au niveau nécessaire pour produire avec cohérence.",
-      },
-      {
-        title: "4. Déployer et transmettre",
-        description:
-          "Les fichiers sont préparés pour les usages convenus et accompagnés de règles compréhensibles. Nous distinguons les droits cédés, les licences et les ressources tierces.",
-      },
-    ],
-    deliverables: [
-      {
-        title: "Fondations de marque",
-        description:
-          "Positionnement synthétique, personnalité, messages et principes qui permettent d’évaluer les choix visuels.",
-      },
-      {
-        title: "Logo et signatures",
-        description:
-          "Versions principales et secondaires, monochromes, zones de protection et formats adaptés aux supports définis.",
-      },
-      {
-        title: "Système graphique",
-        description:
-          "Couleurs, typographies, grilles, formes, iconographie, traitement photo ou illustration et principes de mouvement selon le projet.",
-      },
-      {
-        title: "Guide d’utilisation",
-        description:
-          "Un document opérationnel avec règles, interdits et exemples, dimensionné selon le nombre de personnes et de canaux.",
-      },
-      {
-        title: "Kit de lancement",
-        description:
-          "Déclinaisons prioritaires — site, réseaux, présentation, documents ou campagne — choisies selon les usages réels plutôt qu’un pack générique.",
-      },
-    ],
-    proofNote:
-      "Les maquettes servent à montrer le potentiel d’un système, mais elles sont distinguées des supports réellement produits. Les polices, photographies et ressources tierces sont utilisées selon leurs licences ; aucune marque fictive n’est présentée comme un client.",
-    faq: [
-      {
-        question: "Quelle différence entre un logo et une identité visuelle ?",
-        answer:
-          "Le logo est un signe d’identification. L’identité réunit aussi typographies, couleurs, compositions, images, iconographie et règles qui créent une expérience cohérente même lorsque le logo n’est pas au centre.",
-      },
-      {
-        question: "Pouvez-vous moderniser une identité sans changer le logo ?",
-        answer:
-          "Oui si le signe reste pertinent et techniquement exploitable. Un travail sur les proportions, les variantes et le système environnant peut suffire. Nous évaluons ce que la marque a intérêt à conserver avant de recommander une rupture.",
-      },
-      {
-        question: "L’identité inclut-elle le site internet ?",
-        answer:
-          "Le site peut être intégré au même projet, mais les livrables et budgets restent distingués. Concevoir les deux ensemble permet d’éprouver immédiatement l’identité dans une expérience réelle.",
-      },
-      {
-        question: "Quels fichiers sont remis à la fin ?",
-        answer:
-          "La liste dépend des usages convenus : fichiers vectoriels et raster, variantes colorimétriques, exports web, guide et modèles éventuels. Les licences et conditions de cession sont précisées dans la proposition.",
-      },
-    ],
-    relatedRoutes: [
-      {
-        href: "/photo-video-entreprise-savoie",
-        label: "Photo et vidéo",
-        description: "Prolonger l’identité avec des images originales.",
-      },
-      {
-        href: "/lancement-marque-startup-savoie",
-        label: "Lancement de marque",
-        description: "Aligner positionnement, identité et première expérience.",
-      },
-      {
-        href: "/creation-site-internet-chambery",
-        label: "Création de site",
-        description: "Déployer le système de marque dans un parcours digital.",
-      },
-    ],
-    cta: {
-      title: "Construisons une image que votre équipe saura faire vivre.",
-      description:
-        "Montrez-nous vos supports actuels, vos prochaines utilisations et la perception que vous voulez changer. Nous définirons le système réellement nécessaire.",
-      label: "Parler de ma marque",
-      href: "/contact",
-    },
-  },
-
-  "photo-video-entreprise-savoie": {
-    slug: "photo-video-entreprise-savoie",
-    seo: {
-      title: "Photo et vidéo d’entreprise en Savoie | 3h36",
-      description:
-        "Reportage photo, portrait, chantier et vidéo d’entreprise en Savoie : conception, production et déclinaisons pensées pour votre site et vos campagnes.",
-    },
-    eyebrow: "Images de marque produites sur le terrain",
-    h1: "Des photos et vidéos d’entreprise qui montrent votre réalité avec justesse.",
-    lead:
-      "Une banque d’images originale donne un visage à l’entreprise, documente son savoir-faire et évite les visuels génériques que les prospects voient partout. Nous préparons les prises de vue en fonction des pages, campagnes et formats qui les utiliseront, puis organisons les fichiers pour qu’ils restent exploitables au-delà d’une seule publication.",
-    audience: [
-      {
-        title: "PME qui veut présenter ses équipes et ses lieux",
-        description:
-          "Portraits, gestes, environnement de travail et scènes d’échange permettent de rendre l’organisation plus tangible auprès des clients comme des candidats.",
-      },
-      {
-        title: "Entreprise du bâtiment ou de l’industrie",
-        description:
-          "Chantiers, ateliers, détails techniques, moyens et étapes demandent une préparation compatible avec la sécurité, les autorisations et la réalité du planning.",
-      },
-      {
-        title: "Marque qui prépare un site ou une campagne",
-        description:
-          "Le cadrage prévoit dès le départ formats horizontaux, verticaux, zones de texte, miniatures et séquences nécessaires aux pages et annonces.",
-      },
-      {
-        title: "Expert qui doit incarner sa pratique",
-        description:
-          "Des portraits et situations de travail bien dirigés installent une présence professionnelle sans transformer la personne en modèle publicitaire déconnecté de son métier.",
-      },
-    ],
-    problems: [
-      {
-        title: "Les images ne racontent pas la même entreprise",
-        description:
-          "Photos d’équipe, captures de téléphone, banques d’images et anciens visuels coexistent sans direction. Une ligne photographique crée des repères communs de lumière, couleur, cadrage et présence humaine.",
-      },
-      {
-        title: "Le shooting est organisé sans connaître les supports",
-        description:
-          "Une photo peut être réussie et inutilisable sous un titre, dans un format mobile ou au milieu d’une page. La liste de prises de vue part des besoins de contenu.",
-      },
-      {
-        title: "Les droits et autorisations restent flous",
-        description:
-          "Personnes, clients, bâtiments, œuvres, plaques, machines et musiques peuvent nécessiter des validations. Nous identifions ces sujets avant la diffusion.",
-      },
-      {
-        title: "La vidéo concentre trop de messages",
-        description:
-          "Un film unique ne peut pas toujours servir de présentation, publicité, témoignage et contenu social. Nous distinguons le récit principal et les capsules dérivées.",
-      },
-    ],
-    approach: [
-      {
-        title: "1. Définir les usages",
-        description:
-          "Pages, formats, publics, messages, durée de vie, canaux et contraintes de diffusion sont listés avant le choix des scènes.",
-      },
-      {
-        title: "2. Préparer le terrain",
-        description:
-          "Repérage, météo, horaires, personnes, autorisations, tenues, sécurité, bruit et disponibilité des espaces sont intégrés au plan de production.",
-      },
-      {
-        title: "3. Diriger sans dénaturer",
-        description:
-          "Nous créons des situations lisibles tout en préservant les gestes et relations crédibles. L’objectif est de montrer le métier, pas de fabriquer un décor sans rapport avec lui.",
-      },
-      {
-        title: "4. Monter et décliner",
-        description:
-          "Sélection, traitement, montage, sous-titres et exports sont adaptés aux usages convenus. Les versions sont nommées et livrées de façon à rester retrouvables.",
-      },
-      {
-        title: "5. Intégrer aux parcours",
-        description:
-          "Les images sont optimisées pour le web, légendées lorsqu’elles apportent une information et placées au bon moment dans les pages ou campagnes.",
-      },
-    ],
-    deliverables: [
-      {
-        title: "Direction et liste de prises de vue",
-        description:
-          "Intentions, références, scènes, cadrages, personnes et formats reliés aux futurs supports.",
-      },
-      {
-        title: "Reportage photo d’entreprise",
-        description:
-          "Portraits, équipes, gestes, lieux, produits ou chantiers selon un périmètre, une durée et un nombre d’images définis.",
-      },
-      {
-        title: "Film ou capsules vidéo",
-        description:
-          "Scénario, tournage, montage, habillage, musique sous licence et sous-titrage selon le dispositif retenu.",
-      },
-      {
-        title: "Exports par canal",
-        description:
-          "Formats web, haute définition, horizontaux, verticaux ou carrés prévus dans la proposition, avec règles simples d’utilisation.",
-      },
-      {
-        title: "Bibliothèque organisée",
-        description:
-          "Sélection, noms de fichiers, dossiers et informations de droits pour faciliter la réutilisation par les équipes.",
-      },
-    ],
-    proofNote:
-      "Les lieux, personnes et chantiers ne sont publiés qu’avec les autorisations nécessaires. Les images générées, maquettes et prises de vue réelles sont identifiées comme telles ; aucune scène artificielle n’est présentée comme la réalité d’une entreprise.",
-    faq: [
-      {
-        question: "Vous déplacez-vous dans toute la Savoie ?",
-        answer:
-          "Le déplacement peut être organisé selon le lieu, la durée, les accès et le matériel nécessaire. Les frais et contraintes sont précisés avant validation ; nous ne prétendons pas disposer d’un studio ou d’une équipe permanente dans chaque ville.",
-      },
-      {
-        question: "Combien de photos sont livrées ?",
-        answer:
-          "Le nombre dépend du temps de prise de vue, des scènes et du niveau de retouche. Nous préférons définir une sélection utile et cohérente dans la proposition plutôt que promettre un volume qui encourage les doublons.",
-      },
-      {
-        question: "Pouvez-vous filmer un chantier en activité ?",
-        answer:
-          "Oui lorsque l’accès, les règles de sécurité, les autorisations et le planning le permettent. Un échange avec le responsable du site et, si nécessaire, un repérage permettent de prévoir les séquences sans gêner les opérations.",
-      },
-      {
-        question: "Les droits d’utilisation sont-ils inclus ?",
-        answer:
-          "Le territoire, la durée, les médias et les usages prévus sont indiqués dans le devis ou la cession. Les droits des personnes, musiques, lieux et autres éléments tiers restent traités séparément lorsqu’ils s’appliquent.",
-      },
-    ],
-    relatedRoutes: [
-      {
-        href: "/identite-visuelle-chambery",
-        label: "Identité visuelle",
-        description: "Définir la direction qui guidera les prises de vue.",
-      },
-      {
-        href: "/site-internet-batiment-savoie",
-        label: "Site pour le bâtiment",
-        description: "Transformer les reportages de chantier en preuves utiles.",
-      },
-      {
-        href: "/creation-site-internet-chambery",
-        label: "Création de site",
-        description: "Concevoir les pages qui accueilleront vos images.",
-      },
-    ],
-    cta: {
-      title: "Préparons des images pour des usages réels.",
-      description:
-        "Indiquez les lieux, personnes, supports et échéances concernés. Nous construirons une production adaptée à votre terrain et à votre stratégie de diffusion.",
-      label: "Préparer un tournage",
       href: "/contact",
     },
   },
@@ -1587,19 +1264,9 @@ export const seoCommercialPagesBySlug: Record<
     ],
     relatedRoutes: [
       {
-        href: "/identite-visuelle-chambery",
-        label: "Identité d’expert",
-        description: "Créer un univers professionnel cohérent et personnel.",
-      },
-      {
         href: "/referencement-seo-chambery",
         label: "Référencement SEO",
         description: "Développer la visibilité des offres et contenus experts.",
-      },
-      {
-        href: "/photo-video-entreprise-savoie",
-        label: "Portrait et vidéo",
-        description: "Incarner votre pratique avec des images originales.",
       },
     ],
     cta: {
@@ -1616,9 +1283,9 @@ export const seoCommercialPagesBySlug: Record<
     seo: {
       title: "Agence web pour Aix-les-Bains : site et visibilité | 3h36",
       description:
-        "Agence web pour Aix-les-Bains : sites, image, SEO local et acquisition adaptés au tourisme, bien-être, services et entreprises du lac du Bourget.",
+        "Création et refonte de sites, SEO local et Google Ads pour les entreprises autour d’Aix-les-Bains et du lac du Bourget.",
     },
-    eyebrow: "Web, image et acquisition autour d’Aix-les-Bains",
+    eyebrow: "Web, SEO et Google Ads autour d’Aix-les-Bains",
     h1: "Une présence digitale pensée pour les rythmes d’Aix-les-Bains et du lac du Bourget.",
     lead:
       "Autour d’Aix-les-Bains, les établissements touristiques, acteurs du bien-être, commerces, services et entreprises locales rencontrent des enjeux particuliers : saisonnalité, réputation, réservation, clientèle de passage et fidélisation. Nous concevons des sites et campagnes qui rendent ces temporalités lisibles sans réduire le territoire à une image de carte postale.",
@@ -1636,7 +1303,7 @@ export const seoCommercialPagesBySlug: Record<
       {
         title: "Commerces et marques liées au territoire",
         description:
-          "Une identité et des contenus originaux peuvent s’appuyer sur le lac, les usages et les savoir-faire sans reprendre les mêmes codes visuels que tous les acteurs locaux.",
+          "Les pages de service peuvent préciser les conditions d’accès, les publics et les périodes d’activité autour du lac.",
       },
       {
         title: "PME de services du bassin aixois",
@@ -1678,9 +1345,9 @@ export const seoCommercialPagesBySlug: Record<
           "Pages, disponibilités, prises de rendez-vous, bons cadeaux ou demandes de groupe sont reliés sans imposer un parcours identique à tous les besoins.",
       },
       {
-        title: "3. Produire des contenus situés",
+        title: "3. Rendre les pages locales utiles",
         description:
-          "Photographies, conseils d’accès, partenaires, expériences et ressources locales apportent une valeur qu’une page générique sur Aix-les-Bains ne peut pas reproduire.",
+          "Les informations d’accès, les périodes de disponibilité et les visuels fournis donnent aux visiteurs les éléments nécessaires avant de réserver ou de prendre contact.",
       },
       {
         title: "4. Piloter la demande",
@@ -1700,9 +1367,9 @@ export const seoCommercialPagesBySlug: Record<
           "Des pages et contenus qui peuvent évoluer selon les périodes sans créer chaque année de nouvelles URLs inutiles.",
       },
       {
-        title: "Contenus photo et vidéo",
+        title: "Pages de services et de réservation",
         description:
-          "Une représentation originale des lieux, équipes et expériences, préparée pour le site, les réseaux et les campagnes.",
+          "Des pages qui réunissent informations pratiques, visuels disponibles et accès à la réservation ou au contact.",
       },
       {
         title: "SEO local et réputation",
@@ -1740,11 +1407,6 @@ export const seoCommercialPagesBySlug: Record<
       },
     ],
     relatedRoutes: [
-      {
-        href: "/photo-video-entreprise-savoie",
-        label: "Photo et vidéo en Savoie",
-        description: "Montrer les lieux et expériences avec une image originale.",
-      },
       {
         href: "/site-vitrine",
         label: "Site vitrine professionnel",
@@ -1898,11 +1560,6 @@ export const seoCommercialPagesBySlug: Record<
         href: "/site-internet-batiment-savoie",
         label: "Sites pour le bâtiment",
         description: "Présenter les métiers, zones et chantiers avec précision.",
-      },
-      {
-        href: "/photo-video-entreprise-savoie",
-        label: "Photo et vidéo terrain",
-        description: "Documenter équipes, ateliers et interventions.",
       },
       {
         href: "/gestion-google-ads",
@@ -2086,14 +1743,14 @@ export const seoCommercialPagesBySlug: Record<
   "gestion-google-ads": {
     slug: "gestion-google-ads",
     seo: {
-      title: "Agence Google Ads en Savoie : gestion et tracking | 3h36",
+      title: "Gestion Google Ads et SEA en Savoie",
       description:
-        "Gestion Google Ads en Savoie pour PME : audit de compte, structure, conversions, landing pages, optimisation et gouvernance transparente.",
+        "3h36 pilote vos campagnes Google Ads en Savoie : budget, requêtes, pages d’atterrissage et suivi des demandes qualifiées. Votre compte reste à votre nom.",
     },
     eyebrow: "Pilotage Google Ads pour les entreprises de Savoie",
-    h1: "Une gestion Google Ads transparente, du compte jusqu’à la qualité des prospects.",
+    h1: "Gestion Google Ads en Savoie pour générer des demandes qualifiées",
     lead:
-      "3h36 pilote la recherche payante comme un système d’acquisition complet : compte détenu par le client, mesure vérifiée, campagnes lisibles, pages cohérentes et retour des équipes commerciales. Nous accompagnons les PME et services à forte valeur qui veulent comprendre où part leur budget et quelles demandes il produit réellement.",
+      "Nous lançons ou reprenons vos campagnes de recherche, vérifions le suivi des appels et formulaires, et ajustons les dépenses selon la qualité des contacts. Votre compte reste à votre nom et votre budget média est payé directement à Google.",
     audience: [
       {
         title: "PME avec un compte existant difficile à lire",
@@ -2237,13 +1894,18 @@ export const seoCommercialPagesBySlug: Record<
         label: "Référencement naturel",
         description: "Articuler acquisition immédiate et visibilité organique.",
       },
+      {
+        href: "/accompagnement",
+        label: "Pilotage mensuel de l’acquisition",
+        description: "Consulter le périmètre de suivi et les conditions du forfait.",
+      },
     ],
     cta: {
       title: "Reprenons le contrôle du compte et de ses décisions.",
       description:
         "Indiquez votre budget, vos objectifs, l’ancienneté du compte et la façon dont les prospects sont qualifiés. Nous cadrerons l’audit et les accès nécessaires.",
-      label: "Auditer mon compte Ads",
-      href: "/contact",
+      label: "Parler de mes campagnes Google Ads",
+      href: "/contact?sujet=sea",
     },
   },
 

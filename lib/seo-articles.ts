@@ -300,7 +300,6 @@ export const seoArticles = [
     ],
     relatedCommercialRoutes: [
       { href: "/site-internet-batiment-savoie", label: "Site internet pour entreprise du bâtiment en Savoie" },
-      { href: "/photo-video-entreprise-savoie", label: "Photo et vidéo d’entreprise en Savoie" },
       { href: "/secteurs/batiment/google-ads", label: "Google Ads pour le bâtiment" },
     ],
     references: [
@@ -1088,7 +1087,7 @@ export const seoArticles = [
       },
     ],
     relatedCommercialRoutes: [
-      { href: "/services", label: "Les solutions du collectif 3h36" },
+      { href: "/services", label: "Les expertises de 3h36 Agency" },
       { href: "/site-internet-consultant-savoie", label: "Site internet pour consultant en Savoie" },
       { href: "/site-vitrine", label: "Création d’un site vitrine" },
     ],
@@ -1217,7 +1216,6 @@ export const seoArticles = [
     relatedCommercialRoutes: [
       { href: "/site-internet-batiment-savoie", label: "Site internet pour le bâtiment en Savoie" },
       { href: "/secteurs/batiment/seo-local", label: "SEO local pour le bâtiment" },
-      { href: "/photo-video-entreprise-savoie", label: "Photos et vidéos de chantiers en Savoie" },
     ],
     references: [
       {
@@ -1356,8 +1354,7 @@ export const seoArticles = [
       },
     ],
     relatedCommercialRoutes: [
-      { href: "/lancement-marque-startup-savoie", label: "Lancement de marque et startup en Savoie" },
-      { href: "/identite-visuelle-chambery", label: "Identité visuelle à Chambéry" },
+      { href: "/lancement-marque-startup-savoie", label: "Site et acquisition pour une startup en Savoie" },
       { href: "/site-acquisition", label: "Site de lancement et d’acquisition" },
     ],
     references: [

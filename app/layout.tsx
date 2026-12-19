@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import { SiteChrome } from "@/components/SiteChrome";
+import { SITE_URL, siteShareImage } from "@/lib/seo-metadata";
+import { contact, expertises } from "@/lib/site-data";
 import "./globals.css";
 
-const SITE_URL = "https://www.3h36agency.fr";
-const SOCIAL_IMAGE = `${SITE_URL}/og-seo-geo-v1.jpg`;
 const SITE_DESCRIPTION =
-  "Agence web en Savoie pour PME, entreprises du bâtiment, startups et experts : sites, identité, SEO, GEO, Google Ads, photo et vidéo.";
+  "3h36 Agency à Chambéry : stratégie digitale, création de sites et d’outils digitaux, référencement SEO et gestion des campagnes Google Ads en Savoie.";
+const SITE_TITLE = "Agence web, SEO et Google Ads en Savoie | 3h36";
+const TELEPHONE = `+33${contact.phone.replace(/\D/g, "").slice(1)}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: "3h36 Agency",
   title: {
-    default: "Agence web en Savoie : sites, SEO & acquisition | 3h36",
+    default: SITE_TITLE,
     template: "%s — 3h36 Agency",
   },
   description: SITE_DESCRIPTION,
@@ -20,21 +22,10 @@ export const metadata: Metadata = {
     shortcut: "/favicon.png",
     apple: "/favicon.png",
   },
-  keywords: [
-    "agence web Savoie",
-    "collectif créatif Savoie",
-    "identité visuelle Savoie",
-    "création site internet",
-    "SEO local",
-    "GEO moteurs IA",
-    "Google Ads Savoie",
-    "agence web bâtiment",
-    "photo vidéo entreprise",
-  ],
   authors: [{ name: "3h36 Agency", url: SITE_URL }],
   creator: "3h36 Agency",
   publisher: "3h36 Agency",
-  category: "Web, design et acquisition",
+  category: "Stratégie digitale, web et acquisition",
   alternates: {
     canonical: "/",
     types: {
@@ -57,23 +48,12 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     url: SITE_URL,
     siteName: "3h36 Agency",
-    title: "Une image claire, un site solide et une visibilité augmentée.",
-    description:
-      "Un collectif web, communication et image en Savoie. Un interlocuteur principal, des expertises coordonnées.",
-    images: [
-      {
-        url: SOCIAL_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: "3h36 Agency — agence web, SEO, GEO et acquisition en Savoie",
-      },
-    ],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [siteShareImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Une image claire, un site solide et une visibilité augmentée.",
-    description: "Collectif web, design et acquisition en Savoie.",
-    images: [SOCIAL_IMAGE],
   },
 };
 
@@ -87,15 +67,14 @@ const organizationSchema = {
       "@id": organizationId,
       name: "3h36 Agency",
       url: SITE_URL,
-      email: "contact@3h36agency.fr",
-      telephone: "+33 6 11 15 75 01",
-      description:
-        "Collectif de deux indépendants spécialisé en stratégie web, acquisition, communication, image et direction graphique.",
+      email: contact.email,
+      telephone: TELEPHONE,
+      description: SITE_DESCRIPTION,
       image: {
         "@type": "ImageObject",
-        url: SOCIAL_IMAGE,
-        width: 1200,
-        height: 630,
+        url: siteShareImage.url,
+        width: siteShareImage.width,
+        height: siteShareImage.height,
       },
       areaServed: {
         "@type": "AdministrativeArea",
@@ -103,9 +82,8 @@ const organizationSchema = {
       },
       knowsAbout: [
         "Création de sites internet",
-        "Identité visuelle",
-        "Photographie et vidéo",
-        "Stratégie de contenus",
+        "Stratégie digitale et pilotage",
+        "Outils métiers",
         "SEO local",
         "Generative Engine Optimization",
         "Google Ads",
@@ -115,20 +93,21 @@ const organizationSchema = {
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "sales",
-        email: "contact@3h36agency.fr",
-        telephone: "+33 6 11 15 75 01",
+        email: contact.email,
+        telephone: TELEPHONE,
         availableLanguage: "fr",
       },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Services web, image et acquisition",
-        itemListElement: [
-          { "@type": "OfferCatalog", name: "Création et refonte de sites internet" },
-          { "@type": "OfferCatalog", name: "Référencement SEO et visibilité GEO" },
-          { "@type": "OfferCatalog", name: "Gestion Google Ads" },
-          { "@type": "OfferCatalog", name: "Identité visuelle" },
-          { "@type": "OfferCatalog", name: "Photo et vidéo d’entreprise" },
-        ],
+        name: "Stratégie digitale, web et acquisition",
+        itemListElement: expertises.map((expertise) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: expertise.title,
+            url: `${SITE_URL}${expertise.link.href}`,
+          },
+        })),
       },
     },
     {

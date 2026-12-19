@@ -168,7 +168,7 @@ export function ProjectCarousel() {
 
       <div className="project-carousel-footer">
         <p>Défilement automatique · pause au survol · swipe sur mobile</p>
-        <Link className="text-link" href="/realisations">Voir les 8 projets en détail <span aria-hidden="true">→</span></Link>
+        <Link className="text-link" href="/realisations">Voir les {projects.length} projets en détail <span aria-hidden="true">→</span></Link>
       </div>
     </div>
   );

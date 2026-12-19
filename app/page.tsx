@@ -4,12 +4,12 @@ import { ProjectCarousel } from "@/components/ProjectCarousel";
 import { seoArticles } from "@/lib/seo-articles";
 import {
   clientMarks,
-  collectiveRoles,
   expertises,
   faqItems,
   monthlyPlans,
   offers,
   processSteps,
+  projectCommitments,
 } from "@/lib/site-data";
 
 type ClientMark = (typeof clientMarks)[number];
@@ -30,7 +30,7 @@ const audienceCards = [
   {
     index: "03",
     title: "Startups & nouvelles marques",
-    description: "Positionnement, identité, landing page ou produit : une base crédible pour lancer et apprendre rapidement.",
+    description: "Positionnement, landing page ou produit : une base pour lancer, mesurer et faire évoluer l’offre.",
     href: "/secteurs/startups",
   },
   {
@@ -40,15 +40,6 @@ const audienceCards = [
     href: "/secteurs/independants",
   },
 ] as const;
-
-const expertiseLinks: Record<string, { href: string; label: string }> = {
-  strategie: { href: "/services", label: "Voir toutes les solutions" },
-  digital: { href: "/creation-site-internet-chambery", label: "Création de sites internet" },
-  identite: { href: "/identite-visuelle-chambery", label: "Identité visuelle" },
-  "photo-video": { href: "/photo-video-entreprise-savoie", label: "Photo et vidéo d’entreprise" },
-  acquisition: { href: "/referencement-seo", label: "SEO, GEO et acquisition" },
-  contenus: { href: "/ressources", label: "Découvrir nos ressources" },
-};
 
 const featuredArticleSlugs = new Set([
   "site-internet-batiment-generer-devis",
@@ -68,18 +59,16 @@ const faqSchema = {
   })),
 };
 
-function ClientLogo({ client, duplicate = false }: { client: ClientMark; duplicate?: boolean }) {
+function ClientLogo({ client }: { client: ClientMark }) {
   return (
     <Link
       className="client-mark"
       href={`/realisations/${client.slug}`}
-      aria-label={duplicate ? undefined : `Voir l’étude de cas ${client.name}`}
-      aria-hidden={duplicate || undefined}
-      tabIndex={duplicate ? -1 : undefined}
+      aria-label={`Voir l’étude de cas ${client.name}`}
     >
       {"image" in client ? (
         <span className={`client-logo-image client-${client.name.toLowerCase().replaceAll(" ", "-")}`}>
-          <Image src={client.image} alt={duplicate ? "" : client.name} width={160} height={52} loading="lazy" unoptimized />
+          <Image src={client.image} alt="" width={160} height={52} loading="lazy" unoptimized />
           {"wordmark" in client ? <strong>{client.wordmark}</strong> : null}
         </span>
       ) : (
@@ -99,53 +88,45 @@ export default function Home() {
         <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
         <div className="shell agency-hero-grid">
           <div className="agency-hero-copy">
-            <p className="eyebrow">Agence web, design, SEO & acquisition en Savoie</p>
             <h1 id="hero-title">
-              Une image claire, un site solide, une <em>visibilité augmentée.</em>
+              Agence web, SEO et <em>Google Ads</em> en Savoie
             </h1>
             <p className="agency-hero-lead">
-              3h36 réunit stratégie, design et acquisition pour aider les PME, entreprises du bâtiment,
-              startups et experts indépendants à être mieux compris, mieux trouvés et plus souvent contactés.
+              Depuis Chambéry, 3h36 cadre vos priorités, crée vos sites et outils digitaux,
+              puis pilote le référencement et les campagnes Google Ads pour générer des demandes qualifiées.
             </p>
             <div className="cta-row">
               <Link className="button" href="/contact">
                 Parler de votre projet <span aria-hidden="true">↗</span>
               </Link>
-              <a className="button button-secondary" href="#expertises">
-                Découvrir les expertises
-              </a>
+              <Link className="button button-secondary" href="/gestion-google-ads">
+                Google Ads et acquisition
+              </Link>
             </div>
           </div>
 
           <figure className="hero-agency-visual">
             <Image
-              src="/images/agency/hero-collective-v2.webp"
-              alt="Table de travail réunissant stratégie web, création graphique et production photo-vidéo"
+              src="/images/agency/hero-web-acquisition.webp"
+              alt=""
               fill
               sizes="(max-width: 900px) 100vw, 47vw"
               preload
               unoptimized
             />
             <figcaption>
-              <strong>Deux profils, une direction commune</strong>
-              <span>Web</span><span>Communication</span><span>Image</span>
+              <strong>De la stratégie à l’acquisition</strong>
+              <span>Pilotage</span><span>Web</span><span>SEO &amp; SEA</span>
             </figcaption>
           </figure>
         </div>
-        <section className="client-belt" aria-label="Projets et marques accompagnés">
+        <section className="client-belt" aria-label="Sélection de réalisations">
           <div className="shell client-belt-heading">
-            <p>Projets sur lesquels nous avons travaillé</p>
-            <span>Découvrir les études de cas</span>
+            <p>Projets réalisés</p>
+            <Link href="/realisations" className="text-link">Voir les études de cas</Link>
           </div>
-          <div className="client-marquee">
-            <div className="client-track">
-              <div className="client-group">
-                {clientMarks.map((client) => <ClientLogo client={client} key={client.name} />)}
-              </div>
-              <div className="client-group" aria-hidden="true">
-                {clientMarks.map((client) => <ClientLogo client={client} duplicate key={`duplicate-${client.name}`} />)}
-              </div>
-            </div>
+          <div className="client-track shell">
+            {clientMarks.map((client) => <ClientLogo client={client} key={client.name} />)}
           </div>
         </section>
       </section>
@@ -154,15 +135,15 @@ export default function Home() {
         <div className="shell intro-heading-row">
           <div className="intro-label">
             <p className="section-index">01 — Qui sommes-nous ?</p>
-            <p className="kicker">Deux indépendants, une même direction</p>
           </div>
           <h2 id="intro-title">
-            La précision d’une agence, <em>la souplesse d’un collectif.</em>
+            Un groupement <em>d’indépendants</em> basé à Chambéry.
           </h2>
         </div>
         <div className="shell intro-principles">
           <p className="intro-lead">
-            Nous réunissons stratégie, création et diffusion autour du même cap, avec les bonnes compétences au bon moment.
+            3h36 réunit des indépendants en stratégie digitale, création de sites et acquisition.
+            Loris Ducroux coordonne les projets et reste votre interlocuteur du premier échange au suivi.
           </p>
           <article>
             <span>01</span>
@@ -171,13 +152,13 @@ export default function Home() {
           </article>
           <article>
             <span>02</span>
-            <h3>Une équipe sur mesure</h3>
-            <p>Chaque expertise intervient là où elle apporte réellement de la valeur.</p>
+            <h3>Un périmètre défini</h3>
+            <p>Les livrables et le budget sont fixés avant de lancer le projet.</p>
           </article>
           <article>
             <span>03</span>
-            <h3>Des décisions lisibles</h3>
-            <p>Le périmètre, les arbitrages et les prochaines étapes restent compréhensibles.</p>
+            <h3>Des résultats suivis</h3>
+            <p>Appels, formulaires et demandes qualifiées aident à décider où investir ensuite.</p>
           </article>
         </div>
       </section>
@@ -220,15 +201,22 @@ export default function Home() {
                 <ul className="deliverable-list">
                   {expertise.deliverables.map((item) => <li key={item}>{item}</li>)}
                 </ul>
-                <Link className="text-link expertise-link" href={expertiseLinks[expertise.id].href}>
-                  {expertiseLinks[expertise.id].label} <span aria-hidden="true">↗</span>
+                <Link className="text-link expertise-link" href={expertise.link.href}>
+                  {expertise.link.label} <span aria-hidden="true">↗</span>
                 </Link>
+                {expertise.id === "acquisition" ? (
+                  <p><Link className="text-link" href="/referencement-seo">Référencement naturel et local <span aria-hidden="true">↗</span></Link></p>
+                ) : null}
               </div>
               <figure className="expertise-visual">
                 <div className="expertise-image-wrap">
                   <Image src={expertise.image} alt={expertise.imageAlt} fill sizes="(max-width: 900px) 100vw, 55vw" unoptimized />
                 </div>
-                <figcaption><span>Notre façon de travailler</span>{expertise.visualLabel}</figcaption>
+                <figcaption>
+                  {"proof" in expertise ? (
+                    <Link className="text-link" href={expertise.proof}>{expertise.visualLabel} <span aria-hidden="true">↗</span></Link>
+                  ) : expertise.visualLabel}
+                </figcaption>
               </figure>
             </div>
           </section>
@@ -244,7 +232,7 @@ export default function Home() {
               <h2 id="offers-title">Savoir ce que l’on achète avant de commencer.</h2>
             </div>
             <p>
-              Trois cadres pour se situer. Le devis final précise les livrables, les responsabilités, le calendrier et ce qui n’est pas inclus.
+              Quatre cadres pour se situer. Le devis final précise les livrables, les responsabilités, le calendrier et ce qui n’est pas inclus.
             </p>
           </div>
           <div className="compact-offer-grid">
@@ -290,19 +278,18 @@ export default function Home() {
       <section className="collective-section" id="collectif" aria-labelledby="collective-title">
         <div className="shell collective-grid">
           <div className="collective-statement">
-            <p className="section-index section-index-light">03 — Le collectif</p>
-            <p className="kicker">Deux profils complémentaires</p>
-            <h2 id="collective-title">Les compétences d’une équipe, sans multiplier les interlocuteurs.</h2>
+            <h2 id="collective-title">Votre interlocuteur, du cadrage au suivi.</h2>
             <p>
-              Loris et Lilian réunissent web, acquisition, communication et direction graphique. Selon le projet, chacun intervient au bon moment, tandis qu’un interlocuteur principal garde le fil des décisions, du budget et du planning.
+              Loris Ducroux pilote votre projet depuis Chambéry. Vous suivez avec lui les priorités,
+              le budget et les résultats des actions engagées.
             </p>
-            <Link className="button button-light" href="/contact">Rencontrer le collectif <span aria-hidden="true">↗</span></Link>
+            <Link className="button button-light" href="/a-propos">Découvrir l’agence <span aria-hidden="true">↗</span></Link>
           </div>
           <ol className="collective-roles">
-            {collectiveRoles.map((profile) => (
-              <li key={profile.number}>
-                <span>{profile.number}</span>
-                <div><p className="collective-role-name">{profile.name}</p><h3>{profile.role}</h3><p>{profile.description}</p></div>
+            {projectCommitments.map((commitment, index) => (
+              <li key={commitment.title}>
+                <span aria-hidden="true">0{index + 1}</span>
+                <div><h3>{commitment.title}</h3><p>{commitment.description}</p></div>
               </li>
             ))}
           </ol>
@@ -314,10 +301,9 @@ export default function Home() {
           <div className="split-heading projects-heading">
             <div>
               <p className="section-index">04 — Réalisations</p>
-              <p className="kicker">Sites et produits réellement en ligne</p>
-              <h2 id="projects-title">Des projets visibles, pas des promesses.</h2>
+              <h2 id="projects-title">Sites et outils en ligne.</h2>
             </div>
-            <p>La sélection avance seule. Survolez-la pour la mettre en pause, utilisez les flèches ou faites-la glisser.</p>
+            <p>Consultez les choix de conception, les fonctionnalités livrées et les sites en ligne.</p>
           </div>
           <ProjectCarousel />
         </div>

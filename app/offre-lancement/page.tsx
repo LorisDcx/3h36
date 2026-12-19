@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/Header";
+import { websiteMetadata } from "@/lib/seo-metadata";
 import LaunchOfferForm from "./LaunchOfferForm";
 import styles from "./launch-offer.module.css";
 
 export const metadata: Metadata = {
-  title: "Offre de lancement — Site web à -20 %",
-  description:
+  ...websiteMetadata(
+    "Offre de lancement — Site web à -20 %",
     "Trois projets web en Savoie bénéficient de 20 % de remise et de trois mois de suivi technique inclus avec 3h36 Agency.",
+    "/offre-lancement",
+  ),
   robots: {
     index: false,
     follow: false,
@@ -67,9 +70,9 @@ export default function LaunchOfferPage() {
 
           <div className={styles.offerGrid} aria-label="Tarifs de lancement">
             <article className={styles.offerCard}>
-              <p>Site vitrine</p>
-              <strong>960 € HT</strong>
-              <span>au lieu de 1 200 € HT</span>
+              <p>One page</p>
+              <strong>480 € HT</strong>
+              <span>au lieu de 600 € HT</span>
             </article>
             <article className={`${styles.offerCard} ${styles.offerCardFeatured}`}>
               <p>Site acquisition</p>
@@ -86,7 +89,7 @@ export default function LaunchOfferPage() {
 
           <p className={styles.conditions}>
             Remise appliquée aux honoraires de conception et de développement, hors licences, outils tiers,
-            production photo/vidéo, budget média et prestations partenaires. Offre limitée à trois projets validés.
+            budget média et prestations partenaires. Offre limitée à trois projets validés.
           </p>
 
           <Link href="/realisations" className={styles.proofLink}>
@@ -131,8 +134,9 @@ export default function LaunchOfferPage() {
 
       <footer className={styles.landingFooter}>
         <Logo />
-        <p>Agence web, image et acquisition basée en Savoie.</p>
+        <p>Agence web, SEO et Google Ads basée à Chambéry.</p>
         <Link href="/politique-confidentialite">Confidentialité</Link>
+        <Link href="/conditions-generales-vente">CGV</Link>
       </footer>
     </main>
   );
