@@ -59,23 +59,19 @@ const faqSchema = {
   })),
 };
 
-function ClientLogo({ client }: { client: ClientMark }) {
+function ClientLogo({ client, duplicate }: { client: ClientMark; duplicate: boolean }) {
   return (
     <Link
-      className="client-mark"
+      className={`client-mark client-${client.slug}`}
       href={`/realisations/${client.slug}`}
       aria-label={`Voir l’étude de cas ${client.name}`}
+      tabIndex={duplicate ? -1 : undefined}
+      prefetch={false}
     >
-      {"image" in client ? (
-        <span className={`client-logo-image client-${client.name.toLowerCase().replaceAll(" ", "-")}`}>
-          <Image src={client.image} alt="" width={160} height={52} loading="lazy" unoptimized />
-          {"wordmark" in client ? <strong>{client.wordmark}</strong> : null}
-        </span>
-      ) : (
-        <strong className={`client-wordmark client-${client.name.toLowerCase().replaceAll(" ", "-")}`}>
-          {client.wordmark}
-        </strong>
+      {"image" in client && (
+        <Image src={client.image} alt="" width={160} height={52} unoptimized />
       )}
+      {"wordmark" in client && <strong>{client.wordmark}</strong>}
     </Link>
   );
 }
@@ -84,51 +80,45 @@ export default function Home() {
   return (
     <main id="contenu">
       <section className="agency-hero" aria-labelledby="hero-title">
-        <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
-        <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
-        <div className="shell agency-hero-grid">
-          <div className="agency-hero-copy">
-            <h1 id="hero-title">
-              Agence web, SEO et <em>Google Ads</em> en Savoie
-            </h1>
-            <p className="agency-hero-lead">
-              Depuis Chambéry, 3h36 cadre vos priorités, crée vos sites et outils digitaux,
-              puis pilote le référencement et les campagnes Google Ads pour générer des demandes qualifiées.
-            </p>
-            <div className="cta-row">
-              <Link className="button" href="/contact">
-                Parler de votre projet <span aria-hidden="true">↗</span>
-              </Link>
-              <Link className="button button-secondary" href="/gestion-google-ads">
-                Google Ads et acquisition
-              </Link>
-            </div>
+        <div className="shell agency-hero-copy">
+          <p className="hero-location">3h36 Agency · Chambéry, France</p>
+          <h1 id="hero-title">
+            Agence web, <br />SEO et Google Ads <br /><em>en Savoie.</em>
+          </h1>
+          <p className="agency-hero-lead">
+            Notre collectif d’indépendants conçoit votre site et pilote vos campagnes
+            Google Ads et votre référencement naturel pour attirer des clients.
+          </p>
+          <div className="cta-row">
+            <Link className="button" href="/contact">
+              Parler de votre projet <span aria-hidden="true">↗</span>
+            </Link>
+            <Link className="button button-secondary" href="/gestion-google-ads">
+              Google Ads et acquisition
+            </Link>
           </div>
-
-          <figure className="hero-agency-visual">
-            <Image
-              src="/images/agency/hero-web-acquisition.webp"
-              alt=""
-              fill
-              sizes="(max-width: 900px) 100vw, 47vw"
-              preload
-              unoptimized
-            />
-            <figcaption>
-              <strong>De la stratégie à l’acquisition</strong>
-              <span>Pilotage</span><span>Web</span><span>SEO &amp; SEA</span>
-            </figcaption>
-          </figure>
         </div>
-        <section className="client-belt" aria-label="Sélection de réalisations">
-          <div className="shell client-belt-heading">
-            <p>Projets réalisés</p>
-            <Link href="/realisations" className="text-link">Voir les études de cas</Link>
+        <div className="hero-landscape">
+          <Image src="/images/agency/panorama-savoie.webp" alt="" fill preload unoptimized />
+        </div>
+      </section>
+
+      <section className="client-belt" aria-label="Sélection de réalisations">
+        <div className="client-belt-heading">
+          <span>Projets réalisés</span>
+          <Link href="/realisations">Voir les études de cas</Link>
+        </div>
+        <div className="client-window">
+          <div className="client-track">
+            {[false, true].map((duplicate) => (
+              <div className="client-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
+                {clientMarks.map((client) => (
+                  <ClientLogo key={client.slug} client={client} duplicate={duplicate} />
+                ))}
+              </div>
+            ))}
           </div>
-          <div className="client-track shell">
-            {clientMarks.map((client) => <ClientLogo client={client} key={client.name} />)}
-          </div>
-        </section>
+        </div>
       </section>
 
       <section className="agency-intro" aria-labelledby="intro-title">

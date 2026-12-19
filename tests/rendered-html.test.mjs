@@ -29,7 +29,12 @@ test("renders the agency homepage and prioritizes the requested projects", async
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<h1 id="hero-title">Agence web, SEO et <em>Google Ads<\/em> en Savoie<\/h1>/i);
+  const title = html.match(/<h1 id="hero-title">(.*?)<\/h1>/)?.[1];
+  assert.equal(title?.replace(/<[^>]+>/g, ""), "Agence web, SEO et Google Ads en Savoie.");
+  assert.match(html, /panorama-savoie\.webp/);
+  assert.match(html, /class="client-belt-heading">.*Projets réalisés.*href="\/realisations"[^>]*>Voir les études de cas/);
+  assert.doesNotMatch(html, /client-pause|Mettre le défilement en pause/);
+  assert.match(html, /class="client-group" aria-hidden="true"/);
   assert.match(html, /<h2 id="intro-title">Un groupement <em>d’indépendants<\/em> basé à Chambéry\.<\/h2>/i);
   assert.match(html, /Web · SEO · Google Ads/i);
   assert.deepEqual([...html.matchAll(/<h2 id="expertise-([^"]+)"/g)].map((match) => match[1]), [
