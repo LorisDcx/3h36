@@ -61,9 +61,9 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
         "3h36 conçoit des systèmes de visibilité adaptés au bâtiment, aux PME, aux startups et aux indépendants : marque, site, SEO, GEO et acquisition.",
     },
     eyebrow: "Des priorités différentes selon votre activité",
-    h1: "Un système digital construit autour de votre manière de vendre.",
+    h1: "Le digital selon votre métier",
     lead:
-      "Une entreprise du bâtiment ne gagne pas un chantier comme une startup convainc ses premiers clients, et un expert indépendant ne rassure pas comme une PME déjà installée. 3h36 adapte le positionnement, les preuves, le site, les contenus et l’acquisition au cycle de décision réel de chaque secteur. Cette page vous oriente vers le dispositif le plus pertinent, sans transformer quatre marchés différents en une offre générique.",
+      "Choisissez votre activité pour découvrir quels services présenter, quelles preuves montrer et comment faciliter la prise de contact.",
     audience: [
       {
         title: "Bâtiment et travaux",
@@ -247,9 +247,9 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
         "Sites internet, SEO local et Google Ads pour artisans et entreprises du bâtiment en Savoie. Présentez vos chantiers et qualifiez vos demandes de devis.",
     },
     eyebrow: "Bâtiment, rénovation et maîtrise d’œuvre",
-    h1: "Rendre votre savoir-faire visible avant même la première visite de chantier.",
+    h1: "Sites web et acquisition pour le bâtiment",
     lead:
-      "Dans le bâtiment, vos prospects veulent voir les prestations, les chantiers comparables et la zone desservie. 3h36 organise ces informations sur votre site et pilote le SEO local et Google Ads pour attirer des demandes compatibles avec votre activité.",
+      "Présentez vos chantiers et vos zones d’intervention. Vos futurs clients pourront vérifier votre savoir-faire avant de demander un devis.",
     audience: [
       {
         title: "Artisans et entreprises spécialisées",
@@ -438,9 +438,9 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
         "Référencement local pour artisans et entreprises du bâtiment : pages métiers, zones réelles, chantiers, Google Business Profile, avis et suivi des demandes.",
     },
     eyebrow: "Référencement local des métiers du bâtiment",
-    h1: "Être trouvé pour le bon métier, dans la bonne zone, avec les bonnes preuves.",
+    h1: "SEO local pour artisans du bâtiment",
     lead:
-      "Le SEO local d’une entreprise du bâtiment ne consiste pas à répéter une liste de communes. Il relie une prestation précise, une zone réellement couverte, des réalisations documentées, une entité cohérente et une réputation vérifiable. 3h36 organise ce socle pour que les moteurs comme les prospects comprennent ce que vous faites, où vous intervenez et pourquoi votre réponse mérite d’être considérée.",
+      "Nous travaillons votre fiche Google et vos pages métier pour que les particuliers vous trouvent près de leur chantier.",
     audience: [
       {
         title: "Artisans dépendants du bouche-à-oreille",
@@ -634,9 +634,9 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
         "Campagnes Google Ads pour artisans et entreprises du bâtiment : métiers rentables, zones précises, landing pages, suivi des appels et qualification des devis.",
     },
     eyebrow: "Acquisition payante pour artisans et entreprises du BTP",
-    h1: "Investir sur les recherches qui peuvent devenir de vrais chantiers.",
+    h1: "Google Ads pour les entreprises du BTP",
     lead:
-      "Google Ads peut placer une entreprise du bâtiment devant une demande active, mais un clic n’est ni un devis ni un chantier rentable. 3h36 construit les campagnes autour des métiers prioritaires, des zones servies, de pages cohérentes et d’un suivi qui distingue les simples contacts des opportunités réellement exploitables.",
+      "Nous ciblons les travaux que vous souhaitez réaliser, dans les communes où vos équipes peuvent intervenir.",
     audience: [
       {
         title: "Entreprises qui veulent remplir une période précise",
@@ -830,9 +830,9 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
         "3h36 structure la présence digitale des PME : offre, site, SEO, GEO, contenus, acquisition et mesure, sans perdre les actifs utiles de l’existant.",
     },
     eyebrow: "PME établies, en croissance ou en transmission",
-    h1: "Faire évoluer votre présence digitale au rythme réel de l’entreprise.",
+    h1: "Sites et outils digitaux pour PME",
     lead:
-      "Une PME change souvent par couches : nouvelles offres, nouvelles équipes, nouveaux marchés et outils ajoutés au fil du temps. Le site finit par raconter une version ancienne de l’entreprise tandis que marketing et commercial utilisent des supports différents. 3h36 remet l’offre, la marque, les parcours et l’acquisition dans un système commun, avec une transition compatible avec l’activité en cours.",
+      "Refondre un site, simplifier les demandes de devis ou relier un formulaire à votre outil commercial. Nous partons des besoins de vos équipes.",
     audience: [
       {
         title: "PME dont l’offre s’est élargie",
@@ -1031,9 +1031,9 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
         "Validation, lancement, premiers clients ou structuration : choisissez le bon dispositif de marque, site et acquisition selon le stade de votre startup.",
     },
     eyebrow: "Startups et entreprises en lancement",
-    h1: "Choisir le bon dispositif selon ce que votre startup doit encore prouver.",
+    h1: "Création de site et MVP pour startups",
     lead:
-      "Cette page sert de repère entre quatre moments différents : valider une proposition, préparer un lancement, professionnaliser une première traction ou structurer plusieurs segments. Chaque stade demande un niveau différent de marque, de site et d’acquisition ; l’enjeu est de choisir le prochain dispositif utile sans figer ce qui doit encore être appris.",
+      "Une page pour tester une offre, un prototype pour observer les usages ou une première campagne pour trouver vos clients. Nous vous aidons à choisir la prochaine étape.",
     audience: [
       {
         title: "Fondateurs avec une offre déjà testable",
@@ -1227,9 +1227,9 @@ export const seoSectorPagesByPath: Record<SeoSectorPagePath, SeoSectorPage> = {
         "Positionnement, site, contenus, SEO et acquisition pour consultants, freelances et indépendants qui veulent vendre une expertise claire à de meilleurs clients.",
     },
     eyebrow: "Consultants, freelances et experts indépendants",
-    h1: "Faire de votre expertise une raison claire de vous choisir.",
+    h1: "Sites web pour indépendants",
     lead:
-      "Un indépendant expérimenté n’a pas besoin de paraître plus grand qu’il ne l’est. Il doit rendre son domaine d’autorité, sa méthode, ses situations d’intervention et ses limites suffisamment clairs pour attirer les missions où son expertise compte réellement. 3h36 transforme cette matière en positionnement, site et système de contenus capable de prolonger la recommandation et de générer des conversations mieux qualifiées.",
+      "Nous mettons en avant vos spécialités et des exemples de missions pour aider vos futurs clients à choisir la bonne prestation.",
     audience: [
       {
         title: "Consultants et experts B2B",

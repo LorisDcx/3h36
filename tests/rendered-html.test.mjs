@@ -31,6 +31,10 @@ test("renders the agency homepage and prioritizes the requested projects", async
   const html = await response.text();
   const title = html.match(/<h1 id="hero-title">(.*?)<\/h1>/)?.[1];
   assert.equal(title?.replace(/<[^>]+>/g, ""), "Agence web, SEO et Google Ads en Savoie.");
+  assert.doesNotMatch(html, /Cadrer avant de produire|Mesurer ce qui compte|expertise-number/);
+  for (const image of ["feuille-de-route", "aviszen-responsive", "suivi-acquisition"]) {
+    assert.ok(html.includes(`/images/expertises/${image}.webp`));
+  }
   assert.match(html, /panorama-savoie\.webp/);
   assert.match(html, /class="client-belt-heading">.*Projets réalisés.*href="\/realisations"[^>]*>Voir les études de cas/);
   assert.doesNotMatch(html, /client-pause|Mettre le défilement en pause/);
@@ -203,15 +207,31 @@ test("keeps the strategy page indexable and retires discontinued offers and proj
   }
 });
 
+test("pairs service and sector headings with a relevant visual and a contact route", async () => {
+  for (const [path, image] of [
+    ["/agence-web-chambery", "ville-alpine"],
+    ["/secteurs/batiment", "artisan-menuiserie"],
+    ["/secteurs/pme", "feuille-de-route"],
+    ["/secteurs/startups", "aviszen-responsive"],
+    ["/gestion-google-ads", "suivi-acquisition"],
+  ]) {
+    const html = await (await render(path)).text();
+    const hero = html.match(/<header class="service-hero">([\s\S]*?)<\/header>/)?.[1];
+    assert.ok(hero?.includes(`/images/expertises/${image}.webp`), path);
+    assert.match(hero, /<h1>[^<]+<\/h1>/);
+    assert.match(hero, /href="\/contact/);
+  }
+});
+
 test("keeps the BTP page as a complete SEO and service page", async () => {
   const response = await render("/site-internet-batiment-savoie");
   assert.equal(response.status, 200);
 
   const html = await response.text();
   assert.match(html, /class="site-header"/i);
-  assert.match(html, /Un site de bâtiment qui montre votre savoir-faire/i);
+  assert.match(html, /Sites internet pour artisans du bâtiment en Savoie/i);
   assert.match(html, /Des chantiers visibles seulement sur les réseaux sociaux/i);
-  assert.match(html, /Des réponses sans promesse artificielle/i);
+  assert.match(html, /Vos questions avant de commencer/i);
 });
 
 test("renders the acquisition campaign with the agency header and its two-step diagnostic", async () => {

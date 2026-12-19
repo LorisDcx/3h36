@@ -1,3 +1,4 @@
+import { HeroImage } from "@/components/ServiceHero";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -35,23 +36,24 @@ const projectListSchema = {
 export default function RealisationsPage() {
   return (
     <main id="contenu">
-      <section className="page-hero" aria-labelledby="realisations-title">
-        <div className="shell">
-          <p className="eyebrow">Réalisations · sites et produits en ligne</p>
-          <h1 id="realisations-title">{projects.length} projets, {projects.length} problèmes concrets.</h1>
-          <p className="page-hero-lead">
-            Activité locale, marque ou produit numérique : chaque projet part d’un
-            contexte précis. Nous présentons ici l’objectif, la réponse apportée et
-            le périmètre visible, sans attribuer de résultat qui ne serait pas mesuré.
-          </p>
-          <div className="cta-row">
-            <a className="button" href="#projets">
-              Explorer les projets <span aria-hidden="true">↓</span>
-            </a>
-            <Link className="button button-secondary" href="/contact">
-              Parler de votre projet <span aria-hidden="true">↗</span>
-            </Link>
+      <section className="service-hero" aria-labelledby="realisations-title">
+        <div className="shell service-grid">
+          <div>
+            <p className="eyebrow">Réalisations · sites et produits en ligne</p>
+            <h1 id="realisations-title">{projects.length} projets, {projects.length} problèmes concrets.</h1>
+            <p className="page-hero-lead">
+              Du site vitrine au logiciel en ligne, explorez les choix de conception et essayez les sites publiés.
+            </p>
+            <div className="cta-row">
+              <a className="button" href="#projets">
+                Explorer les projets <span aria-hidden="true">↓</span>
+              </a>
+              <Link className="button button-secondary" href="/contact">
+                Parler de votre projet <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
           </div>
+          <HeroImage route="realisations" />
         </div>
       </section>
 

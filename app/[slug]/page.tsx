@@ -1,3 +1,4 @@
+import { HeroImage } from "@/components/ServiceHero";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -156,13 +157,16 @@ export default async function ContentPage({ params }: PageProps) {
 
   return (
     <main id="contenu">
-      <section className="page-hero">
-        <div className="shell">
-          <p className="eyebrow">{page.eyebrow}</p>
-          <h1>{page.title}</h1>
-          <p className="page-hero-lead">{page.description}</p>
-          {displayedPrices[slug] ? <strong className="page-price">{displayedPrices[slug]}</strong> : null}
-          {page.cta ? <div><Link className="button" href={page.cta.href}>{page.cta.label} <span aria-hidden="true">↗</span></Link></div> : null}
+      <section className={isLegal ? "page-hero" : "service-hero"}>
+        <div className={isLegal ? "shell" : "shell service-grid"}>
+          <div>
+            <p className="eyebrow">{page.eyebrow}</p>
+            <h1>{page.title}</h1>
+            <p className="page-hero-lead">{page.description}</p>
+            {displayedPrices[slug] ? <strong className="page-price">{displayedPrices[slug]}</strong> : null}
+            {page.cta ? <div><Link className="button" href={page.cta.href}>{page.cta.label} <span aria-hidden="true">↗</span></Link></div> : null}
+          </div>
+          {!isLegal && <HeroImage route={slug} />}
         </div>
       </section>
 

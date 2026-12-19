@@ -1,3 +1,4 @@
+import { ServiceHero } from "@/components/ServiceHero";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL, websiteMetadata } from "@/lib/seo-metadata";
@@ -97,51 +98,30 @@ export function SectorSeoPage({ page }: { page: SeoSectorPage }) {
 
   return (
     <main id="contenu" className="seo-page sector-page">
-      <nav className="seo-breadcrumb shell" aria-label="Fil d’Ariane">
-        <Link href="/">Accueil</Link>
-        {breadcrumbs.map((item, index) => {
-          const isCurrent = index === breadcrumbs.length - 1;
-          return (
-            <span className="sector-breadcrumb-item" key={item.href}>
-              <span aria-hidden="true">/</span>
-              {isCurrent ? (
-                <span aria-current="page">{item.label}</span>
-              ) : (
-                <Link href={item.href}>{item.label}</Link>
-              )}
-            </span>
-          );
-        })}
-      </nav>
-
-      <header className="seo-hero">
-        <div className="shell seo-hero-grid">
-          <div>
-            <p className="eyebrow">{page.eyebrow}</p>
-            <h1>{page.h1}</h1>
-          </div>
-          <div className="seo-hero-aside">
-            <p>{page.lead}</p>
-            <div className="cta-row">
-              <Link className="button" href={page.cta.href}>
-                {page.cta.label} <span aria-hidden="true">↗</span>
-              </Link>
-              <Link className="button button-secondary" href="/realisations">
-                Voir les réalisations
-              </Link>
-            </div>
-          </div>
-        </div>
-      </header>
+      <ServiceHero page={page}>
+        <nav className="seo-breadcrumb shell" aria-label="Fil d’Ariane">
+          <Link href="/">Accueil</Link>
+          {breadcrumbs.map((item, index) => {
+            const isCurrent = index === breadcrumbs.length - 1;
+            return (
+              <span className="sector-breadcrumb-item" key={item.href}>
+                <span aria-hidden="true">/</span>
+                {isCurrent ? (
+                  <span aria-current="page">{item.label}</span>
+                ) : (
+                  <Link href={item.href}>{item.label}</Link>
+                )}
+              </span>
+            );
+          })}
+        </nav>
+      </ServiceHero>
 
       <section className="seo-section" aria-labelledby={`${sectionId}-audience`}>
         <div className="shell">
           <div className="seo-section-heading">
-            <div>
-              <p className="section-index">01 — Pour qui</p>
-              <p className="kicker">Un contexte bien délimité</p>
-            </div>
-            <h2 id={`${sectionId}-audience`}>Un dispositif pensé pour des situations concrètes.</h2>
+            <p className="section-index">01 — Pour qui</p>
+            <h2 id={`${sectionId}-audience`}>À qui s’adresse cette offre ?</h2>
           </div>
           <div className="seo-card-grid">
             {page.audience.map((item, index) => (
@@ -159,8 +139,7 @@ export function SectorSeoPage({ page }: { page: SeoSectorPage }) {
         <div className="shell seo-split">
           <div className="seo-sticky-heading">
             <p className="section-index">02 — Les réalités du marché</p>
-            <p className="kicker">Comprendre avant d’activer</p>
-            <h2 id={`${sectionId}-realities`}>Ce qui influence vraiment la décision.</h2>
+            <h2 id={`${sectionId}-realities`}>Comment vos clients choisissent</h2>
           </div>
           <div className="seo-lines">
             {page.realities.map((item, index) => (
@@ -179,11 +158,8 @@ export function SectorSeoPage({ page }: { page: SeoSectorPage }) {
       <section className="seo-section" aria-labelledby={`${sectionId}-problems`}>
         <div className="shell">
           <div className="seo-section-heading">
-            <div>
-              <p className="section-index">03 — Le point de départ</p>
-              <p className="kicker">Les frictions à traiter</p>
-            </div>
-            <h2 id={`${sectionId}-problems`}>Ce qu’il faut résoudre avant d’accélérer.</h2>
+            <p className="section-index">03 — Le point de départ</p>
+            <h2 id={`${sectionId}-problems`}>Les freins à la prise de contact</h2>
           </div>
           <div className="seo-card-grid">
             {page.problems.map((item, index) => (
@@ -200,11 +176,8 @@ export function SectorSeoPage({ page }: { page: SeoSectorPage }) {
       <section className="seo-section seo-dark" aria-labelledby={`${sectionId}-approach`}>
         <div className="shell">
           <div className="seo-section-heading seo-section-heading-light">
-            <div>
-              <p className="section-index section-index-light">04 — La méthode</p>
-              <p className="kicker">Un ordre de travail lisible</p>
-            </div>
-            <h2 id={`${sectionId}-approach`}>Construire les fondations, puis activer les bons leviers.</h2>
+            <p className="section-index section-index-light">04 — La méthode</p>
+            <h2 id={`${sectionId}-approach`}>Les étapes du projet</h2>
           </div>
           <ol className="seo-steps">
             {page.approach.map((item, index) => (
@@ -221,11 +194,8 @@ export function SectorSeoPage({ page }: { page: SeoSectorPage }) {
       <section className="seo-section" aria-labelledby={`${sectionId}-deliverables`}>
         <div className="shell">
           <div className="seo-section-heading">
-            <div>
-              <p className="section-index">05 — Le périmètre</p>
-              <p className="kicker">Des actifs qui travaillent ensemble</p>
-            </div>
-            <h2 id={`${sectionId}-deliverables`}>Des livrables reliés à une décision commerciale.</h2>
+            <p className="section-index">05 — Le périmètre</p>
+            <h2 id={`${sectionId}-deliverables`}>Ce que nous livrons</h2>
           </div>
           <div className="seo-card-grid">
             {page.deliverables.map((item) => (
@@ -241,11 +211,8 @@ export function SectorSeoPage({ page }: { page: SeoSectorPage }) {
       <section className="seo-section seo-section-tinted" aria-labelledby={`${sectionId}-qualification`}>
         <div className="shell">
           <div className="seo-section-heading">
-            <div>
-              <p className="section-index">06 — Avant de démarrer</p>
-              <p className="kicker">Les conditions utiles</p>
-            </div>
-            <h2 id={`${sectionId}-qualification`}>Les repères qui rendent l’investissement pertinent.</h2>
+            <p className="section-index">06 — Avant de démarrer</p>
+            <h2 id={`${sectionId}-qualification`}>Quand investir ?</h2>
           </div>
           <div className="sector-qualification-grid">
             {page.qualificationCriteria.map((item, index) => (
@@ -265,8 +232,7 @@ export function SectorSeoPage({ page }: { page: SeoSectorPage }) {
         <div className="shell seo-split">
           <div className="seo-sticky-heading">
             <p className="section-index">07 — Questions fréquentes</p>
-            <p className="kicker">Décider avec de bons repères</p>
-            <h2 id={`${sectionId}-faq`}>Des réponses précises, sans promesse artificielle.</h2>
+            <h2 id={`${sectionId}-faq`}>Vos questions avant de commencer</h2>
           </div>
           <div className="seo-faq">
             {page.faq.map((item, index) => (
@@ -286,11 +252,8 @@ export function SectorSeoPage({ page }: { page: SeoSectorPage }) {
       <section className="seo-related" aria-labelledby={`${sectionId}-related`}>
         <div className="shell">
           <div className="seo-section-heading">
-            <div>
-              <p className="section-index">08 — À explorer</p>
-              <p className="kicker">Les expertises reliées</p>
-            </div>
-            <h2 id={`${sectionId}-related`}>Poursuivre avec le bon sujet.</h2>
+            <p className="section-index">08 — À explorer</p>
+            <h2 id={`${sectionId}-related`}>Services complémentaires</h2>
           </div>
           <div className="seo-related-grid">
             {page.relatedRoutes.map((route) => (

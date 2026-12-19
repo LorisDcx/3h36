@@ -69,9 +69,9 @@ export const seoCommercialPagesBySlug: Record<
         "3h36 accompagne les entreprises de Chambéry en stratégie digitale, création de sites et d’outils, SEO local et gestion Google Ads.",
     },
     eyebrow: "Agence web et acquisition à Chambéry",
-    h1: "Une agence web à Chambéry pour transformer votre présence en demandes utiles.",
+    h1: "Agence web à Chambéry",
     lead:
-      "Depuis Chambéry, 3h36 aide les PME, entreprises du bâtiment, startups et indépendants à structurer leurs priorités, créer leurs sites et outils, et piloter le référencement naturel et les campagnes Google Ads.",
+      "Vous voulez recevoir plus de demandes locales ? Notre collectif conçoit votre site, travaille votre référencement et pilote vos campagnes Google Ads.",
     audience: [
       {
         title: "PME en phase de structuration",
@@ -213,9 +213,9 @@ export const seoCommercialPagesBySlug: Record<
         "Création et refonte de sites rapides à Chambéry : stratégie, design, développement, SEO local et suivi des conversions pour entreprises ambitieuses.",
     },
     eyebrow: "Sites vitrines et sites d’acquisition",
-    h1: "Un site internet conçu à Chambéry pour être compris, trouvé et contacté.",
+    h1: "Création de site internet à Chambéry",
     lead:
-      "Un site professionnel doit répondre rapidement à trois questions : pourquoi vous choisir, quelle preuve vous apportez et comment vous contacter. 3h36 transforme ces réponses en un outil clair, rapide et mesurable, adapté aux usages mobiles comme aux cycles de décision plus longs.",
+      "Du premier croquis à la mise en ligne, nous organisons vos pages autour de vos services et des questions de vos clients.",
     audience: [
       {
         title: "Entreprise sans site ou avec une présence minimale",
@@ -357,9 +357,9 @@ export const seoCommercialPagesBySlug: Record<
         "Site d’acquisition pour artisans et entreprises du bâtiment en Savoie : SEO local, demandes de devis qualifiées et suivi des conversions, dès 2 500 € HT.",
     },
     eyebrow: "Présence digitale pour les métiers du bâtiment",
-    h1: "Un site de bâtiment qui montre votre savoir-faire et prépare de meilleurs devis.",
+    h1: "Sites internet pour artisans du bâtiment en Savoie",
     lead:
-      "Dans le bâtiment, un prospect veut vérifier des réalisations comparables, comprendre votre zone, savoir si vous traitez son type de chantier et obtenir une réponse claire. Nous structurons ces informations pour les artisans, entreprises générales, bureaux d’études et métiers spécialisés de Savoie, avec des parcours adaptés aux particuliers comme aux donneurs d’ordre.",
+      "Nous présentons vos chantiers, vos métiers et votre zone d’intervention pour aider les particuliers à préparer leur demande de devis.",
     audience: [
       {
         title: "Artisans et entreprises spécialisées",
@@ -506,9 +506,9 @@ export const seoCommercialPagesBySlug: Record<
         "Refonte de site pour PME en Savoie : audit, contenus, design, migration SEO, redirections et mesure pour moderniser sans perdre vos actifs utiles.",
     },
     eyebrow: "Refonte, migration et croissance",
-    h1: "Refondre le site de votre PME sans effacer ce qui fonctionne déjà.",
+    h1: "Refonte de site pour PME en Savoie",
     lead:
-      "Une refonte ne consiste pas à poser un nouveau design sur les mêmes imprécisions. Nous auditons l’existant, préservons les pages et signaux utiles, clarifions l’offre puis organisons la migration pour réduire les pertes évitables de visibilité, de données et de repères pour vos clients.",
+      "Nous repérons les pages qui attirent déjà des clients et préparons les redirections avant de revoir la navigation et les formulaires.",
     audience: [
       {
         title: "PME dont l’activité a dépassé le site",
@@ -660,9 +660,9 @@ export const seoCommercialPagesBySlug: Record<
         "Référencement SEO à Chambéry : audit, pages locales, contenus, Google Business Profile et mesure pour attirer des recherches utiles à votre activité.",
     },
     eyebrow: "Référencement naturel et visibilité locale",
-    h1: "Développer votre visibilité à Chambéry sur les recherches qui comptent.",
+    h1: "Référencement local à Chambéry",
     lead:
-      "Le SEO local relie une offre, une intention et un territoire réellement desservi. Nous travaillons le socle technique, les pages de services, le profil Google Business, les contenus et les signaux locaux pour aider les entreprises du bassin chambérien à être trouvées par des prospects qui cherchent précisément leur savoir-faire.",
+      "Nous relions votre fiche Google, vos pages de services et vos réalisations pour que vos clients vous trouvent dans votre zone d’intervention.",
     audience: [
       {
         title: "PME qui veut réduire sa dépendance à la publicité",
@@ -824,9 +824,9 @@ export const seoCommercialPagesBySlug: Record<
         "Campagnes Google Ads à Chambéry : stratégie, annonces, landing pages, conversions et optimisation pour PME, bâtiment et services à forte intention.",
     },
     eyebrow: "Acquisition payante locale et mesurable",
-    h1: "À Chambéry, piloter Google Ads à partir des demandes qualifiées, pas seulement des clics.",
+    h1: "Gestion Google Ads à Chambéry",
     lead:
-      "Une campagne rentable ne commence pas dans l’interface Google Ads. Elle commence par une offre claire, une zone réaliste, une valeur de conversion et une page capable de rassurer. Nous construisons ce dispositif pour les entreprises de Chambéry et de Savoie, puis optimisons les campagnes selon la qualité des demandes remontées par le terrain.",
+      "Nous ciblons les recherches locales et suivons les appels et les formulaires pour ajuster le budget selon le coût par demande qualifiée.",
     audience: [
       {
         title: "Entreprise qui veut tester rapidement une offre",
@@ -983,9 +983,9 @@ export const seoCommercialPagesBySlug: Record<
         "Cadrage, site de lancement, MVP et acquisition pour les startups et les jeunes entreprises qui veulent tester une offre en Savoie.",
     },
     eyebrow: "De l’hypothèse à une marque testable",
-    h1: "Lancer votre startup avec un site, un MVP et un plan d’acquisition",
+    h1: "Lancer sa startup en Savoie",
     lead:
-      "Nous cadrons l’offre et le public à tester, puis construisons la page de lancement ou le MVP. Les premières actions d’acquisition permettent de mesurer les inscriptions, demandes de démo ou usages utiles avant d’investir davantage.",
+      "Nous testons votre offre avec une première page, un prototype ou une campagne ciblée selon ce que vous avez besoin de valider.",
     audience: [
       {
         title: "Fondateurs avec une expertise et un problème identifié",
@@ -1137,9 +1137,9 @@ export const seoCommercialPagesBySlug: Record<
         "Sites pour consultants, experts et freelances premium en Savoie : positionnement, offres, contenus d’autorité et parcours de prise de rendez-vous.",
     },
     eyebrow: "Présence digitale pour experts indépendants",
-    h1: "Un site de consultant qui rend votre expertise facile à comprendre et à recommander.",
+    h1: "Site internet pour consultant en Savoie",
     lead:
-      "Une expertise solide peut rester difficile à acheter lorsqu’elle est présentée comme une longue liste de compétences. Nous transformons votre expérience, votre méthode et vos terrains d’intervention en offres lisibles, contenus d’autorité et parcours de contact adaptés aux décideurs que vous voulez réellement accompagner.",
+      "Nous présentons vos missions, vos méthodes et vos références pour que les bons prospects sachent quand faire appel à vous.",
     audience: [
       {
         title: "Consultant senior qui développe son activité directe",
@@ -1286,9 +1286,9 @@ export const seoCommercialPagesBySlug: Record<
         "Création et refonte de sites, SEO local et Google Ads pour les entreprises autour d’Aix-les-Bains et du lac du Bourget.",
     },
     eyebrow: "Web, SEO et Google Ads autour d’Aix-les-Bains",
-    h1: "Une présence digitale pensée pour les rythmes d’Aix-les-Bains et du lac du Bourget.",
+    h1: "Agence web à Aix-les-Bains",
     lead:
-      "Autour d’Aix-les-Bains, les établissements touristiques, acteurs du bien-être, commerces, services et entreprises locales rencontrent des enjeux particuliers : saisonnalité, réputation, réservation, clientèle de passage et fidélisation. Nous concevons des sites et campagnes qui rendent ces temporalités lisibles sans réduire le territoire à une image de carte postale.",
+      "De l’hébergement aux services de proximité, nous adaptons votre site et vos campagnes aux saisons et aux recherches autour du lac du Bourget.",
     audience: [
       {
         title: "Hébergement, restauration et activités touristiques",
@@ -1435,9 +1435,9 @@ export const seoCommercialPagesBySlug: Record<
         "Agence web pour Albertville et ses vallées : sites, SEO local, contenus et acquisition pour bâtiment, services, industrie et économie de montagne.",
     },
     eyebrow: "Présence digitale à Albertville et dans les vallées",
-    h1: "Un dispositif web adapté aux entreprises d’Albertville et aux marchés de montagne.",
+    h1: "Agence web à Albertville",
     lead:
-      "Le bassin albertvillois relie activités locales, bâtiment, industrie, services et économie de montagne. Les entreprises peuvent travailler sur une zone étendue, avec des accès, saisons et clientèles très différents. Nous rendons cette réalité lisible dans le site, les contenus et l’acquisition plutôt que de la résumer à une simple liste de communes.",
+      "Nous organisons vos pages par métier et par zone d’intervention pour toucher vos clients à Albertville et dans les vallées voisines.",
     audience: [
       {
         title: "Bâtiment, rénovation et métiers techniques",
@@ -1584,9 +1584,9 @@ export const seoCommercialPagesBySlug: Record<
         "Accompagnement SEO en Savoie pour PME : audit technique, architecture, contenus experts, référencement local et mesure des demandes organiques.",
     },
     eyebrow: "Référencement naturel pour les entreprises de Savoie",
-    h1: "Une stratégie SEO reliée à vos offres, vos preuves et vos objectifs commerciaux.",
+    h1: "Référencement naturel en Savoie",
     lead:
-      "3h36 accompagne les PME, entreprises du bâtiment, jeunes marques et experts qui veulent installer une visibilité organique durable. Nous traitons la technique, l’architecture, les contenus, le référencement local et la mesure comme un même système. Le but n’est pas de publier le plus grand nombre de pages, mais de devenir la réponse la plus utile sur les recherches compatibles avec votre activité.",
+      "Nous identifions les recherches de vos clients, corrigeons les obstacles techniques et améliorons les pages qui présentent vos offres.",
     audience: [
       {
         title: "PME avec plusieurs offres ou marchés",
@@ -1748,9 +1748,9 @@ export const seoCommercialPagesBySlug: Record<
         "3h36 pilote vos campagnes Google Ads en Savoie : budget, requêtes, pages d’atterrissage et suivi des demandes qualifiées. Votre compte reste à votre nom.",
     },
     eyebrow: "Pilotage Google Ads pour les entreprises de Savoie",
-    h1: "Gestion Google Ads en Savoie pour générer des demandes qualifiées",
+    h1: "Gestion Google Ads en Savoie",
     lead:
-      "Nous lançons ou reprenons vos campagnes de recherche, vérifions le suivi des appels et formulaires, et ajustons les dépenses selon la qualité des contacts. Votre compte reste à votre nom et votre budget média est payé directement à Google.",
+      "Nous suivons les demandes issues de chaque campagne pour répartir votre budget entre les recherches les plus pertinentes.",
     audience: [
       {
         title: "PME avec un compte existant difficile à lire",
@@ -1917,9 +1917,9 @@ export const seoCommercialPagesBySlug: Record<
         "GEO à Chambéry et en Savoie : entité, accessibilité, contenus sources, citations et tests pour améliorer votre visibilité dans les moteurs IA.",
     },
     eyebrow: "Generative Engine Optimization en Savoie",
-    h1: "Devenir une source compréhensible et crédible pour les moteurs de réponse IA.",
+    h1: "Visibilité dans les moteurs de recherche IA",
     lead:
-      "Le GEO vise à améliorer la capacité d’une marque à être comprise, retenue et éventuellement citée dans des réponses générées par des services comme ChatGPT, Gemini, Copilot ou Perplexity. Il ne remplace pas le SEO et ne garantit jamais une mention. Nous travaillons l’accès au contenu, l’entité, les preuves, les données originales et les citations externes, puis testons des scénarios datés pour savoir ce qui est réellement observable.",
+      "Nous clarifions vos offres, leurs sources et vos références, puis vérifions comment les assistants IA décrivent votre entreprise.",
     audience: [
       {
         title: "Entreprise experte absente des réponses IA",

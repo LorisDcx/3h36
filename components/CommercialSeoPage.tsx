@@ -1,3 +1,4 @@
+import { ServiceHero } from "@/components/ServiceHero";
 import Link from "next/link";
 import type { SeoCommercialPage } from "@/lib/seo-pages";
 
@@ -45,42 +46,21 @@ export function CommercialSeoPage({ page }: { page: SeoCommercialPage }) {
 
   return (
     <main id="contenu" className="seo-page">
-      <nav className="seo-breadcrumb shell" aria-label="Fil d’Ariane">
-        <Link href="/">Accueil</Link>
-        <span aria-hidden="true">/</span>
-        <Link href="/services">Services</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{page.eyebrow}</span>
-      </nav>
-
-      <header className="seo-hero">
-        <div className="shell seo-hero-grid">
-          <div>
-            <p className="eyebrow">{page.eyebrow}</p>
-            <h1>{page.h1}</h1>
-          </div>
-          <div className="seo-hero-aside">
-            <p>{page.lead}</p>
-            <div className="cta-row">
-              <Link className="button" href={page.cta.href}>
-                {page.cta.label} <span aria-hidden="true">↗</span>
-              </Link>
-              <Link className="button button-secondary" href="/realisations">
-                Voir les réalisations
-              </Link>
-            </div>
-          </div>
-        </div>
-      </header>
+      <ServiceHero page={page}>
+        <nav className="seo-breadcrumb shell" aria-label="Fil d’Ariane">
+          <Link href="/">Accueil</Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/services">Services</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{page.eyebrow}</span>
+        </nav>
+      </ServiceHero>
 
       <section className="seo-section seo-audience" aria-labelledby={`${page.slug}-audience`}>
         <div className="shell">
           <div className="seo-section-heading">
-            <div>
-              <p className="section-index">01 — Pour qui</p>
-              <p className="kicker">Un périmètre assumé</p>
-            </div>
-            <h2 id={`${page.slug}-audience`}>Une réponse dimensionnée pour votre réalité.</h2>
+            <p className="section-index">01 — Pour qui</p>
+            <h2 id={`${page.slug}-audience`}>Qui accompagnons-nous ?</h2>
           </div>
           <div className="seo-card-grid seo-card-grid-audience">
             {page.audience.map((item, index) => (
@@ -98,8 +78,7 @@ export function CommercialSeoPage({ page }: { page: SeoCommercialPage }) {
         <div className="shell seo-split">
           <div className="seo-sticky-heading">
             <p className="section-index">02 — Le point de départ</p>
-            <p className="kicker">Les signaux à ne pas ignorer</p>
-            <h2 id={`${page.slug}-problems`}>Ce que le dispositif doit réellement résoudre.</h2>
+            <h2 id={`${page.slug}-problems`}>Les difficultés à résoudre</h2>
           </div>
           <div className="seo-lines">
             {page.problems.map((item, index) => (
@@ -115,11 +94,8 @@ export function CommercialSeoPage({ page }: { page: SeoCommercialPage }) {
       <section className="seo-section seo-dark" aria-labelledby={`${page.slug}-approach`}>
         <div className="shell">
           <div className="seo-section-heading seo-section-heading-light">
-            <div>
-              <p className="section-index section-index-light">03 — Notre réponse</p>
-              <p className="kicker">Une progression lisible</p>
-            </div>
-            <h2 id={`${page.slug}-approach`}>Relier stratégie, production et mesure.</h2>
+            <p className="section-index section-index-light">03 — Notre réponse</p>
+            <h2 id={`${page.slug}-approach`}>Les étapes du projet</h2>
           </div>
           <ol className="seo-steps">
             {page.approach.map((item, index) => (
@@ -136,11 +112,8 @@ export function CommercialSeoPage({ page }: { page: SeoCommercialPage }) {
       <section className="seo-section" aria-labelledby={`${page.slug}-deliverables`}>
         <div className="shell">
           <div className="seo-section-heading">
-            <div>
-              <p className="section-index">04 — Le périmètre</p>
-              <p className="kicker">Ce qui peut être construit</p>
-            </div>
-            <h2 id={`${page.slug}-deliverables`}>Des livrables reliés à un objectif.</h2>
+            <p className="section-index">04 — Le périmètre</p>
+            <h2 id={`${page.slug}-deliverables`}>Ce que nous livrons</h2>
           </div>
           <div className="seo-card-grid">
             {page.deliverables.map((item) => (
@@ -162,8 +135,7 @@ export function CommercialSeoPage({ page }: { page: SeoCommercialPage }) {
         <div className="shell seo-split">
           <div className="seo-sticky-heading">
             <p className="section-index">05 — Questions fréquentes</p>
-            <p className="kicker">Décider avec les bons repères</p>
-            <h2 id={`${page.slug}-faq`}>Des réponses sans promesse artificielle.</h2>
+            <h2 id={`${page.slug}-faq`}>Vos questions avant de commencer</h2>
           </div>
           <div className="seo-faq">
             {page.faq.map((item, index) => (
@@ -179,11 +151,8 @@ export function CommercialSeoPage({ page }: { page: SeoCommercialPage }) {
       <section className="seo-related" aria-labelledby={`${page.slug}-related`}>
         <div className="shell">
           <div className="seo-section-heading">
-            <div>
-              <p className="section-index">06 — À explorer</p>
-              <p className="kicker">Les sujets liés</p>
-            </div>
-            <h2 id={`${page.slug}-related`}>Poursuivre avec la bonne expertise.</h2>
+            <p className="section-index">06 — À explorer</p>
+            <h2 id={`${page.slug}-related`}>Services complémentaires</h2>
           </div>
           <div className="seo-related-grid">
             {page.relatedRoutes.map((route) => (

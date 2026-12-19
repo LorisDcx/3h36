@@ -79,52 +79,53 @@ function ClientLogo({ client, duplicate }: { client: ClientMark; duplicate: bool
 export default function Home() {
   return (
     <main id="contenu">
-      <section className="agency-hero" aria-labelledby="hero-title">
-        <div className="shell agency-hero-copy">
-          <p className="hero-location">3h36 Agency · Chambéry, France</p>
-          <h1 id="hero-title">
-            Agence web, <br />SEO et Google Ads <br /><em>en Savoie.</em>
-          </h1>
-          <p className="agency-hero-lead">
-            Notre collectif d’indépendants conçoit votre site et pilote vos campagnes
-            Google Ads et votre référencement naturel pour attirer des clients.
-          </p>
-          <div className="cta-row">
-            <Link className="button" href="/contact">
-              Parler de votre projet <span aria-hidden="true">↗</span>
-            </Link>
-            <Link className="button button-secondary" href="/gestion-google-ads">
-              Google Ads et acquisition
-            </Link>
+      <div className="home-opening">
+        <section className="agency-hero" aria-labelledby="hero-title">
+          <div className="shell agency-hero-copy">
+            <p className="hero-location">3h36 Agency · Chambéry, France</p>
+            <h1 id="hero-title">
+              Agence web, <br />SEO et Google Ads <br /><em>en Savoie.</em>
+            </h1>
+            <p className="agency-hero-lead">
+              Notre collectif crée votre site et pilote votre référencement naturel et vos campagnes Google Ads.
+            </p>
+            <div className="cta-row">
+              <Link className="button" href="/contact">
+                Parler de votre projet <span aria-hidden="true">↗</span>
+              </Link>
+              <Link className="button button-secondary" href="/gestion-google-ads">
+                Google Ads et acquisition
+              </Link>
+            </div>
           </div>
-        </div>
-        <div className="hero-landscape">
-          <Image src="/images/agency/panorama-savoie.webp" alt="" fill preload unoptimized />
-        </div>
-      </section>
+          <div className="hero-landscape">
+            <Image src="/images/agency/panorama-savoie.webp" alt="" fill preload unoptimized />
+          </div>
+        </section>
 
-      <section className="client-belt" aria-label="Sélection de réalisations">
-        <div className="client-belt-heading">
-          <span>Projets réalisés</span>
-          <Link href="/realisations">Voir les études de cas</Link>
-        </div>
-        <div className="client-window">
-          <div className="client-track">
-            {[false, true].map((duplicate) => (
-              <div className="client-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
-                {clientMarks.map((client) => (
-                  <ClientLogo key={client.slug} client={client} duplicate={duplicate} />
-                ))}
-              </div>
-            ))}
+        <section className="client-belt" aria-label="Sélection de réalisations">
+          <div className="client-belt-heading">
+            <span>Projets réalisés</span>
+            <Link href="/realisations">Voir les études de cas</Link>
           </div>
-        </div>
-      </section>
+          <div className="client-window">
+            <div className="client-track">
+              {[false, true].map((duplicate) => (
+                <div className="client-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
+                  {clientMarks.map((client) => (
+                    <ClientLogo key={client.slug} client={client} duplicate={duplicate} />
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
 
       <section className="agency-intro" aria-labelledby="intro-title">
         <div className="shell intro-heading-row">
           <div className="intro-label">
-            <p className="section-index">01 — Qui sommes-nous ?</p>
+            <p className="section-index">Qui sommes-nous ?</p>
           </div>
           <h2 id="intro-title">
             Un groupement <em>d’indépendants</em> basé à Chambéry.
@@ -158,11 +159,10 @@ export default function Home() {
           <div className="split-heading">
             <div>
               <p className="section-index">Nos secteurs prioritaires</p>
-              <p className="kicker">Spécialisés sans devenir rigides</p>
-              <h2 id="audience-home-title">Un même niveau d’exigence, des réponses propres à chaque métier.</h2>
+              <h2 id="audience-home-title">Un site adapté à votre métier.</h2>
             </div>
             <p>
-              Un chantier, une PME en refonte, une startup en lancement et un consultant expérimenté ne se vendent pas de la même façon. Chaque parcours part de ses décisions réelles.
+              Choisissez votre activité pour découvrir les services et les exemples qui vous concernent.
             </p>
           </div>
           <div className="audience-home-grid">
@@ -183,31 +183,25 @@ export default function Home() {
           <section className={`expertise-row${index % 2 ? " expertise-row-reverse" : ""}`} key={expertise.id} aria-labelledby={`expertise-${expertise.id}`}>
             <div className="shell expertise-grid">
               <div className="expertise-copy">
-                <p className="expertise-number">{expertise.number}</p>
-                <p className="kicker">Expertise</p>
                 <h2 id={`expertise-${expertise.id}`}>{expertise.title}</h2>
-                <p className="expertise-lead">{expertise.lead}</p>
                 <p>{expertise.description}</p>
                 <ul className="deliverable-list">
                   {expertise.deliverables.map((item) => <li key={item}>{item}</li>)}
                 </ul>
-                <Link className="text-link expertise-link" href={expertise.link.href}>
-                  {expertise.link.label} <span aria-hidden="true">↗</span>
-                </Link>
-                {expertise.id === "acquisition" ? (
-                  <p><Link className="text-link" href="/referencement-seo">Référencement naturel et local <span aria-hidden="true">↗</span></Link></p>
-                ) : null}
-              </div>
-              <figure className="expertise-visual">
-                <div className="expertise-image-wrap">
-                  <Image src={expertise.image} alt={expertise.imageAlt} fill sizes="(max-width: 900px) 100vw, 55vw" unoptimized />
+                <div className="expertise-links">
+                  <Link className="text-link" href={expertise.link.href}>
+                    {expertise.link.label} <span aria-hidden="true">↗</span>
+                  </Link>
+                  {"secondaryLink" in expertise && (
+                    <Link className="text-link" href={expertise.secondaryLink.href}>
+                      {expertise.secondaryLink.label} <span aria-hidden="true">↗</span>
+                    </Link>
+                  )}
                 </div>
-                <figcaption>
-                  {"proof" in expertise ? (
-                    <Link className="text-link" href={expertise.proof}>{expertise.visualLabel} <span aria-hidden="true">↗</span></Link>
-                  ) : expertise.visualLabel}
-                </figcaption>
-              </figure>
+              </div>
+              <div className="expertise-image-wrap">
+                <Image src={expertise.image} alt={expertise.imageAlt} fill sizes="(max-width: 900px) 100vw, 48vw" unoptimized />
+              </div>
             </div>
           </section>
         ))}
@@ -217,12 +211,11 @@ export default function Home() {
         <div className="shell">
           <div className="split-heading">
             <div>
-              <p className="section-index">02 — Des points de départ lisibles</p>
-              <p className="kicker">Offres web</p>
-              <h2 id="offers-title">Savoir ce que l’on achète avant de commencer.</h2>
+              <p className="section-index">Offres web</p>
+              <h2 id="offers-title">Quel site pour votre budget ?</h2>
             </div>
             <p>
-              Quatre cadres pour se situer. Le devis final précise les livrables, les responsabilités, le calendrier et ce qui n’est pas inclus.
+              Comparez les tarifs de départ, les délais et les prestations incluses.
             </p>
           </div>
           <div className="compact-offer-grid">
@@ -290,7 +283,7 @@ export default function Home() {
         <div className="shell">
           <div className="split-heading projects-heading">
             <div>
-              <p className="section-index">04 — Réalisations</p>
+              <p className="section-index">Réalisations</p>
               <h2 id="projects-title">Sites et outils en ligne.</h2>
             </div>
             <p>Consultez les choix de conception, les fonctionnalités livrées et les sites en ligne.</p>
@@ -303,11 +296,10 @@ export default function Home() {
         <div className="shell">
           <div className="method-heading">
             <div>
-              <p className="section-index">05 — L’approche</p>
-              <p className="kicker">Pas d’effet tunnel</p>
-              <h2 id="method-title">Quatre temps, des décisions visibles.</h2>
+              <p className="section-index">L’approche</p>
+              <h2 id="method-title">Votre projet en quatre étapes.</h2>
             </div>
-            <p>Les détails varient selon le projet, mais la logique reste la même : comprendre avant de créer, valider avant d’engager la suite.</p>
+            <p>Vous validez chaque étape avec Loris, du premier échange à la mise en ligne.</p>
           </div>
           <ol className="method-steps">
             {processSteps.map((step) => (
@@ -326,7 +318,6 @@ export default function Home() {
           <div className="split-heading">
             <div>
               <p className="section-index">Ressources & observatoire</p>
-              <p className="kicker">Des réponses qui restent vérifiables</p>
               <h2 id="home-resources-title">Comprendre avant d’investir.</h2>
             </div>
             <div>
@@ -356,8 +347,7 @@ export default function Home() {
       <section className="agency-section faq-section" aria-labelledby="faq-title">
         <div className="shell faq-grid-v2">
           <div className="faq-sticky">
-            <p className="section-index">06 — Questions fréquentes</p>
-            <p className="kicker">Avant de travailler ensemble</p>
+            <p className="section-index">Questions fréquentes</p>
             <h2 id="faq-title">Des réponses directes.</h2>
             <p>Une question propre à votre contexte ? Le premier échange sert précisément à vérifier le besoin et la bonne façon d’y répondre.</p>
             <Link className="text-link" href="/contact">Poser une question <span aria-hidden="true">↗</span></Link>
